@@ -859,15 +859,6 @@ equal to <code>OBU_LEADING_TILE_GROUP</code>, <code>OBU_REGULAR_TILE_GROUP</code
 	    - <assert>A subsample SHALL be created for each tile, even if its size is less than 16 bytes</assert>.
 		- <assert>All other parts of [=Tile Group OBUs=] SHALL be unprotected <span hidden>for cbcs</span></assert>.
 
-	- for the protected scheme <code>[=cenc=]</code>:
-	    - <assert>[=BytesOfProtectedData=] SHALL be a multiple of 16 bytes</assert>.
-	    - <assert>[=BytesOfProtectedData=] SHALL end on the last byte of the <code>decode_tile</code> structure (including any trailing bits)</assert>.
-	    - <assert>[=BytesOfProtectedData=] SHALL span all complete 16-byte blocks of the <code>decode_tile</code> structure (including any trailing bits)</assert>.
-
-	    NOTE: As a result of the above, partial blocks are not used and it is possible that [=BytesOfProtectedData=] does not start at the first byte of the <code>decode_tile</code> structure, but some number of bytes following that.
-	    - <assert>A subsample SHALL be created for each tile that has a <code>decode_tile</code> structure whose size (including any trailing bits) is greater than or equal to 16 bytes</assert>. <assert>If it is less than 16 bytes, per the rules above, the <code>decode_tile</code> structure is not encrypted and the corresponding bytes SHOULD be included in the [=BytesOfClearData=] field of a surrounding subsample, if any</assert>.
-		- <assert>All other parts of [=Tile Group OBUs=] SHALL be unprotected <span hidden>for cenc</span></assert>.
-
 # Codecs Parameter String # {#codecsparam}
 
 DASH and other applications require defined values for the 'Codecs' parameter specified in [[!RFC6381]] for ISO Media tracks. The codecs parameter string for the AOM AV2 codec is as follows:
