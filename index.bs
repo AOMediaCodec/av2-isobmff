@@ -125,6 +125,9 @@ url: https://av2.aomedia.org/v1.0.0/index.html#key-frame; spec: AV2; type: dfn;
 url: https://av2.aomedia.org/v1.0.0/index.html#switch-frame; spec: AV2; type: dfn;
     text: Switch Frame
 
+url: https://av2.aomedia.org/v1.0.0/index.html#ras; spec: AV2; type: dfn;
+    text: RAS
+
 url: https://av2.aomedia.org/v1.0.0/index.html#temporal-units; spec: AV2; type: dfn;
     text: Temporal Unit
 
@@ -290,13 +293,13 @@ Every OBU begins with a 1- or 2-byte header that carries the [=obu_type=] and th
 
 A Temporal Unit MAY contain multiple coded pictures and MAY output multiple pictures. AV2 defines a number of coded-frame OBU types, including [=Closed Loop Key OBUs=], [=Open Loop Key OBUs=], regular and leading tile-group OBUs, [=Switch OBUs=], <code>OBU_RAS_FRAME</code>, [=Bridge Frame OBUs=], and TIP (Temporally Interpolated Prediction) frames.
 
-Frames that can be decoded without reference to other frames are [=Key Frames=] (carried in a [=Closed Loop Key OBU=] or an [=Open Loop Key OBU=]) and [=Intra frames=]. All other coded frames - including [=Inter Frames=], [=Switch Frames=], RAS frames, Bridge frames, TIP frames, and frames with [=show_existing_frame=] equal to 1 - have coding dependencies on other frames in the same or previous Temporal Units.
+Frames that can be decoded without reference to other frames are [=Key Frames=] (carried in a [=Closed Loop Key OBU=] or an [=Open Loop Key OBU=]) and [=Intra frames=]. All other coded frames - including [=Inter Frames=], [=Switch Frames=], random-access switch ([=RAS=]) frames, Bridge frames, TIP frames, and frames with [=show_existing_frame=] equal to 1 - have coding dependencies on other frames in the same or previous Temporal Units.
 
 A [=Closed Random Access=] is the random access process that applies to an extended layer whose first coded frame is a [=Key Frame=] carried in a [=Closed Loop Key OBU=]. It starts a new coded video sequence for the extended layer; the layer's reference frame buffers are invalidated and every subsequent frame of that layer can be decoded. This is the primary random-access mechanism.
 
 An [=Open Random Access=] is the random access process that applies to an extended layer whose first coded frame is a [=Key Frame=] carried in an [=Open Loop Key OBU=]. During sequential decoding, an [=Open Random Access=] point does not start a new coded video sequence; however, when a decoder initiates decoding at that point, the decoding process is treated as if it were the start of a new coded video sequence for the extended layer. [=Leading frames=] that follow an [=Open Random Access=] point MAY reference frames that precede it, and are discarded when decoding begins at the [=Open Random Access=] point.
 
-In addition to Key Frames, AV2 provides two further mechanisms that support random access or stream switching: a RAS frame (<code>OBU_RAS_FRAME</code>) is an inter-predicted frame that uses long-term reference frames and enables random access or switching without inserting a full key frame; a [=Switch Frame=] (<code>OBU_SWITCH</code>) is an inter-predicted frame that enables switching between representations at a given point, typically in adaptive streaming scenarios.
+In addition to Key Frames, AV2 provides two further mechanisms that support random access or stream switching: a [=RAS=] frame (<code>OBU_RAS_FRAME</code>) is an inter-predicted frame that uses long-term reference frames and enables random access or switching without inserting a full key frame; a [=Switch Frame=] (<code>OBU_SWITCH</code>) is an inter-predicted frame that enables switching between representations at a given point, typically in adaptive streaming scenarios.
 
 AV2 supports three scalability dimensions: temporal layers (identified by [=obu_tlayer_id=]), embedded layers (identified by [=obu_mlayer_id=]), and extended layers (identified by [=obu_xlayer_id=]). The reserved [=obu_xlayer_id=] value <code>GLOBAL_XLAYER_ID</code> (equal to 31, as defined in [[!AV2]]) denotes global scope and is used by OBUs that do not belong to any specific extended layer (such as the [=Temporal Delimiter OBU=]). A bitstream that uses a single distinct non-global value of [=obu_xlayer_id=] is a [=Singlestream=] bitstream; a bitstream that uses two or more distinct non-global values is a [=Multistream=] bitstream.
 
