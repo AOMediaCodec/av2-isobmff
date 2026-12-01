@@ -806,9 +806,7 @@ If a [=CMAF Video Track=] uses the brand <code>[=av02=]</code>, it is called a <
 
 # Common Encryption # {#CommonEncryption}
 
-<p><assert>[=CMAF AV2 Tracks=] and non-segmented AV2 files MAY be protected</assert>. <assert>If protected, they SHALL conform to [[!CENC]]</assert>. <assert>Protected files SHOULD use the <code>[=cbcs=]</code> protection scheme</assert> and <assert>MAY be protected using the <code>[=cenc=]</code> protection scheme</assert>.</p>
-
-<p><assert>When the protected scheme <code>[=cenc=]</code> is used, samples SHALL be protected using subsample encryption</assert> and <assert>SHALL NOT use pattern encryption</assert>.</p>
+<p><assert>[=CMAF AV2 Tracks=] and non-segmented AV2 files MAY be protected</assert>. <assert>If protected, they SHALL conform to [[!CENC]]</assert>. <assert>Protected files SHOULD use the <code>[=cbcs=]</code> protection scheme</assert>.</p>
 
 <assert>When the protected scheme <code>[=cbcs=]</code> is used, samples SHALL be protected using subsample encryption</assert> and <assert>SHALL use pattern encryption</assert>. [[!CENC]] recommends that the Block Pattern length be 10, i.e. <code>crypt_byte_block + skip_byte_block = 10</code>, where a Block is of size 16 bytes. In this specification, the combination of <code>crypt_byte_block</code> and <code>skip_byte_block</code> SHALL be one of the following, with the first one being recommended:
 - <assert><code>crypt_byte_block = 1</code> and <code>skip_byte_block = 9</code></assert>,
@@ -822,12 +820,12 @@ NOTE: [[!CENC]] allows derived specifications to require subsample encryption fo
 NOTE: Prefixing the [=Temporal Delimiter OBU=] and out-of-band config OBUs, or discarding in-sample config OBUs, per [[#av2-sample-reconstruction]]
 changes the clear byte counts. Readers adjust the subsample information accordingly before decryption.
 
+NOTE: The spec only defines the use of <code>cbcs<code> encryption scheme. Other modes are not supported.
+
 <p class="issue">Multi-key support (<code>multi_key_flag</code>, SAI <code>aux_info_type_parameter</code>,
 key-to-layer policy) is to be specified.</p>
 <p class="issue">Which <code>senc</code> versions SHALL be supported (e.g. version 1 for
 <code>multi_subindex</code>) is to be specified.</p>
-<p class="issue">Whether both <code>cenc</code> and <code>cbcs</code> are allowed, or only
-<code>cbcs</code>, is to be decided.</p>
 <p class="issue">Filtering of layers or OBUs from protected samples and its effect on subsample
 information is to be studied.</p>
 
