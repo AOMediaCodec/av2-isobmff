@@ -328,7 +328,7 @@ NOTE: This specification refers to <l spec=ISOBMFF>[=samples=]</l> as defined in
 
 A file conformant to this specification satisfies the following:
 - <assert>It SHALL conform to the normative requirements of [[!ISOBMFF]]</assert>
-- <assert>It SHALL have the <dfn value export for="ISOBMFF Brand">av02</dfn> brand among the compatible brands array of the FileTypeBox</assert>
+- <assert>It SHALL have the <dfn value export for="ISOBMFF Brand">av02</dfn> brand in the FileTypeBox</assert>
 - <assert>It SHALL contain at least one track using an [=AV2SampleEntry=], possibly transformed by encryption as specified in [[#CommonEncryption]]</assert>
 - <assert>It SHOULD indicate a structural ISOBMFF brand among the compatible brands array of the FileTypeBox, such as 'iso6'</assert>
 - <assert>It SHALL contain at least one [=AV2 sample=]</assert>
