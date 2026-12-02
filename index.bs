@@ -319,12 +319,12 @@ NOTE: Non-monotonic output mode is new in AV2; AV1 supports only the monotonic m
 
 ## AV2-ISOBMFF file
 
-A file conformant to this version of this specification offers the following non-exhaustive features signalled at the container level using codec-agnostic boxes:
+A file conformant to this version of this specification offers the following non-exhaustive list of features signalled at the container level using codec-agnostic boxes:
 - Single playable base content (single-layer)
 - Storage and identification of 1 or 3 colour channels (channel ordering and types)
 - Storage and identification of [=AV2 alpha video tracks=]
 
-    NOTE: More single-track features such as [=AV2 alpha layers=] are expected in a later version of this specification, once multi-layer capabilities can be signalled at the container level, for example with the LayerPropertyAssociationBox as proposed in the draft of ISOBMFF 14496-12 10th Edition.
+    NOTE: More single-track features (such as [=AV2 alpha layers=]) are expected to be signalled at the container level using codec-agnostic boxes in a later version of this specification, once multi-layer capabilities such as the LayerPropertyAssociationBox as proposed in the draft of ISOBMFF 14496-12 10th Edition are available. In the meantime, some multi-layer features (such as [=AV2 alpha layers=]) are limited in this version of this document to make sure they consistently work in later versions.
 
 - Buffer extents signalling (frame dimensions, bit depth)
 - Metadata carriage (ICC, Exif, XMP, ITU-T T.35)
@@ -392,7 +392,7 @@ NOTE: The third character in the <dfn>OutOfBandAV2SampleEntry</dfn> four-charact
 <b><code>ColourInformationBox</code>:</b>
 - <assert>Each [=layer=] in an [=AV2SampleEntry=] SHALL be described by at most one 'colr' box with the 'nclx' 'colour_type'.</assert>
 
-    NOTE: It means an [=AV2SampleEntry=] shall contain at most one direct sample entry child 'colr' box with the 'nclx' 'colour_type' because it describes the [=extended layer=] 0, [=embedded layer=] 0.
+    NOTE: This means an [=AV2SampleEntry=] shall contain at most one direct sample entry child 'colr' box with the 'nclx' 'colour_type' because it describes the [=extended layer=] 0, [=embedded layer=] 0.
 
 - Each value among <code>colour_primaries</code>, <code>transfer_characteristics</code>, and <code>matrix_coefficients</code> carried in a 'colr' box with the 'nclx' 'colour_type', for the [=layers=] it applies to:
     - <assert>SHALL equal the corresponding effective value carried by the associated [=AV2 bitstream=] as described in <a class="figure-ref" href="#figure-redundant-information">Figure</a>, unless that value is equal to 2 (<code>Unspecified</code>)</assert>;
