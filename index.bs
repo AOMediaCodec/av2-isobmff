@@ -275,13 +275,13 @@ url: https://www.iso.org/standard/84637.html#; spec: CENC; type: dfn;
 
 The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in BCP 14 [[!RFC2119]] [[!RFC8174]] when, and only when, they appear in all capitals, as shown here.
 
-All of the text of this specification is normative except sections explicitly marked as non-normative, examples, and notes.
+All of the text of this specification is normative except examples, notes, and sections explicitly marked as nonnormative.
 
-Examples in this specification are introduced with the words "for example" or are set apart from the normative text with <code>class="example"</code>, like this:
+Examples in this specification are introduced with the words <i>for example</i> or are set apart from the normative text with <code>class="example"</code>, like this:
 
 <div class="example" id="example-example"><a class="self-link" href="#example-example"></a>This is an example of an informative example.</div>
 
-Informative notes begin with the word "Note" and are set apart from the normative text with <code>class="note"</code>, like this:
+Informative notes begin with the word <i>Note</i> and are set apart from the normative text with <code>class="note"</code>, like this:
 
 NOTE: This is an example of an informative note.
 
