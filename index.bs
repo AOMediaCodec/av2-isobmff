@@ -21,11 +21,13 @@ url: https://www.iso.org/standard/95141.html#; spec: ISOBMFF; type: dfn;
     text: Sample Auxiliary Information
 
 url: https://www.iso.org/standard/95141.html#; spec: ISOBMFF; type: property;
+    text: alpx
     text: btrt
     text: clli
     text: colour_type
     text: colr
     text: ctts
+    text: depx
     text: iso3
     text: iso6
     text: mdcv
@@ -365,7 +367,9 @@ NOTE: The third character in the <dfn>OutOfBandAV2SampleEntry</dfn> four-charact
 
 <p><assert>An [=AV2SampleEntry=] SHALL contain exactly one [=AV2CodecConfigurationBox=] describing all [=extended layers=], [=embedded layers=], and [=temporal layers=] in the [=AV2SampleEntry=]. That [=AV2CodecConfigurationBox=] SHALL be a direct child box of the [=AV2SampleEntry=].</assert>
 
-<p><assert>Unless explicitly stated otherwise in the definition of a box, the direct child boxes of an [=AV2SampleEntry=] describe the extended layer 0, embedded layer 0 in the associated [=AV2 bitstream=] ([=obu_mlayer_id=] and [=obu_xlayer_id=] set to 0).</assert> <assert>Extended layer 0, embedded layer 0 in the associated [=AV2 bitstream=] SHALL be output as specified in the [=Singlestream=] and [=Multistream=] [=Full bitstream decoding=] process from Annex F of [[!AV2]].</assert> <assert>Extended layer 0, embedded layer 0 in the associated [=AV2 bitstream=] SHOULD contain playable base content as specified in Annex G of [[!AV2]].</assert></p>
+<p><assert>Unless explicitly stated otherwise in the definition of a box, the direct child boxes of an [=AV2SampleEntry=] describe the [=selected layers=] of that [=AV2SampleEntry=], as defined in [[#av2-layer-selection]].</assert></p>
+
+NOTE: Annex G of [[!AV2]] recommends that extended layer 0, embedded layer 0 contains playable base content. An [=AV2LayerSelectionBox=] lets a writer explicitly select the [=layers=] forming the presentation described by the direct child boxes of the [=AV2SampleEntry=].
 
 <p><assert>An [=AV2SampleEntry=] SHALL contain exactly one direct sample entry child 'colr' box with the 'nclx' 'colour_type'.</assert> <assert>Each [=layer=] in an [=AV2SampleEntry=] SHALL be described by at most one 'colr' box with the 'nclx' 'colour_type'.</assert></p>
 
@@ -379,7 +383,77 @@ Each value among <code>colour_primaries</code>, <code>transfer_characteristics</
 
 NOTE: An [=AV2SampleEntry=] may contain additional direct child boxes permitted by [[!ISOBMFF]] for a [=VisualSampleEntry=], such as 'colr' with a 'colour_type' value other than 'nclx', 'pasp', 'clli', 'mdcv' or 'btrt'. They may be located before and/or after the [=AV2CodecConfigurationBox=].
 
-NOTE: The <code>LayerPropertyContainerBox</code> as defined in the draft of ISOBMFF 14496-12 10th Edition allows for associating other extended layers or other embedded layers with direct or indirect sample entry child boxes.
+NOTE: The <code>LayerPropertyContainerBox</code> as defined in the draft of ISOBMFF 14496-12 10th Edition allows for associating properties with specific layers. The [=selected layers=] are already described by the direct child boxes of the [=AV2SampleEntry=], so such associations are expected to only describe [=layers=] that are not [=selected layers=]. This way, readers that do not support such associations still present the [=selected layers=] correctly.
+
+### AV2 Layer Selection Box ### {#av2-layer-selection}
+
+#### Description #### {#av2-layer-selection-description}
+
+The <dfn>AV2LayerSelectionBox</dfn> identifies the [=layers=] of the associated [=AV2 bitstream=] that form the presentation described by the direct child boxes of an [=AV2SampleEntry=].
+
+<p><assert>An [=OutOfBandAV2SampleEntry=] SHALL contain at most one [=AV2LayerSelectionBox=].</assert> <assert>If present, the [=AV2LayerSelectionBox=] SHALL be a direct child box of the [=OutOfBandAV2SampleEntry=].</assert> <assert>An [=InBandAV2SampleEntry=] SHALL NOT contain an [=AV2LayerSelectionBox=].</assert></p>
+
+<p class="issue">Editor's note: How to handle layer selection for an [=InBandAV2SampleEntry=] needs further study. Its [=InBandAV2CodecConfigurationBox=] carries no [=OBUs=], so an operating point cannot be identified out-of-band, and layer presence may change during the sequence. Without an [=AV2LayerSelectionBox=], the direct child boxes describe all [=layers=], so a single 'pixi' box cannot describe, for example, an in-band stereoscopic bitstream.</p>
+
+The <dfn>selected layers</dfn> of an [=AV2SampleEntry=] are:
+- if the [=AV2SampleEntry=] contains no [=AV2LayerSelectionBox=], all [=extended layers=] and [=embedded layers=] of the associated [=AV2 bitstream=];
+- otherwise, the [=layers=] identified by its [=AV2LayerSelectionBox=], as specified in [[#av2-layer-selection-semantics]].
+
+The following applies to the [=selected layers=] of an [=AV2SampleEntry=]:
+- <assert>The [=selected layers=] SHALL be decodable without the [=layers=] that are not [=selected layers=]: the decoding of a [=selected layer=] SHALL NOT use data from a [=layer=] that is not a [=selected layer=].</assert>
+- <assert>Decoding the [=selected layers=] and presenting them as described by the direct child boxes of the [=AV2SampleEntry=] SHALL result in a complete presentation of the content.</assert> <assert>In particular, if the presentation requires [=application alpha=], the [=layer=] carrying it SHALL be a [=selected layer=].</assert>
+
+NOTE: The [=layers=] that are not [=selected layers=] can carry, for example, additional views, gain maps, or other information that a reader can ignore without breaking the presentation.
+
+<p><assert>A reader that does not process any description of the [=layers=] that are not [=selected layers=] SHALL only output the [=selected layers=].</assert> <assert>Such a reader MAY discard the [=OBUs=] of [=layers=] that are not [=selected layers=] before decoding.</assert></p>
+
+NOTE: A 'pixi' box describes at most one set of color channels, see [[#channels]]. An [=AV2 bitstream=] with more than one [=layer=] carrying color information, such as a stereoscopic bitstream, therefore uses an [=AV2LayerSelectionBox=], for example to select the [=layers=] of a single view.
+
+<p class="issue">Editor's note: <code>a2ls</code> is a placeholder four-character code.</p>
+
+<p class="issue">Editor's note: Should <code>target_type</code> equal to 0 be removed, requiring the [=AV2 bitstream=] to carry an [=Operating Point Set OBU=] whenever not all [=layers=] are [=selected layers=]?</p>
+
+<p class="issue">Editor's note: The profile, level, and tier signalled in the [=AV2CodecConfigurationBox=] describe all [=layers=]. Whether the decoding requirements of the [=selected layers=] alone should be signalled needs further study.</p>
+
+#### Syntax #### {#av2-layer-selection-syntax}
+
+```cpp
+aligned(8) class AV2LayerSelectionBox extends Box('a2ls')
+{
+  unsigned int(1) target_type;
+  unsigned int(7) reserved = 0;
+  if (target_type == 0) {
+    unsigned int(8) layer_count_minus1;
+    for (i = 0; i < layer_count_minus1 + 1; ++i) {
+      unsigned int(16) layer_id;
+    }
+  } else {
+    unsigned int(16) reconstruction_point_id;
+  }
+}
+```
+
+#### Semantics #### {#av2-layer-selection-semantics}
+
+<code>target_type</code> equal to 0 specifies that the [=selected layers=] are identified by a list of layer-identifying integers. <code>target_type</code> equal to 1 specifies that the [=selected layers=] are identified by a single reconstruction point-identifying integer. Both are defined in [[#layer-identification]].
+
+<p><assert><code>reserved</code> SHALL be set to 0. Readers SHALL ignore its value.</assert></p>
+
+<code>layer_count_minus1</code> plus 1 is the number of <code>layer_id</code> values.
+
+<code>layer_id</code> is a layer-identifying integer as defined in [[#layer-identification]].
+- <assert>The three most significant bits of <code>layer_id</code> SHALL be set to 0.</assert>
+- <assert>The <code>layer_id</code> values in an [=AV2LayerSelectionBox=] SHALL be distinct.</assert>
+- <assert>The [=selected layers=] SHALL be the union of the [=layers=] identified by all <code>layer_id</code> values.</assert>
+
+<code>reconstruction_point_id</code> is a reconstruction point-identifying integer as defined in [[#layer-identification]].
+- <assert>The four most significant bits of <code>reconstruction_point_id</code> SHALL be set to 0.</assert>
+- <assert><code>reconstruction_point_id</code> SHALL identify exactly one operating point: its three least significant bits SHALL NOT be equal to 7.</assert>
+
+    <p class="issue">Editor's note: The value 7 identifies all operating points of an operating point set (see [[#layer-identification]]) rather than an actual operating point. It is excluded so that the [=selected layers=] always correspond to a single operating point, which a decoder can be configured with. The union of the layers of several operating points is not necessarily decodable on its own or a complete presentation.</p>
+
+- <assert>The identified operating point SHALL be defined by an [=Operating Point Set OBU=] carried in the [=OutOfBandAV2CodecConfigurationBox=] of the [=AV2SampleEntry=].</assert>
+- <assert>The [=selected layers=] SHALL be the [=layers=] included in the identified operating point.</assert>
 
 ### AV2 Codec Configuration Box ### {#av2c}
 
@@ -535,15 +609,12 @@ The following table lists fields that can be found at the container level and in
             <td>[=Layer Configuration Record OBU=] <code>lcr_bit_depth_idc</code></td>
         </tr>
         <tr>
-            <td rowspan=4>Channel count and types</td>
-            <td rowspan=4>'pixi' <code>num_channels</code>, <code>channel_idc</code></td>
+            <td rowspan=3>Channel count and types</td>
+            <td rowspan=3>'pixi' <code>num_channels</code>, <code>channel_idc</code></td>
             <td>[=Sequence Header OBU=] <code>chroma_format_idc</code> (one or three channels)</td>
         </tr>
         <tr>
             <td>[=Layer Configuration Record OBU=] <code>lcr_chroma_format_idc</code>, <code>lcr_layer_type</code>, <code>lcr_auxiliary_type</code> (alpha, depth, segmentation, or gain map [=embedded layer=])</td>
-        </tr>
-        <tr>
-            <td>[=Atlas Segment Info OBU=] <code>ats_msi_alpha_segment_flag</code> (alpha [=extended layer=])</td>
         </tr>
         <tr>
             <td>[=Operating Point Set OBU=] <code>ops_intent</code> (alpha, depth, or gain map [=extended layer=])</td>
@@ -581,6 +652,8 @@ The following table lists fields that can be found at the container level and in
 
 NOTE: In AV2, CICP information can also be carried by a [=Content Interpretation OBU=], but this OBU type is forbidden in files conformant to this specification.
 
+NOTE: The <code>ats_msi_alpha_segment_flag</code> field of an [=Atlas Segment Info OBU=] signals [=in-place alpha=]. It is therefore not a source of channel type information for a 'pixi' box, see [[#alpha]].
+
 ### Sync sample ### {#sync-sample}
 
 <p>An [=AV2 sample=] is a <dfn>sync AV2 sample</dfn> if, for every [=coded extended layer unit=] present in the [=AV2 sample=], the first coded frame OBU of that coded extended layer unit has <code>obu_type</code> equal to <code>OBU_CLOSED_LOOP_KEY</code>. Such an [=AV2 sample=] is a [=Closed Random Access=] point for the carried bitstream and corresponds to a SAP of type 1 or 2 as defined in Annex I of [[!ISOBMFF]].</p>
@@ -591,7 +664,7 @@ NOTE: In ISOBMFF terms, sync samples are signalled using the SyncSampleBox ('sts
 
 ### Layers
 
-#### Ordering and identification
+#### Ordering and identification #### {#layer-identification}
 
 <p>Codec-agnostic boxes in an [=AV2SampleEntry=] may refer to layers or reconstruction points through single-integer identifiers. This section defines how this is mapped to [[!AV2]] [=layers=] and operating points.</p>
 
@@ -616,18 +689,51 @@ NOTE: The <code>target_id</code> field of the <code>LayerPropertyAssociationBox<
 
 <p>In [[!AV2]], layer and operating point presence may change over time. <assert>Signalled [=layer=] and reconstruction point identifiers SHALL identify non-empty sets for each sample in the associated track.</assert></p>
 
+#### Alpha #### {#alpha}
+
+The term <dfn>application alpha</dfn> refers to alpha information that is output to the application as a separate [=layer=], for example a [=layer=] whose [=Layer Configuration Record OBU=] has <code>lcr_layer_type</code> equal to <code>AUX_LAYER</code> and <code>lcr_auxiliary_type</code> equal to <code>ALPHA_AUX</code>. The application decides how to use it, for example to composite the decoded video over a background.
+
+The term <dfn>in-place alpha</dfn> refers to alpha information used by the multistream composition process described in Annex D of [[!AV2]], i.e. alpha segments signalled by <code>ats_msi_alpha_segment_flag</code> in an [=Atlas Segment Info OBU=] with <code>ats_atlas_segment_mode_idc</code> equal to <code>MULTISTREAM_ALPHA_ATLAS</code>. It is consumed when producing the composited frame and is not output to the application.
+
+<p><assert>[=in-place alpha|In-place alpha=] SHALL NOT be described as an alpha channel by a 'pixi' box.</assert></p>
+
+NOTE: Annex D of [[!AV2]] is informative, and decoders are not required to implement the multistream composition process.
+
+<p class="issue">Editor's note: How the direct child boxes of an [=AV2SampleEntry=] describe a presentation produced by the multistream composition process (the composited frame or its input [=layers=]) needs further study.</p>
+
 #### Channels #### {#channels}
 
-In an [=AV2 sample=], the following applies to each [=layer=] associated with a 'pixi' box:
+<p>The direct child 'pixi' box of an [=AV2SampleEntry=] describes the channels of all [=selected layers=] of that [=AV2SampleEntry=]:</p>
+- <assert>The channels of the [=selected layers=] SHALL be listed in increasing order of <code>xlayer_id</code>, then in increasing order of <code>mlayer_id</code>.</assert>
+- <assert>The channels of a single [=selected layer=] SHALL be listed consecutively, in the order of the planes of that [=layer=]: Y, U, and V for a [=layer=] with three planes, and a single channel for a [=layer=] with one plane.</assert>
+- <assert>The <code>num_channels</code> value of the 'pixi' box SHALL be equal to the total number of planes of the [=selected layers=].</assert>
+
+NOTE: A given value of <code>channel_idc</code> greater than 1 can only be used once in a 'pixi' box, as specified in [[!ISOBMFF]]. The [=selected layers=] therefore include at most one set of color channels, at most one alpha channel, and at most one depth channel.
+
+In an [=AV2 sample=], the following applies to each [=selected layer=]:
 - <assert>If the 'pixi' box describes a channel to be a color channel (<code>channel_idc</code> values such as 2, 3, 4, and 7), the corresponding [=layer=] in the [=AV2 sample=] SHALL contain color information: if signalled, the <code>lcr_layer_type</code> field of its associated [=Layer Configuration Record OBU=] SHALL be set to 0 (<code>TEXTURE_LAYER</code>).</assert>
-- <assert>If the 'pixi' box describes a channel to be a color channel (<code>channel_idc</code> values such as 2, 3, 4, and 7), the corresponding [=layer=] in the [=AV2 sample=] SHOULD be described by a 'colr' box.</assert>
+- <assert>If the 'pixi' box describes a channel to be an alpha channel (<code>channel_idc</code> 5), the corresponding [=layer=] in the [=AV2 sample=] SHALL carry [=application alpha=].</assert>
 - <assert>If the 'pixi' box describes a channel to be an alpha channel (<code>channel_idc</code> 5), respectively depth channel (<code>channel_idc</code> 6), the corresponding [=layer=] in the [=AV2 sample=] SHALL contain alpha information, respectively depth information, signalled by at least one of the means described in <a class="figure-ref" href="#figure-redundant-information">Figure</a>.</assert>
+- <assert>If a [=selected layer=] carries [=application alpha=], respectively depth information signalled by at least one of the means described in <a class="figure-ref" href="#figure-redundant-information">Figure</a>, the 'pixi' box SHALL describe its channel as an alpha channel (<code>channel_idc</code> 5), respectively a depth channel (<code>channel_idc</code> 6).</assert>
+- <assert>If a [=selected layer=] carries neither color, alpha, nor depth information, such as a segmentation or gain map [=layer=], the 'pixi' box SHALL describe its channels with a <code>channel_idc</code> value indicating unspecified content.</assert>
 - <assert>If the 'pixi' box describes a channel with <code>subsampling_flag</code> set to 1, the corresponding [=layer=] in the [=AV2 sample=] SHALL have the same subsampling pattern, signalled by at least one of the means described in <a class="figure-ref" href="#figure-redundant-information">Figure</a>.</assert>
 - <assert>If the 'pixi' box describes a channel, the corresponding [=layer=] in the [=AV2 sample=] SHALL have the value of the <code>BitDepth</code> variable computed from its associated [=Sequence Header OBU=] equal to the value of the 'pixi' box's channel's <code>bits_per_channel</code> value.</assert>
 
-    NOTE: Channels of different types of [=layers=], such as texture and alpha, may have different bit depths, but all channels in a single 'pixi' box shall have the same <code>bits_per_channel</code> value because AV2 does not support different bit depths within a single [=layer=].
+    NOTE: Channels of different types of [=layers=], such as texture and alpha, may have different bit depths, but all channels of a single [=layer=] have the same <code>bits_per_channel</code> value because AV2 does not support different bit depths within a single [=layer=].
 
 - <assert>The <code>component_format</code> of every channel in the 'pixi' box SHALL indicate an unsigned integer format.</assert>
+
+NOTE: As a result, a reader can determine from the 'pixi' box alone whether the [=selected layers=] carry alpha or depth information, without parsing [=OBUs=].
+
+<p><assert>The direct child 'colr' box with the 'nclx' 'colour_type' of an [=AV2SampleEntry=] applies to the [=selected layers=] whose channels the 'pixi' box describes as color channels.</assert></p>
+
+<p><assert>If the 'pixi' box describes an alpha channel, the [=AV2SampleEntry=] SHALL contain exactly one direct child 'alpx' box, which applies to the color channels and the alpha channel described by the 'pixi' box.</assert> <assert>Otherwise, the [=AV2SampleEntry=] SHALL NOT contain an 'alpx' box.</assert></p>
+
+NOTE: [[!AV2]] does not signal whether alpha is premultiplied, so the 'alpx' box is the only source of this information.
+
+<p><assert>If the 'pixi' box describes a depth channel, the [=AV2SampleEntry=] SHOULD contain exactly one direct child 'depx' box, which applies to the depth channel described by the 'pixi' box.</assert> <assert>Otherwise, the [=AV2SampleEntry=] SHALL NOT contain a 'depx' box.</assert></p>
+
+<p class="issue">Editor's note: 'alpx' and 'depx' are defined in [[!ISOBMFF]] 9th edition for alpha and depth video tracks. Their use for [=layers=] of a multi-layer track, and whether 'depx' should be mandatory, need to be checked against the published text.</p>
 
 <p class="issue">Editor's note: 'pixi' semantics follow the FDIS of [[!ISOBMFF]] 9th edition (Tables 8 and 9) and need re-checking against the published text. Open issues: the <code>component_format</code> value for unsigned integer (ISO/IEC 23001-17); <code>channel_idc</code> for channels with no defined meaning (segmentation, gain map).</p>
 
