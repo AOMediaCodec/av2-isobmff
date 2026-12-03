@@ -64,7 +64,6 @@ url: https://av2.aomedia.org/v1.0.0/index.html#obu_header_syntax; spec: AV2; typ
 
 url: https://av2.aomedia.org/v1.0.0/index.html#operating_point_set_obu_semantics; spec: AV2; type: dfn;
     text: operating point
-    text: operating points
     text: operating point set
 
 url: https://av2.aomedia.org/v1.0.0/index.html#content_interpretation_obu_syntax; spec: AV2; type: dfn;
