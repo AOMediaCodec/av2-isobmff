@@ -36,6 +36,12 @@ url: https://www.iso.org/standard/95141.html#; spec: ISOBMFF; type: property;
     text: pixi
     text: saiz
     text: stts
+    text: free
+    text: skip
+    text: stss
+    text: tfhd
+    text: trex
+    text: px_flags
 
 url: https://www.iso.org/standard/89120.html#; spec: 23001-17; type: property;
     text: ilce
@@ -55,6 +61,11 @@ url: https://av2.aomedia.org/v1.0.0/index.html#obu; spec: AV2; type: dfn;
 
 url: https://av2.aomedia.org/v1.0.0/index.html#obu_header_syntax; spec: AV2; type: dfn;
     text: OBU Header
+
+url: https://av2.aomedia.org/v1.0.0/index.html#operating_point_set_obu_semantics; spec: AV2; type: dfn;
+    text: operating point
+    text: operating points
+    text: operating point set
 
 url: https://av2.aomedia.org/v1.0.0/index.html#content_interpretation_obu_syntax; spec: AV2; type: dfn;
     text: Content Interpretation OBU
@@ -359,7 +370,7 @@ class InBandAV2SampleEntry extends AV2SampleEntry('avI2') {
 
 NOTE: The third character in the <dfn>OutOfBandAV2SampleEntry</dfn> four-character code is an ASCII zero (0x30). The third character in the <dfn>InBandAV2SampleEntry</dfn> four-character code is an ASCII uppercase "i" (0x49).
 
-<p>An <dfn>OutOfBandAV2SampleEntry</dfn> contains an <dfn>OutOfBandAV2CodecConfigurationBox</dfn> and an <dfn>InBandAV2SampleEntry</dfn> contains an <dfn>InBandAV2CodecConfigurationBox</dfn>.</p>
+<p>An [=OutOfBandAV2SampleEntry=] contains an [=OutOfBandAV2CodecConfigurationBox=] and an [=InBandAV2SampleEntry=] contains an [=InBandAV2CodecConfigurationBox=].</p>
 
 <p><assert>An [=InBandAV2SampleEntry=] MAY be used instead of an [=OutOfBandAV2SampleEntry=], if the content of an [=OBU=] of a type that may be carried by an [=OutOfBandAV2CodecConfigurationBox=] changes during the sequence, and if that sequence cannot be split into multiple [=OutOfBandAV2SampleEntries=]. Otherwise, an [=OutOfBandAV2SampleEntry=] SHOULD be used.</assert></p>
 
@@ -415,11 +426,13 @@ An <dfn>In-band OBU</dfn> is an [=OBU=] of any of the following types:
 - <code>OBU_METADATA_SHORT</code> with <code>obu_xlayer_id</code> not equal to <code>GLOBAL_XLAYER_ID</code> or <code>metadata_is_suffix</code> equal to 1
 - <code>OBU_METADATA_GROUP</code> with <code>obu_xlayer_id</code> not equal to <code>GLOBAL_XLAYER_ID</code> or <code>metadata_is_suffix</code> equal to 1
 
-<p><assert>An [=OutOfBandAV2CodecConfigurationBox=] MAY carry [=Possibly out-of-band OBUs=].</assert> <assert>An [=OutOfBandAV2CodecConfigurationBox=] SHALL NOT carry [=In-band OBUs=], [=Temporal Delimiter OBUs=], [=Content Interpretation OBUs=], or [=Padding OBUs=].</assert></p>
+<p><assert>An <dfn>OutOfBandAV2CodecConfigurationBox</dfn> MAY carry [=Possibly out-of-band OBUs=].</assert> <assert>An [=OutOfBandAV2CodecConfigurationBox=] SHALL NOT carry [=In-band OBUs=], [=Temporal Delimiter OBUs=], [=Content Interpretation OBUs=], or [=Padding OBUs=].</assert></p>
 
 <p><assert>There SHOULD NOT be any [=Metadata OBU=] carried by an [=OutOfBandAV2CodecConfigurationBox=] if a codec-agnostic carriage solution exists for that metadata.</assert></p>
 
 <p><assert>The [=OBUs=] carried by an [=OutOfBandAV2CodecConfigurationBox=] SHALL appear in the order specified by the [=ordering of OBUs in a temporal unit=] in [[!AV2]], with the [=grouped high level syntax block=] being present.</assert></p>
+
+<p><assert> The <dfn>InBandAV2CodecConfigurationBox</dfn> only carries the minimum information required to instantiate the decoder and any capabilities REQUIRED to decode the stream. </assert></p>
 
 #### Syntax
 
@@ -606,7 +619,7 @@ NOTE: The <code>layer_id</code> field of the <code>LayerSelectorProperty</code> 
 NOTE: The <code>target_id</code> field of the <code>LayerPropertyAssociationBox</code> as defined in the draft of ISOBMFF 14496-12 10th Edition is a single integer identifying a layer when the <code>target_type</code> flag is set to 0.
 
 A reconstruction point-identifying integer is considered to contain:
-- in the three least significant bits, the 0-based index <code>i</code> of the identified [=operating point=], or the value 7 to identify all [=operating points=] in the identified operating point set;
+- in the three least significant bits, the 0-based index <code>i</code> of the identified [=operating point=], or the value 7 to identify all [=operating points=] in the identified [=operating point set=];
 - in the next four least significant bits, the 0-based <code>ops_id</code> of the identified operating point set; and
 - in the next five least significant bits, the 0-based <code>xlayer_id</code> of the identified [=extended layer=], or the value 31 (<code>GLOBAL_XLAYER_ID</code>) to identify all extended layers.
 
@@ -664,7 +677,7 @@ NOTE: It is important to note that while the <code>[=cmf2=]</code> brand does no
 
 <p><assert>For compatibility reasons, when the <code>[=cmf2=]</code> brand is used, the <code>[=cmfc=]</code> brand SHOULD also be included in the <code>FileTypeBox</code>.</assert></p>
 
-If a [=CMAF Video Track=] uses the brand <code>[=av02=]</code>, it is called a <dfn>CMAF AV2 Track</dfn> and the following constraints, defining the <dfn>CMAF Media Profile for AV2</dfn>, apply:
+If a [=CMAF Video Track=] uses the brand <code>av02</code>, it is called a <dfn>CMAF AV2 Track</dfn> and the following constraints, defining the <dfn>CMAF Media Profile for AV2</dfn>, apply:
 - <assert>it SHALL use an [=AV2SampleEntry=], possibly transformed by encryption as specified in [[#CommonEncryption]]</assert>;
 - <assert>it MAY use multiple sample entries, and in that case the following values SHALL not change in the track</assert>:
     - <code>seq_profile_idc</code>
