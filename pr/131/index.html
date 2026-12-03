@@ -1491,7 +1491,7 @@ Possible extra rowspan handling
 </style>
 <meta content="Bikeshed version d113b2e81, updated Tue Jun 9 14:57:55 2026 -0700" name="generator"/>
 <link href="https://aomediacodec.github.io/av2-isobmff/v1.0.0.html" rel="canonical"/>
-<meta content="949c5bb4907af3e785032e468b1732d2d847fcf7" name="revision"/>
+<meta content="79df619bdccaffaff3c5e68f9131bada0d0cf045" name="revision"/>
 <meta content="dark light" name="color-scheme"/>
 <style>/* Boilerplate: style-autolinks */
 .css.css, .property.property, .descriptor.descriptor {
@@ -2939,7 +2939,7 @@ figcaption.has-figure-number::before { content: none !important; }
 </p>
 <h1 class="no-ref p-name" id="title">AV2 Codec ISO Media File Format Binding</h1>
 <h2 class="heading no-num no-ref no-toc settled" id="profile-and-date"><span class="content">Working Group Draft,
-    <time class="dt-updated" datetime="2026-12-01">1 December 2026</time></span></h2>
+    <time class="dt-updated" datetime="2026-12-02">2 December 2026</time></span></h2>
 <div data-fill-with="spec-metadata">
 <dl>
 <dt>This version:
@@ -3034,10 +3034,10 @@ figcaption.has-figure-number::before { content: none !important; }
 <main>
 <h2 class="heading settled" data-level="1" id="terminology"><span class="secno">1. </span><span class="content">Terminology</span><a class="self-link" href="#terminology"></a></h2>
 <p>The key words "<span class="rfc-keyword">MUST</span>", "<span class="rfc-keyword">MUST NOT</span>", "<span class="rfc-keyword">REQUIRED</span>", "<span class="rfc-keyword">SHALL</span>", "<span class="rfc-keyword">SHALL NOT</span>", "<span class="rfc-keyword">SHOULD</span>", "<span class="rfc-keyword">SHOULD NOT</span>", "<span class="rfc-keyword">RECOMMENDED</span>", "<span class="rfc-keyword">NOT RECOMMENDED</span>", "<span class="rfc-keyword">MAY</span>", and "<span class="rfc-keyword">OPTIONAL</span>" in this document are to be interpreted as described in BCP 14 <a data-link-type="biblio" href="#biblio-rfc2119" title="Key words for use in RFCs to Indicate Requirement Levels">[RFC2119]</a> <a data-link-type="biblio" href="#biblio-rfc8174" title="Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words">[RFC8174]</a> when, and only when, they appear in all capitals, as shown here.</p>
-<p>All of the text of this specification is normative except sections explicitly marked as non-normative, examples, and notes.</p>
-<p>Examples in this specification are introduced with the words "for example" or are set apart from the normative text with <code>class="example"</code>, like this:</p>
+<p>All of the text of this specification is normative except examples, notes, and sections explicitly marked as nonnormative.</p>
+<p>Examples in this specification are introduced with the words <i>for example</i> or are set apart from the normative text with <code>class="example"</code>, like this:</p>
 <div class="example" id="example-example"><a class="self-link" href="#example-example"></a><a class="self-link" href="#example-example"></a>This is an example of an informative example.</div>
-<p>Informative notes begin with the word "Note" and are set apart from the normative text with <code>class="note"</code>, like this:</p>
+<p>Informative notes begin with the word <i>Note</i> and are set apart from the normative text with <code>class="note"</code>, like this:</p>
 <p class="note" role="note"><span class="marker">NOTE:</span> This is an example of an informative note.</p>
 <p class="back-to-toc-wrapper"><a class="back-to-toc" href="#toc">↑ Back to Table of Contents</a></p><h2 class="heading settled" data-level="2" id="bitstream-features-overview"><span class="secno">2. </span><span class="content">Bitstream features overview</span><a class="self-link" href="#bitstream-features-overview"></a></h2>
 <p>An <a data-link-type="dfn" href="https://av2.aomedia.org/v1.0.0/index.html#bitstream" id="ref-for-bitstream">AV2 bitstream</a> is composed of a sequence of <a data-link-type="dfn" href="https://av2.aomedia.org/v1.0.0/index.html#obu" id="ref-for-obu">OBUs</a> (Open Bitstream Units), grouped into <a data-link-type="dfn" href="https://av2.aomedia.org/v1.0.0/index.html#temporal-units" id="ref-for-temporal-units">Temporal Units</a>. A Temporal Unit consists of a <a data-link-type="dfn" href="https://av2.aomedia.org/v1.0.0/index.html#temporal-delimiter-obu" id="ref-for-temporal-delimiter-obu">Temporal Delimiter OBU</a> and all following OBUs up to, but not including, the next Temporal Delimiter OBU. Each Temporal Unit is associated with a single presentation time.</p>
@@ -3400,10 +3400,8 @@ A <a data-link-type="dfn" href="https://av2.aomedia.org/v1.0.0/index.html#genera
 
    </li></ul>
 <p><span id="assert-5358473a">Version 1 and version 2 of the <a class="css property" data-link-type="property" data-refhint-key="7b11590e" href="https://www.iso.org/standard/95141.html#" id="ref-for-something⑧⑨">saiz</a> box as defined in <a data-link-type="biblio" href="#biblio-isobmff" title="Information technology — Coding of audio-visual objects — Part 12: ISO base media file format">[ISOBMFF]</a> SHALL be supported</span>.</p>
-<p class="note" role="note"><span class="marker">NOTE:</span> <a data-link-type="biblio" href="#biblio-cenc" title="Information technology — MPEG systems technologies — Part 7: Common encryption in ISO base media file format files">[CENC]</a> allows derived specifications to require subsample encryption for tracks not using NAL structured video, as is the case for AV2.</p>
 <p class="note" role="note"><span class="marker">NOTE:</span> Prefixing the <a data-link-type="dfn" href="https://av2.aomedia.org/v1.0.0/index.html#temporal-delimiter-obu" id="ref-for-temporal-delimiter-obu⑥">Temporal Delimiter OBU</a> and out-of-band config OBUs, or discarding in-sample config OBUs, per <a href="#av2-sample-reconstruction">§ 3.3.7.1 AV2 sample reconstruction</a>
-changes the clear byte counts. Readers adjust the subsample information accordingly before decryption.</p>
-<p class="note" role="note"><span class="marker">NOTE:</span> The spec only defines the use of <code>cbcs<code> encryption scheme. Other modes are not supported.</code></code></p>
+changes the clear byte counts. Readers need to adjust the subsample information accordingly before decryption.</p>
 <p class="issue" id="issue-49d29f30"><a class="self-link" href="#issue-49d29f30"></a>Multi-key support (<code>multi_key_flag</code>, SAI <code>aux_info_type_parameter</code>,
 key-to-layer policy) is to be specified.</p>
 <p class="issue" id="issue-4fb05633"><a class="self-link" href="#issue-4fb05633"></a>Which <code>senc</code> versions <span class="rfc-keyword">SHALL</span> be supported (e.g. version 1 for

@@ -1491,7 +1491,7 @@ Possible extra rowspan handling
 </style>
 <meta content="Bikeshed version NORMALIZED" name="generator"/>
 <link href="https://aomediacodec.github.io/av2-isobmff/v1.0.0.html" rel="canonical"/>
-<meta content="949c5bb4907af3e785032e468b1732d2d847fcf7" name="revision"/>
+<meta content="79df619bdccaffaff3c5e68f9131bada0d0cf045" name="revision"/>
 <meta content="dark light" name="color-scheme"/>
 <style>/* Boilerplate: style-autolinks */
 .css.css, .property.property, .descriptor.descriptor {
@@ -3111,14 +3111,14 @@ specification
 is
 normative
 except
+examples,
+notes,
+and
 sections
 explicitly
 marked
 as
-non-normative,
-examples,
-and
-notes.
+nonnormative.
 </p>
 <p>
 Examples
@@ -3130,8 +3130,10 @@ introduced
 with
 the
 words
-"for
-example"
+<i>
+for
+example
+</i>
 or
 are
 set
@@ -3168,7 +3170,9 @@ begin
 with
 the
 word
-"Note"
+<i>
+Note
+</i>
 and
 are
 set
@@ -9607,31 +9611,6 @@ supported
 <p class="note" role="note">
 <span class="marker">
 <ins class="diff-new">NOTE:
-</ins></span><a data-link-type="biblio" href="#biblio-cenc" title="Information technology — MPEG systems technologies — Part 7: Common encryption in ISO base media file format files"><ins class="diff-new">
-[CENC]
-</ins></a><ins class="diff-new">
-allows
-derived
-specifications
-to
-require
-subsample
-encryption
-for
-tracks
-not
-using
-NAL
-structured
-video,
-as
-is
-the
-case
-for
-AV2.
-</ins></p><p class="note" role="note"><span class="marker"><ins class="diff-new">
-NOTE:
 </ins></span><ins class="diff-new">
 Prefixing
 the
@@ -9662,6 +9641,8 @@ clear
 byte
 counts.
 Readers
+need
+to
 adjust
 the
 subsample
@@ -9669,27 +9650,7 @@ information
 accordingly
 before
 decryption.
-</ins></p><p class="note" role="note"><span class="marker"><ins class="diff-new">
-NOTE:
-</ins></span><ins class="diff-new">
-The
-spec
-only
-defines
-the
-use
-of
-</ins><code><ins class="diff-new">
-cbcs
-</ins><code><ins class="diff-new">
-encryption
-scheme.
-Other
-modes
-are
-not
-supported.
-</ins></code></code></p><p class="issue" id="issue-49d29f30"><a class="self-link" href="#issue-49d29f30"></a><ins class="diff-new">
+</ins></p><p class="issue" id="issue-49d29f30"><a class="self-link" href="#issue-49d29f30"></a><ins class="diff-new">
 Multi-key
 support
 (
@@ -10217,6 +10178,9 @@ cbcs
 </span>.
 </li>
 </ul>
+</li>
+</ul>
+</li>
 <del class="diff-old">for
 the
 protected
@@ -10264,10 +10228,7 @@ any
 trailing
 bits)
 .
-</del>
-</li>
-</ul>
-<del class="diff-old">NOTE:
+NOTE:
 As
 a
 result
@@ -10380,7 +10341,6 @@ for
 cenc
 .
 </del>
-</li>
 </ul>
 <h2 class="heading settled" data-level="6" id="codecsparam">
 <span class="secno">
