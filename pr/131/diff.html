@@ -1491,7 +1491,7 @@ Possible extra rowspan handling
 </style>
 <meta content="Bikeshed version NORMALIZED" name="generator"/>
 <link href="https://aomediacodec.github.io/av2-isobmff/v1.0.0.html" rel="canonical"/>
-<meta content="79df619bdccaffaff3c5e68f9131bada0d0cf045" name="revision"/>
+<meta content="8fb92ff6c6de1c9b5c967922f5f7929116ce4168" name="revision"/>
 <meta content="dark light" name="color-scheme"/>
 <style>/* Boilerplate: style-autolinks */
 .css.css, .property.property, .descriptor.descriptor {
@@ -9405,17 +9405,16 @@ to
 </a>
 </span>.
 <del class="diff-old">Files
-</del>
-<span id="assert-654eced2">
-<ins class="diff-chg">Protected
-files
-</ins>
 SHOULD
-<del class="diff-old">be
+be
 protected
 using
 </del>
-<ins class="diff-chg">use
+<span id="assert-72cc471f">
+<ins class="diff-chg">Protected
+files
+SHALL
+use
 </ins>
 the
 <code>
@@ -9986,7 +9985,9 @@ OBUs
 </a>,
 the
 following
-<ins class="diff-new">sections
+<del class="diff-old">applies:
+</del>
+<ins class="diff-chg">sections
 SHALL
 always
 remain
@@ -9996,48 +9997,53 @@ tile
 group
 header
 (including
-</ins><code><ins class="diff-new">
+</ins><code><ins class="diff-chg">
 frame_header()
-</ins></code><ins class="diff-new">
+</ins></code><ins class="diff-chg">
 or
-</ins><code><ins class="diff-new">
+</ins><code><ins class="diff-chg">
 frame_header_copy()
-</ins></code><ins class="diff-new">
+</ins></code><ins class="diff-chg">
 )
 and
 every
-</ins><code><ins class="diff-new">
+</ins><code><ins class="diff-chg">
 tile_size_minus_1
-</ins></code><ins class="diff-new">
+</ins></code><ins class="diff-chg">
 field.
-</ins></p><p class="note" role="note"><span class="marker"><ins class="diff-new">
-NOTE:
-</ins></span><ins class="diff-new">
+</ins>
+</p>
+<p class="note" role="note">
+<span class="marker">
+<ins class="diff-chg">NOTE:
+</ins></span><ins class="diff-chg">
 A
-</ins><a data-link-type="dfn" href="https://av2.aomedia.org/v1.0.0/index.html#tile_group_obu_syntax" id="ref-for-tile_group_obu_syntax②"><ins class="diff-new">
+</ins><a data-link-type="dfn" href="https://av2.aomedia.org/v1.0.0/index.html#tile_group_obu_syntax" id="ref-for-tile_group_obu_syntax②"><ins class="diff-chg">
 Tile
 Group
 OBU
-</ins></a><ins class="diff-new">
+</ins></a><ins class="diff-chg">
 with
-</ins><code><ins class="diff-new">
+</ins><code><ins class="diff-chg">
 bru_inactive
-</ins></code><ins class="diff-new">
+</ins></code><ins class="diff-chg">
 equal
 to
 1
 has
 no
-</ins><code><ins class="diff-new">
+</ins><code><ins class="diff-chg">
 decode_tile
-</ins></code><ins class="diff-new">
+</ins></code><ins class="diff-chg">
 structure,
 hence
 no
 protected
 range.
-</ins></p></li><li data-md=""><p><ins class="diff-new">
-Within
+</ins></p></li>
+<li data-md="">
+<p>
+<ins class="diff-new">Within
 </ins><a data-link-type="dfn" href="https://av2.aomedia.org/v1.0.0/index.html#tile_group_obu_syntax" id="ref-for-tile_group_obu_syntax③"><ins class="diff-new">
 Tile
 Group
@@ -10045,12 +10051,8 @@ OBUs
 </ins></a>,<ins class="diff-new">
 the
 following
+applies
 </ins>
-applies:
-</p>
-<ul>
-<li data-md="">
-<p>
 for
 the
 protected
@@ -10178,9 +10180,6 @@ cbcs
 </span>.
 </li>
 </ul>
-</li>
-</ul>
-</li>
 <del class="diff-old">for
 the
 protected
@@ -10341,6 +10340,7 @@ for
 cenc
 .
 </del>
+</li>
 </ul>
 <h2 class="heading settled" data-level="6" id="codecsparam">
 <span class="secno">

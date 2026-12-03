@@ -1491,7 +1491,7 @@ Possible extra rowspan handling
 </style>
 <meta content="Bikeshed version d113b2e81, updated Tue Jun 9 14:57:55 2026 -0700" name="generator"/>
 <link href="https://aomediacodec.github.io/av2-isobmff/v1.0.0.html" rel="canonical"/>
-<meta content="79df619bdccaffaff3c5e68f9131bada0d0cf045" name="revision"/>
+<meta content="8fb92ff6c6de1c9b5c967922f5f7929116ce4168" name="revision"/>
 <meta content="dark light" name="color-scheme"/>
 <style>/* Boilerplate: style-autolinks */
 .css.css, .property.property, .descriptor.descriptor {
@@ -3388,7 +3388,7 @@ A <a data-link-type="dfn" href="https://av2.aomedia.org/v1.0.0/index.html#genera
 </li></ul>
 <p><span id="assert-e65456ec">When protected, <a data-link-type="dfn" href="#cmaf-av2-track" id="ref-for-cmaf-av2-track">CMAF AV2 Tracks</a> SHALL use the signaling defined in <a data-link-type="biblio" href="#biblio-cmaf" title="Information technology — Multimedia application format (MPEG-A) — Part 19: Common media application format (CMAF) for segmented media">[CMAF]</a>, which in turn relies on <a data-link-type="biblio" href="#biblio-cenc" title="Information technology — MPEG systems technologies — Part 7: Common encryption in ISO base media file format files">[CENC]</a>, with the provisions specified in <a href="#CommonEncryption">§ 5 Common Encryption</a>.</span></p>
 <p class="back-to-toc-wrapper"><a class="back-to-toc" href="#toc">↑ Back to Table of Contents</a></p><h2 class="heading settled" data-level="5" id="CommonEncryption"><span class="secno">5. </span><span class="content">Common Encryption</span><a class="self-link" href="#CommonEncryption"></a></h2>
-<p><span id="assert-952f87ce"><a data-link-type="dfn" href="#cmaf-av2-track" id="ref-for-cmaf-av2-track①">CMAF AV2 Tracks</a> and non-segmented AV2 files MAY be protected</span>. <span id="assert-89e67c25">If protected, they SHALL conform to <a data-link-type="biblio" href="#biblio-cenc" title="Information technology — MPEG systems technologies — Part 7: Common encryption in ISO base media file format files">[CENC]</a></span>. <span id="assert-654eced2">Protected files SHOULD use the <code><a data-link-type="dfn" href="https://www.iso.org/standard/84637.html#" id="ref-for-something⑧⑦">cbcs</a></code> protection scheme</span>.</p>
+<p><span id="assert-952f87ce"><a data-link-type="dfn" href="#cmaf-av2-track" id="ref-for-cmaf-av2-track①">CMAF AV2 Tracks</a> and non-segmented AV2 files MAY be protected</span>. <span id="assert-89e67c25">If protected, they SHALL conform to <a data-link-type="biblio" href="#biblio-cenc" title="Information technology — MPEG systems technologies — Part 7: Common encryption in ISO base media file format files">[CENC]</a></span>. <span id="assert-72cc471f">Protected files SHALL use the <code><a data-link-type="dfn" href="https://www.iso.org/standard/84637.html#" id="ref-for-something⑧⑦">cbcs</a></code> protection scheme</span>.</p>
 <span id="assert-0113b336">When the protected scheme <code><a data-link-type="dfn" href="https://www.iso.org/standard/84637.html#" id="ref-for-something⑧⑧">cbcs</a></code> is used, samples SHALL be protected using subsample encryption</span> and <span id="assert-95fbc893">SHALL use pattern encryption</span>. <a data-link-type="biblio" href="#biblio-cenc" title="Information technology — MPEG systems technologies — Part 7: Common encryption in ISO base media file format files">[CENC]</a> recommends that the Block Pattern length be 10, i.e. <code>crypt_byte_block + skip_byte_block = 10</code>, where a Block is of size 16 bytes. In this specification, the combination of <code>crypt_byte_block</code> and <code>skip_byte_block</code> SHALL be one of the following, with the first one being recommended:
 
    <ul>
@@ -3435,22 +3435,18 @@ equal to <code>OBU_LEADING_TILE_GROUP</code>, <code>OBU_REGULAR_TILE_GROUP</code
 <p>Within <a data-link-type="dfn" href="https://av2.aomedia.org/v1.0.0/index.html#tile_group_obu_syntax" id="ref-for-tile_group_obu_syntax①">Tile Group OBUs</a>, the following sections <span class="rfc-keyword">SHALL</span> always remain unprotected: the tile group header (including <code>frame_header()</code> or <code>frame_header_copy()</code>) and every <code>tile_size_minus_1</code> field.</p>
 <p class="note" role="note"><span class="marker">NOTE:</span> A <a data-link-type="dfn" href="https://av2.aomedia.org/v1.0.0/index.html#tile_group_obu_syntax" id="ref-for-tile_group_obu_syntax②">Tile Group OBU</a> with <code>bru_inactive</code> equal to 1 has no <code>decode_tile</code> structure, hence no protected range.</p>
 </li><li data-md="">
-<p>Within <a data-link-type="dfn" href="https://av2.aomedia.org/v1.0.0/index.html#tile_group_obu_syntax" id="ref-for-tile_group_obu_syntax③">Tile Group OBUs</a>, the following applies:</p>
-<ul>
-<li data-md="">
-<p>for the protected scheme <code><a data-link-type="dfn" href="https://www.iso.org/standard/84637.html#" id="ref-for-something⑨②">cbcs</a></code>:</p>
+<p>Within <a data-link-type="dfn" href="https://av2.aomedia.org/v1.0.0/index.html#tile_group_obu_syntax" id="ref-for-tile_group_obu_syntax③">Tile Group OBUs</a>, the following applies for the protected scheme <code><a data-link-type="dfn" href="https://www.iso.org/standard/84637.html#" id="ref-for-something⑨②">cbcs</a></code>:</p>
 <ul>
 <li data-md=""><span id="assert-61f691fe"><a data-link-type="dfn" data-refhint-key="6ee5ab68" href="https://www.iso.org/standard/84637.html#" id="ref-for-something⑨③">BytesOfProtectedData</a> SHALL start on the first byte and end on the last byte of the <code>decode_tile</code> structure (including any trailing bits)</span>.
 
-       </li></ul>
+     </li></ul>
 <p class="note" role="note"><span class="marker">NOTE:</span> As a result of the above, <a data-link-type="dfn" data-refhint-key="6ee5ab68" href="https://www.iso.org/standard/84637.html#" id="ref-for-something⑨④">BytesOfProtectedData</a> is not necessarily a multiple of 16 bytes and partial blocks are included in the <a data-link-type="dfn" data-refhint-key="6ee5ab68" href="https://www.iso.org/standard/84637.html#" id="ref-for-something⑨⑤">BytesOfProtectedData</a> range, but per <a data-link-type="biblio" href="#biblio-cenc" title="Information technology — MPEG systems technologies — Part 7: Common encryption in ISO base media file format files">[CENC]</a> the data is not encrypted.</p>
 <ul>
 <li data-md=""><span id="assert-6547e5e3">A subsample SHALL be created for each tile, even if its size is less than 16 bytes</span>.
 
-        </li><li data-md=""><span id="assert-0838c091">All other parts of <a data-link-type="dfn" href="https://av2.aomedia.org/v1.0.0/index.html#tile_group_obu_syntax" id="ref-for-tile_group_obu_syntax④">Tile Group OBUs</a> SHALL be unprotected <span hidden="">for cbcs</span></span>.
+      </li><li data-md=""><span id="assert-0838c091">All other parts of <a data-link-type="dfn" href="https://av2.aomedia.org/v1.0.0/index.html#tile_group_obu_syntax" id="ref-for-tile_group_obu_syntax④">Tile Group OBUs</a> SHALL be unprotected <span hidden="">for cbcs</span></span>.
 
-       </li></ul>
-</li></ul>
+     </li></ul>
 </li></ul>
 <p class="back-to-toc-wrapper"><a class="back-to-toc" href="#toc">↑ Back to Table of Contents</a></p><h2 class="heading settled" data-level="6" id="codecsparam"><span class="secno">6. </span><span class="content">Codecs Parameter String</span><a class="self-link" href="#codecsparam"></a></h2>
 <p>DASH and other applications require defined values for the <a class="css property" data-link-type="property" href="https://tools.ietf.org/html/rfc6381#" id="ref-for-something⑨⑥">Codecs</a> parameter specified in <a data-link-type="biblio" href="#biblio-rfc6381" title="The 'Codecs' and 'Profiles' Parameters for &quot;Bucket&quot; Media Types">[RFC6381]</a> for ISO Media tracks. The codecs parameter string for the AOM AV2 codec is as follows:</p>
