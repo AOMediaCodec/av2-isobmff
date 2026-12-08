@@ -539,6 +539,8 @@ The following applies to a <l spec=ISOBMFF>[=sample=]</l> associated with an [=O
 - <assert>The [=OBUs=] present in both the <l spec=ISOBMFF>[=sample=]</l> and the associated [=OutOfBandAV2CodecConfigurationBox=], identified by the same type and content, SHALL be present in the same order.</assert>
 - <assert>A decoder implementation MAY skip all or none of the [=Possibly out-of-band OBUs=] in the <l spec=ISOBMFF>[=sample=]</l>.</assert> <assert>That <l spec=ISOBMFF>[=sample=]</l> SHALL lead to the exact same decoder process output whether its [=Possibly out-of-band OBUs=] are skipped or not.</assert>
 
+    <p class="issue">Editor's note: We study if a different decoder process output may or may not happen when stripping HLS OBUs as described in the previous bullet.</p>
+
 ### Content Interpretation OBU
 
 The following container-level signalling is available to replace the semantics of the following [=Content Interpretation OBU=] fields:
@@ -672,7 +674,9 @@ A byte sequence containing a conformant [[!AV2]] [=Temporal Unit=] using the [=L
 1. Write a [=Temporal Delimiter OBU=], preceded by its <code>leb128()</code> length prefix.
 2. If there is an [=OutOfBandAV2CodecConfigurationBox=] in the corresponding [=AV2SampleEntry=], write the [=Possibly out-of-band OBUs=] it carries, in the same order as present in the [=OutOfBandAV2CodecConfigurationBox=], each preceded by its <code>leb128()</code> length prefix as present in the [=OutOfBandAV2CodecConfigurationBox=].
 
-    NOTE: Prepending High-Level Syntax OBUs to each sample corresponds to OBU "availability through external means" as described in the [[!AV2]] specification. It may be unnecessary for non-random-access samples.
+    NOTE: Prepending High-Level Syntax OBUs to each sample may be unnecessary, especially for non-random-access samples. Implementations are encouraged to save bytes by prepending High-Level Syntax OBUs only when necessary to keep the file's intent and rendered output identical.
+
+    <p class="issue">Editor's note: It would be better to define here the minimum set of samples that need to be prepended with HLS OBUs, rather than the previous NOTE.</p>
 
 3. If there is an [=OutOfBandAV2CodecConfigurationBox=] in the corresponding [=AV2SampleEntry=], discard all [=Possibly out-of-band OBUs=] carried in the <l spec=ISOBMFF>[=sample=]</l>.
 
