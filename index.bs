@@ -634,7 +634,7 @@ A layer-identifying integer is considered to contain:
 
 <p>[=Temporal layers=] are out of the scope of this mapping.</p>
 
-NOTE: The <code>layer_id</code> field of the <code>LayerSelectorProperty</code> as defined in ISO/IEC 23008-12 (HEIF) is a single integer identifying a layer.
+NOTE: For example, the <code>layer_id</code> field of the <code>LayerSelectorProperty</code> as defined in ISO/IEC 23008-12 (HEIF) is a single integer identifying a layer. However, the container of a <code>LayerSelectorProperty</code> is an <code>ItemPropertyContainerBox</code> and not a <code>SampleEntry</code> as of ISOBMFF 9th Edition.
 
 NOTE: The <code>target_id</code> field of the <code>LayerPropertyAssociationBox</code> as defined in the draft of ISOBMFF 14496-12 10th Edition is a single integer identifying a layer when the <code>target_type</code> flag is set to 0.
 
