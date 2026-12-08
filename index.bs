@@ -349,7 +349,7 @@ A file conformant to this version of this specification offers the following non
 This section describes the data structures used to signal encapsulation of [=AV2 bitstreams=] in [[!ISOBMFF]] containers.
 
 There are two locations where [=OBUs=] can be found in a file conformant to this specification:
-- Some [=High-Level Syntax=] [=OBUs=], such as the [=Sequence Header OBU=], can be carried in an [=OutOfBandAV2CodecConfigurationBox=] as described in [[#sample-entry-and-config]]. This corresponds to "availability through external means" as described in the [[!AV2]] specification. These [=OBUs=] apply to all <l spec=ISOBMFF>[=samples=]</l> of the corresponding [=AV2SampleEntry=].
+- Some [=High-Level Syntax=] [=OBUs=], such as the [=Sequence Header OBU=], can be carried in an [=OutOfBandAV2CodecConfigurationBox=] as described in [[#av2c]]. This corresponds to "availability through external means" as described in the [[!AV2]] specification. These [=OBUs=] apply to all <l spec=ISOBMFF>[=samples=]</l> of the corresponding [=AV2SampleEntry=].
 - The other [=OBUs=] are stored in <l spec=ISOBMFF>[=samples=]</l>. This corresponds to "presence in the bitstream" as described in the [[!AV2]] specification.
 
 An <dfn>AV2 sample</dfn> is the union of a <l spec=ISOBMFF>[=sample=]</l> inclusive of the [=OBUs=] it carries, any [=OBUs=] carried in the [=AV2CodecConfigurationBox=] of the corresponding [=AV2SampleEntry=], and an implicit [=Temporal Delimiter OBU=].
@@ -367,11 +367,9 @@ A file conformant to this specification satisfies the following:
 - <assert>Each [=AV2 sample=] it contains SHALL form exactly one [[!AV2]] [=Temporal Unit=] if reconstructed as described in [[#av2-sample-reconstruction]]</assert>
 - <assert>All [=AV2 samples=] associated with a single [=AV2SampleEntry=] it contains SHALL form exactly one [=AV2 bitstream=] if reconstructed as described in [[#av2-bitstream-reconstruction]]</assert>
 
-## AV2 Sample Entry and Configuration ## {#sample-entry-and-config}
+## AV2 Sample Entry
 
-### AV2 Sample Entry ### {#av2-sample-entry}
-
-#### Definition
+### Definition
 
 The <dfn>AV2SampleEntry</dfn> extends [=VisualSampleEntry=] and signals a track carrying [=AV2 samples=]. There are two [=AV2SampleEntry=] flavours.
 
@@ -393,27 +391,6 @@ NOTE: The third character in the <dfn>OutOfBandAV2SampleEntry</dfn> four-charact
 <p><assert>An [=InBandAV2SampleEntry=] MAY be used instead of an [=OutOfBandAV2SampleEntry=], if the content of an [=OBU=] of a type that may be carried by an [=OutOfBandAV2CodecConfigurationBox=] changes during the sequence, and if that sequence cannot be split into multiple [=OutOfBandAV2SampleEntries=]. Otherwise, an [=OutOfBandAV2SampleEntry=] SHOULD be used.</assert></p>
 
 <p><assert>An <dfn>OutOfBandAV2SampleEntry</dfn> SHALL contain an <dfn>OutOfBandAV2CodecConfigurationBox</dfn> and an <dfn>InBandAV2SampleEntry</dfn> SHALL contain an <dfn>InBandAV2CodecConfigurationBox</dfn></assert>. <assert>That [=AV2CodecConfigurationBox=] SHALL be a direct child box of the [=AV2SampleEntry=].</assert></p>
-
-#### Other Boxes In AV2 Sample Entry
-
-<p><assert>Unless explicitly stated otherwise in the definition of a box, the direct child boxes of an [=AV2SampleEntry=] describe the first [=embedded layer=] of the first [=extended layer=] in the associated [=AV2 bitstream=] (smallest present [=obu_mlayer_id=] among smallest present [=obu_xlayer_id=]).</assert></p>
-
-<p><assert>Each [=layer=] described by a box other than an [=AV2CodecConfigurationBox=] in an [=AV2SampleEntry=] SHALL be present in the associated [=AV2 bitstream=] for the entire track duration and SHALL be output as specified in the [=Singlestream=] and [=Multistream=] [=Full bitstream decoding=] process from Annex F of [[!AV2]].</assert></p>
-
-<b><code>ColourInformationBox</code>:</b>
-- <assert>Each [=layer=] in an [=AV2SampleEntry=] SHALL be described by at most one 'colr' box with the 'nclx' 'colour_type'.</assert>
-- Each value among <code>colour_primaries</code>, <code>transfer_characteristics</code>, and <code>matrix_coefficients</code> carried in a 'colr' box with the 'nclx' 'colour_type', for the [=layers=] it applies to:
-    - <assert>SHALL equal the corresponding effective value carried by the associated [=AV2 bitstream=] as described in <a class="figure-ref" href="#figure-redundant-information">Figure</a>, unless that value is equal to 2 (<code>Unspecified</code>)</assert>;
-    - <assert>SHALL take precedence over the corresponding effective value carried by the associated [=AV2 bitstream=]</assert>.
-- <assert>The value of <code>full_range_flag</code> carried in a 'colr' box with the 'nclx' 'colour_type', for the [=layers=] it applies to, SHALL equal the corresponding effective value carried by the associated [=AV2 bitstream=] as described in <a class="figure-ref" href="#figure-redundant-information">Figure</a>.</assert>
-
-<b><code>PixelInformationBox</code>:</b>
-- <assert>Each 'pixi' box in an [=AV2SampleEntry=] SHALL have the least significant bit of its 'px_flags' enabled.</assert>
-- The constraints described in [[#channels]] apply to that [=AV2SampleEntry=].
-
-NOTE: An [=AV2SampleEntry=] may contain additional direct child boxes permitted by [[!ISOBMFF]] for a [=VisualSampleEntry=], such as 'colr' with a 'colour_type' value other than 'nclx', 'pasp', 'clli', 'mdcv', or 'btrt'. They may be located before and/or after the [=AV2CodecConfigurationBox=].
-
-NOTE: The <code>LayerPropertyContainerBox</code> as defined in the draft of ISOBMFF 14496-12 10th Edition allows for associating other [=extended layers=] or other [=embedded layers=] with direct or indirect sample entry child boxes.
 
 ### AV2 Codec Configuration Box ### {#av2c}
 
@@ -507,6 +484,40 @@ A [=Sequence Header OBU=] with <code>seq_profile_idc</code> set to 3 (<code>Main
 </div>
 
 <p class="issue">Editor's note: for a [=Multistream=] bitstream, the [=AV2CodecConfigurationBox=] contains a [=Sequence Header OBU=] for each extended layer. The impact on multi-layer use cases — including how a reader determines the active decoder configuration per extended layer from multiple Sequence Header OBUs — needs investigation. Also how profile / level is signalled to decoder API for layers. etc.</p>
+
+### Other Boxes In AV2 Sample Entry
+
+<p><assert>Unless explicitly stated otherwise in the definition of a box, the direct child boxes of an [=AV2SampleEntry=] describe the first [=embedded layer=] of the first [=extended layer=] in the associated [=AV2 bitstream=] (smallest present [=obu_mlayer_id=] among smallest present [=obu_xlayer_id=]).</assert></p>
+
+NOTE: The <code>LayerPropertyContainerBox</code> as defined in the draft of ISOBMFF 14496-12 10th Edition allows for associating other [=extended layers=] or other [=embedded layers=] with direct or indirect sample entry child boxes.
+
+<p><assert>Each [=layer=] described by a box other than an [=AV2CodecConfigurationBox=] in an [=AV2SampleEntry=] SHALL be present in the associated [=AV2 bitstream=] for the entire track duration and SHALL be output as specified in the [=Singlestream=] and [=Multistream=] [=Full bitstream decoding=] process from Annex F of [[!AV2]].</assert></p>
+
+#### Colour Information Box
+
+- <assert>Each [=layer=] in an [=AV2SampleEntry=] SHALL be described by at most one 'colr' box with the 'nclx' 'colour_type'.</assert>
+- Each value among <code>colour_primaries</code>, <code>transfer_characteristics</code>, and <code>matrix_coefficients</code> carried in a 'colr' box with the 'nclx' 'colour_type', for the [=layers=] it applies to:
+    - <assert>SHALL equal the corresponding effective value carried by the associated [=AV2 bitstream=] as described in <a class="figure-ref" href="#figure-redundant-information">Figure</a>, unless that value is equal to 2 (<code>Unspecified</code>)</assert>;
+    - <assert>SHALL take precedence over the corresponding effective value carried by the associated [=AV2 bitstream=]</assert>.
+- <assert>The value of <code>full_range_flag</code> carried in a 'colr' box with the 'nclx' 'colour_type', for the [=layers=] it applies to, SHALL equal the corresponding effective value carried by the associated [=AV2 bitstream=] as described in <a class="figure-ref" href="#figure-redundant-information">Figure</a>.</assert>
+
+NOTE: An [=AV2SampleEntry=] may contain additional direct child boxes permitted by [[!ISOBMFF]] for a [=VisualSampleEntry=], such as 'colr' with a 'colour_type' value other than 'nclx', 'pasp', 'clli', 'mdcv', or 'btrt'. They may be located before and/or after the [=AV2CodecConfigurationBox=].
+
+#### Pixel Information Box
+
+- <assert>Each 'pixi' box in an [=AV2SampleEntry=] SHALL have the least significant bit of its 'px_flags' enabled.</assert>
+- <assert>There SHALL be exactly one direct sample entry child 'pixi' box in an [=AV2SampleEntry=].</assert>
+- <assert>The <code>component_format</code> of every channel in the 'pixi' box SHALL indicate an unsigned integer format.</assert>
+- In an [=AV2 sample=], the following applies to each [=layer=] associated with a 'pixi' box:
+    - <assert>If the 'pixi' box describes a channel to be a color channel (<code>channel_idc</code> values such as 2, 3, 4, and 7), the corresponding [=layer=] in the [=AV2 sample=] SHALL contain color information: if signalled, the <code>lcr_layer_type</code> field of its associated [=Layer Configuration Record OBU=] SHALL be set to 0 (<code>TEXTURE_LAYER</code>).</assert>
+    - <assert>If the 'pixi' box describes a channel to be a color channel (<code>channel_idc</code> values such as 2, 3, 4, and 7), the corresponding [=layer=] in the [=AV2 sample=] SHALL be described by a 'colr' box with the 'nclx' 'colour_type'.</assert>
+    - <assert>If the 'pixi' box describes a channel to be an alpha channel (<code>channel_idc</code> 5), respectively depth channel (<code>channel_idc</code> 6), the corresponding [=layer=] in the [=AV2 sample=] SHALL contain alpha information, respectively depth information, signalled by at least one of the means described in <a class="figure-ref" href="#figure-redundant-information">Figure</a>.</assert>
+    - <assert>If the 'pixi' box describes a channel with <code>subsampling_flag</code> set to 1, the corresponding [=layer=] in the [=AV2 sample=] SHALL have the same subsampling pattern, signalled by at least one of the means described in <a class="figure-ref" href="#figure-redundant-information">Figure</a>.</assert>
+    - <assert>If the 'pixi' box describes a channel, the corresponding [=layer=] in the [=AV2 sample=] SHALL have the value of the <code>BitDepth</code> variable computed from its associated [=Sequence Header OBU=] equal to the value of the 'pixi' box's channel's <code>bits_per_channel</code> value.</assert>
+
+        NOTE: Channels of different types of [=layers=], such as texture and alpha, may have different bit depths, but all channels in a single 'pixi' box shall have the same <code>bits_per_channel</code> value because AV2 does not support different bit depths within a single [=layer=].
+
+    <p class="issue">Editor's note: 'pixi' semantics follow the FDIS of [[!ISOBMFF]] 9th edition (Tables 8 and 9) and need re-checking against the published text. Open issues: the <code>component_format</code> value for unsigned integer (ISO/IEC 23001-17); <code>channel_idc</code> for channels with no defined meaning (segmentation, gain map).</p>
 
 ## AV2 Sample Format ## {#sample-format}
 
@@ -614,7 +625,7 @@ The following container-level signalling is available to replace the semantics o
 
 NOTE: In AV2, CICP information can also be carried by a [=Content Interpretation OBU=], but this OBU type is forbidden in files conformant to this specification.
 
-### Sync sample ### {#sync-sample}
+### Sync sample
 
 <p>An [=AV2 sample=] is a <dfn>sync AV2 sample</dfn> if, for every [=coded extended layer unit=] present in the [=AV2 sample=], the first coded frame OBU of that coded extended layer unit has <code>obu_type</code> equal to <code>OBU_CLOSED_LOOP_KEY</code>. Such an [=AV2 sample=] is a [=Closed Random Access=] point for the carried bitstream and corresponds to a SAP of type 1 or 2 as defined in Annex I of [[!ISOBMFF]].</p>
 
@@ -623,8 +634,6 @@ NOTE: In AV2, CICP information can also be carried by a [=Content Interpretation
 NOTE: In ISOBMFF terms, sync samples are signalled using the SyncSampleBox ('stss') in unfragmented tracks, or by setting <code>sample_is_non_sync_sample</code> equal to 0 in fragmented tracks. When every sample in a track is a sync sample, the SyncSampleBox is omitted in unfragmented tracks (per [[!ISOBMFF]]), and in fragmented tracks this is expressed through the default sample flags of the MovieExtendsBox ('trex') or TrackFragmentHeaderBox ('tfhd') with no per-sample override.
 
 ### Layers
-
-#### Ordering and identification
 
 <p>Codec-agnostic boxes in an [=AV2SampleEntry=] may refer to layers or reconstruction points through single-integer identifiers. This section defines how this is mapped to [[!AV2]] [=layers=] and operating points.</p>
 
@@ -649,24 +658,9 @@ NOTE: The <code>target_id</code> field of the <code>LayerPropertyAssociationBox<
 
 <p>In [[!AV2]], layer and operating point presence may change over time. <assert>Signalled [=layer=] and reconstruction point identifiers SHALL identify non-empty sets for each sample in the associated track.</assert></p>
 
-#### Channels #### {#channels}
+## AV2 extraction
 
-In an [=AV2 sample=], the following applies to each [=layer=] associated with a 'pixi' box:
-- <assert>If the 'pixi' box describes a channel to be a color channel (<code>channel_idc</code> values such as 2, 3, 4, and 7), the corresponding [=layer=] in the [=AV2 sample=] SHALL contain color information: if signalled, the <code>lcr_layer_type</code> field of its associated [=Layer Configuration Record OBU=] SHALL be set to 0 (<code>TEXTURE_LAYER</code>).</assert>
-- <assert>If the 'pixi' box describes a channel to be a color channel (<code>channel_idc</code> values such as 2, 3, 4, and 7), the corresponding [=layer=] in the [=AV2 sample=] SHALL be described by a 'colr' box with the 'nclx' 'colour_type'.</assert>
-- <assert>If the 'pixi' box describes a channel to be an alpha channel (<code>channel_idc</code> 5), respectively depth channel (<code>channel_idc</code> 6), the corresponding [=layer=] in the [=AV2 sample=] SHALL contain alpha information, respectively depth information, signalled by at least one of the means described in <a class="figure-ref" href="#figure-redundant-information">Figure</a>.</assert>
-- <assert>If the 'pixi' box describes a channel with <code>subsampling_flag</code> set to 1, the corresponding [=layer=] in the [=AV2 sample=] SHALL have the same subsampling pattern, signalled by at least one of the means described in <a class="figure-ref" href="#figure-redundant-information">Figure</a>.</assert>
-- <assert>If the 'pixi' box describes a channel, the corresponding [=layer=] in the [=AV2 sample=] SHALL have the value of the <code>BitDepth</code> variable computed from its associated [=Sequence Header OBU=] equal to the value of the 'pixi' box's channel's <code>bits_per_channel</code> value.</assert>
-
-    NOTE: Channels of different types of [=layers=], such as texture and alpha, may have different bit depths, but all channels in a single 'pixi' box shall have the same <code>bits_per_channel</code> value because AV2 does not support different bit depths within a single [=layer=].
-
-- <assert>The <code>component_format</code> of every channel in the 'pixi' box SHALL indicate an unsigned integer format.</assert>
-
-<p class="issue">Editor's note: 'pixi' semantics follow the FDIS of [[!ISOBMFF]] 9th edition (Tables 8 and 9) and need re-checking against the published text. Open issues: the <code>component_format</code> value for unsigned integer (ISO/IEC 23001-17); <code>channel_idc</code> for channels with no defined meaning (segmentation, gain map).</p>
-
-### AV2 extraction
-
-#### AV2 sample reconstruction #### {#av2-sample-reconstruction}
+### AV2 sample reconstruction ### {#av2-sample-reconstruction}
 
 A byte sequence containing a conformant [[!AV2]] [=Temporal Unit=] using the [=Length delimited bitstream format=] specified in Annex B of [[!AV2]] MAY be reconstructed from the [=OBUs=] of an [=AV2 sample=] by applying the following steps:
 1. Write a [=Temporal Delimiter OBU=], preceded by its <code>leb128()</code> length prefix.
@@ -681,7 +675,7 @@ A byte sequence containing a conformant [[!AV2]] [=Temporal Unit=] using the [=L
 4. Write the remaining [=OBUs=] carried in the <l spec=ISOBMFF>[=sample=]</l>, in the same order as present in the <l spec=ISOBMFF>[=sample=]</l>, each preceded by its <code>leb128()</code> length prefix as present in the <l spec=ISOBMFF>[=sample=]</l>.
 5. Optionally insert [=Content Interpretation OBUs=] reflecting information signalled at the container level as described in <a class="figure-ref" href="#figure-redundant-information">Figure</a>, each preceded by its <code>leb128()</code> length prefix, at positions in the resulting byte sequence respecting the [=ordering of OBUs in a temporal unit=] in [[!AV2]].
 
-#### AV2 bitstream reconstruction #### {#av2-bitstream-reconstruction}
+### AV2 bitstream reconstruction ### {#av2-bitstream-reconstruction}
 
 A byte sequence containing a conformant [=AV2 bitstream=] using the [=Length delimited bitstream format=] specified in Annex B of [[!AV2]] MAY be reconstructed, from all [=AV2 samples=] associated with a single [=AV2SampleEntry=], by applying the steps described in [[#av2-sample-reconstruction]] for each [=AV2 sample=].
 
@@ -711,7 +705,7 @@ NOTE: Alpha information used for blending during composition described by an [=A
 
 #### Alpha Video Tracks
 
-<p>An [=alpha video track=] is an <dfn>AV2 alpha video track</dfn> if it contains an [=AV2SampleEntry=]. <assert>That [=AV2SampleEntry=] SHALL have a direct child 'pixi' box identifying a single channel as alpha, as described in [[#channels]].</assert></p>
+<p>An [=alpha video track=] is an <dfn>AV2 alpha video track</dfn> if it contains an [=AV2SampleEntry=]. <assert>That [=AV2SampleEntry=] SHALL have a direct child 'pixi' box identifying a single channel as alpha (<code>channel_idc</code> 5).</assert></p>
 
 NOTE: An [=alpha video track=] uses the 'auxv' handler type and is linked to a colour video track using a reference of type 'cdsc'.
 
@@ -723,7 +717,7 @@ An [[!AV2]] [=embedded layer=] is an <dfn>AV2 alpha layer</dfn> if:
 - There is a [=Layer Configuration Record OBU=] identifying that [=embedded layer=] with <code>lcr_auxiliary_type</code> set to <code>ALPHA_AUX</code>; and
 - There is a [=Layer Configuration Record OBU=] identifying another [=embedded layer=] in the same [=AV2SampleEntry=] with <code>lcr_layer_type</code> set to <code>TEXTURE_LAYER</code>; and
 - <code>lcr_view_type</code>, <code>lcr_view_id</code>, and <code>lcr_layer_atlas_segment_id</code> are set or inferred to the same values for these two [=embedded layers=]; and
-- The <code>TEXTURE_LAYER</code> [=embedded layer=] is identified as a colour layer by a direct child 'pixi' box in the associated [=AV2SampleEntry=], as described in [[#channels]]; and
+- The <code>TEXTURE_LAYER</code> [=embedded layer=] is identified as a colour layer by a direct child 'pixi' box in the associated [=AV2SampleEntry=] (<code>channel_idc</code> values such as 2, 3, 4, and 7); and
 - There is no [=Atlas Segment Info OBU=] using that <code>ALPHA_AUX</code> [=embedded layer=] to composit the <code>TEXTURE_LAYER</code> [=embedded layer=] onto an opaque canvas.
 
     NOTE: The previous bullet excludes alpha information used for atlas composition from [=AV2 alpha layers=] which contain alpha information intended to be output along colour information by decoder implementations, even after atlas composition. If the same alpha information is supposed to be used for both atlas composition and for alpha channel output, two layers must be used, possibly with interprediction to save bytes.
