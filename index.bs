@@ -398,7 +398,7 @@ NOTE: The third character in the <dfn>OutOfBandAV2SampleEntry</dfn> four-charact
 
 <p><assert>Unless explicitly stated otherwise in the definition of a box, the direct child boxes of an [=AV2SampleEntry=] describe the first [=embedded layer=] of the first [=extended layer=] in the associated [=AV2 bitstream=] (smallest present [=obu_mlayer_id=] among smallest present [=obu_xlayer_id=]).</assert></p>
 
-<p><assert>Each [=layer=] described by a box other than an [=AV2CodecConfigurationBox=] in an [=AV2SampleEntry=] SHALL be present in the associated [=AV2 bitstream=] for the entire track duration and SHALL be output as specified in the [=Singlestream=] and [=Multistream=] [=Full bitstream decoding=] process from Annex F of [[!AV2]].</assert></p>
+<p><assert>Each [=layer=] described by a box other than an [=AV2CodecConfigurationBox=] in an [=AV2SampleEntry=] SHALL be present in the associated [=AV2 bitstream=] for the whole video sequence and SHALL be output as specified in the [=Singlestream=] and [=Multistream=] [=Full bitstream decoding=] process from Annex F of [[!AV2]].</assert></p>
 
 <b><code>ColourInformationBox</code>:</b>
 - <assert>Each [=layer=] in an [=AV2SampleEntry=] SHALL be described by at most one 'colr' box with the 'nclx' 'colour_type'.</assert>
@@ -728,7 +728,7 @@ An [[!AV2]] [=embedded layer=] is an <dfn>AV2 alpha layer</dfn> if:
 
     NOTE: The previous bullet excludes alpha information used for atlas composition from [=AV2 alpha layers=] which contain alpha information intended to be output along colour information by decoder implementations, even after atlas composition. If the same alpha information is supposed to be used for both atlas composition and for alpha channel output, two layers must be used, possibly with interprediction to save bytes.
 
-<p><assert>An [=AV2 alpha layer=] present for the whole track duration SHALL be associated with a 'pixi' box in the associated [=AV2SampleEntry=] identifying a single channel as alpha, and SHALL be associated with the <code>TEXTURE_LAYER</code> [=embedded layer=] using container-level, codec-agnostic signalling.</assert></p>
+<p><assert>An [=AV2 alpha layer=] present for the whole video sequence SHALL be associated with a 'pixi' box in the associated [=AV2SampleEntry=] identifying a single channel as alpha, and SHALL be associated with the <code>TEXTURE_LAYER</code> [=embedded layer=] using container-level, codec-agnostic signalling.</assert></p>
 
 NOTE: Since there is no multi-layer 'pixi' and no alpha [=layer=] association mechanisms specified in this version of this document based on [[!ISOBMFF]] 9th Edition, encoder implementations conformant to this version of this document cannot output files with any [=AV2 alpha layer=] respecting the previous requirement. The previous requirement is aimed at encoder implementations conformant to a future version of this document based on [[!ISOBMFF]] 10th Edition introducing multi-layer description mechanisms.
 
