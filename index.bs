@@ -506,6 +506,7 @@ NOTE: An [=AV2SampleEntry=] may contain additional direct child boxes permitted 
 #### Pixel Information Box
 
 - <assert>Each 'pixi' box in an [=AV2SampleEntry=] SHALL have the least significant bit of its 'px_flags' enabled.</assert>
+- <assert>There SHALL be exactly one direct sample entry child 'pixi' box in an [=AV2SampleEntry=].</assert>
 - <assert>The <code>component_format</code> of every channel in the 'pixi' box SHALL indicate an unsigned integer format.</assert>
 - In an [=AV2 sample=], the following applies to each [=layer=] associated with a 'pixi' box:
     - <assert>If the 'pixi' box describes a channel to be a color channel (<code>channel_idc</code> values such as 2, 3, 4, and 7), the corresponding [=layer=] in the [=AV2 sample=] SHALL contain color information: if signalled, the <code>lcr_layer_type</code> field of its associated [=Layer Configuration Record OBU=] SHALL be set to 0 (<code>TEXTURE_LAYER</code>).</assert>
