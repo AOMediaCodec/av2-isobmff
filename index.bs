@@ -396,17 +396,12 @@ NOTE: The third character in the <dfn>OutOfBandAV2SampleEntry</dfn> four-charact
 
 #### Other Boxes In AV2 Sample Entry
 
-<p><assert>Unless explicitly stated otherwise in the definition of a box, the direct child boxes of an [=AV2SampleEntry=] describe the [=extended layer=] 0, [=embedded layer=] 0 in the associated [=AV2 bitstream=] ([=obu_mlayer_id=] and [=obu_xlayer_id=] set to 0).</assert></p>
+<p><assert>Unless explicitly stated otherwise in the definition of a box, the direct child boxes of an [=AV2SampleEntry=] describe the first [=embedded layer=] of the first [=extended layer=] in the associated [=AV2 bitstream=] (smallest present [=obu_mlayer_id=] among smallest present [=obu_xlayer_id=]).</assert></p>
 
 <p><assert>Each [=layer=] described by a box other than an [=AV2CodecConfigurationBox=] in an [=AV2SampleEntry=] SHALL be present in the associated [=AV2 bitstream=] for the entire track duration and SHALL be output as specified in the [=Singlestream=] and [=Multistream=] [=Full bitstream decoding=] process from Annex F of [[!AV2]].</assert></p>
 
-<p><assert>[=Extended layer=] 0, [=embedded layer=] 0 in the associated [=AV2 bitstream=] SHOULD be present and SHOULD contain playable base content as specified in Annex G of [[!AV2]].</assert></p>
-
 <b><code>ColourInformationBox</code>:</b>
 - <assert>Each [=layer=] in an [=AV2SampleEntry=] SHALL be described by at most one 'colr' box with the 'nclx' 'colour_type'.</assert>
-
-    NOTE: This means an [=AV2SampleEntry=] shall contain at most one direct sample entry child 'colr' box with the 'nclx' 'colour_type' because it describes the [=extended layer=] 0, [=embedded layer=] 0.
-
 - Each value among <code>colour_primaries</code>, <code>transfer_characteristics</code>, and <code>matrix_coefficients</code> carried in a 'colr' box with the 'nclx' 'colour_type', for the [=layers=] it applies to:
     - <assert>SHALL equal the corresponding effective value carried by the associated [=AV2 bitstream=] as described in <a class="figure-ref" href="#figure-redundant-information">Figure</a>, unless that value is equal to 2 (<code>Unspecified</code>)</assert>;
     - <assert>SHALL take precedence over the corresponding effective value carried by the associated [=AV2 bitstream=]</assert>.
@@ -474,8 +469,7 @@ abstract class AV2CodecConfigurationBox(int codingname) extends Box(codingname)
 aligned(8) class OutOfBandAV2CodecConfigurationBox extends AV2CodecConfigurationBox('av2C')
 {
   bit(4) reserved1 = 0;
-  unsigned int(3) version;
-  bit(1) atlas_segment_info_obu_support_required;
+  unsigned int(4) version;
   unsigned int(8) config_obus_count_minus1;
   for (i = 0; i < config_obus_count_minus1 + 1; ++i) {
     unsigned int(8) config_obu[];
@@ -485,8 +479,7 @@ aligned(8) class OutOfBandAV2CodecConfigurationBox extends AV2CodecConfiguration
 aligned(8) class InBandAV2CodecConfigurationBox extends AV2CodecConfigurationBox('av2c')
 {
   bit(1) reserved1 = 0;
-  unsigned int(3) version;
-  bit(1) atlas_segment_info_obu_support_required;
+  unsigned int(4) version;
   unsigned int(5) max_profile_idc;
   unsigned int(5) max_level_idx;
   unsigned int(1) max_tier;
@@ -502,8 +495,6 @@ aligned(8) class InBandAV2CodecConfigurationBox extends AV2CodecConfigurationBox
 <p class="issue">Editor's note: Should reserved1 be renamed to reserved?</p>
 
 <p><assert><code>version</code> SHALL be set to 0. Readers SHALL reject the [=AV2SampleEntry=] if <code>version</code> is not set to 0.</assert></p>
-
-<p><assert><code>atlas_segment_info_obu_support_required</code> set to 1 specifies that there is at least one [=Atlas Segment Info OBU=] in the associated [=AV2 bitstream=], and that decoder implementations SHALL either reject the [=AV2SampleEntry=] or apply all [=Atlas Segment Info OBUs=] as described in Section 6.9. and in Annex D of [[!AV2]] at rendering.</assert> <assert><code>atlas_segment_info_obu_support_required</code> set to 0 specifies that there is no [=Atlas Segment Info OBU=] in the associated [=AV2 bitstream=], or that decoder implementations MAY ignore any [=Atlas Segment Info OBU=].</assert></p>
 
 <code>config_obus_count_minus1</code> is the number of <code>config_obu</code>s minus one.
 
@@ -702,11 +693,11 @@ NOTE: Even without reconstruction, two different implementations could lead to s
 
 ## Multitrack and Multilayer ## {#multitrack-and-multilayer}
 
-<p>The clauses in this section apply to [=layers=] whose presence and association span the whole video sequence, making container-level signalling possible. <assert>Decoder implementations SHOULD use [[!AV2]] features such as alpha [=layers=] even if they cannot be signalled at the container level because they do not persist for the whole video sequence duration.</assert></p>
+<p>The clauses in this section apply to [=layers=] whose presence and association span the whole video sequence, making container-level signalling possible.</p>
 
 NOTE: In the case of an [=OutOfBandAV2SampleEntry=], there cannot be any layer change in the middle of a sequence, so the next clauses fully apply to [=OutOfBandAV2SampleEntries=].
 
-NOTE: In the case of an [=InBandAV2SampleEntry=], layer layout (such as alpha presence or association) may change in the middle of a sequence, and this change may not have been expected at the time where container signalling was written or sent. Decoders should still output alpha information even if temporally sparse and/or not signalled at the container level in the case of an [=InBandAV2SampleEntry=].
+NOTE: In the case of an [=InBandAV2SampleEntry=], layer layout (such as alpha presence or association) may change in the middle of a sequence, and this change may not have been expected at the time when container signalling was written or sent. Decoders should still output alpha information even if temporally sparse and/or not signalled at the container level in the case of an [=InBandAV2SampleEntry=].
 
 ### Alpha
 
