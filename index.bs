@@ -411,7 +411,7 @@ NOTE: The third character in the <dfn>OutOfBandAV2SampleEntry</dfn> four-charact
 - <assert>Each 'pixi' box in an [=AV2SampleEntry=] SHALL have the least significant bit of its 'px_flags' enabled.</assert>
 - The constraints described in [[#channels]] apply to that [=AV2SampleEntry=].
 
-NOTE: An [=AV2SampleEntry=] may contain additional direct child boxes permitted by [[!ISOBMFF]] for a [=VisualSampleEntry=], such as 'colr' with a 'colour_type' value other than 'nclx', 'pasp', 'clli', 'mdcv', or 'btrt'. They may be located before and/or after the [=AV2CodecConfigurationBox=].
+NOTE: An [=AV2SampleEntry=] may contain additional direct child boxes permitted by [[!ISOBMFF]] for a [=VisualSampleEntry=], such as 'colr' with a 'colour_type' value other than 'nclx', 'alpx', 'depx', 'pasp', 'clli', 'mdcv', or 'btrt'. They may be located before and/or after the [=AV2CodecConfigurationBox=].
 
 NOTE: The <code>LayerPropertyContainerBox</code> as defined in the draft of ISOBMFF 14496-12 10th Edition allows for associating other [=extended layers=] or other [=embedded layers=] with direct or indirect sample entry child boxes.
 
