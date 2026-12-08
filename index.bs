@@ -514,6 +514,8 @@ NOTE: An [=AV2SampleEntry=] may contain additional direct child boxes permitted 
     - <assert>If the 'pixi' box describes a channel with <code>subsampling_flag</code> set to 1, the corresponding [=layer=] in the [=AV2 sample=] SHALL have the same subsampling pattern, signalled by at least one of the means described in <a class="figure-ref" href="#figure-redundant-information">Figure</a>.</assert>
     - <assert>If the 'pixi' box describes a channel, the corresponding [=layer=] in the [=AV2 sample=] SHALL have the value of the <code>BitDepth</code> variable computed from its associated [=Sequence Header OBU=] equal to the value of the 'pixi' box's channel's <code>bits_per_channel</code> value.</assert>
 
+        <p class="issue">Editor's note: Should LCR be mentioned here for lcr_bit_depth_idc? Does LCR's lcr_bit_depth_idc overrides SH's BitDepth?</p>
+
         NOTE: Channels of different types of [=layers=], such as texture and alpha, may have different bit depths, but all channels in a single 'pixi' box shall have the same <code>bits_per_channel</code> value because AV2 does not support different bit depths within a single [=layer=].
 
     <p class="issue">Editor's note: 'pixi' semantics follow the FDIS of [[!ISOBMFF]] 9th edition (Tables 8 and 9) and need re-checking against the published text. Open issues: the <code>component_format</code> value for unsigned integer (ISO/IEC 23001-17); <code>channel_idc</code> for channels with no defined meaning (segmentation, gain map).</p>
