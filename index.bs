@@ -818,11 +818,13 @@ Within protected samples, the following constraints apply:
 
 DASH and other applications require defined values for the 'Codecs' parameter specified in [[!RFC6381]] for ISO Media tracks. The codecs parameter string for the AOM AV2 codec is as follows:
 ```
-<sample_entry_4cc>.<max_profile_idc><max_level_idx><max_tier>
+<sample_entry_4cc>.<VERSION><unused><max_profile_idc><max_level_idx><max_tier>
 ```
 
-<p><assert>The <code>max_profile_idc</code>, <code>max_level_idx</code>, and <code>max_tier</code> parameters have the same semantics as described in [[#av2c-semantics]], and the associated [=AV2 bitstream=] SHALL respect the same constraints.</assert></p>
+<p><assert>The <code>VERSION</code>, <code>unused</code>, <code>max_profile_idc</code>, <code>max_level_idx</code>, and <code>max_tier</code> parameters have the same semantics as described in [[#av2c-semantics]], and the associated [=AV2 bitstream=] SHALL respect the same constraints.</assert></p>
 
+- The <code>VERSION</code> parameter value is represented by the character `0`.
+- The <code>unused</code> parameter value is represented by a single hexadecimal digit ranging from `0` to `F` for the values between 0 and 15 inclusive.
 - The <code>max_profile_idc</code> parameter value is represented by a single digit ranging from `0` to `9` for the values between 0 and 9 inclusive, and ranging from `A` to `V` for the values between 10 and 31 inclusive.
 - The <code>max_level_idx</code> parameter value is represented by a single digit ranging from `0` to `9` for the values between 0 and 9 inclusive, and ranging from `A` to `V` for the values between 10 and 31 inclusive.
 - The <code>max_tier</code> parameter value is represented by a single digit `M` for the value 0, and `H` for the value 1.
