@@ -808,7 +808,13 @@ If a [=CMAF Video Track=] uses the brand <code>[=av02=]</code>, it is called a <
 
 <p><assert>[=CMAF AV2 Tracks=] and non-segmented AV2 files MAY be protected</assert>. <assert>If protected, they SHALL conform to [[!CENC]]</assert>. <assert>Protected files SHALL use the <code>[=cbcs=]</code> protection scheme</assert>.</p>
 
-<assert>When the protected scheme <code>[=cbcs=]</code> is used, samples SHALL be protected using subsample encryption</assert> and <assert>SHALL use pattern encryption</assert>. [[!CENC]] recommends that the Block Pattern length be 10, i.e. <code>crypt_byte_block + skip_byte_block = 10</code>, where a Block is of size 16 bytes. In this specification, the combination of <code>crypt_byte_block</code> and <code>skip_byte_block</code> SHALL be one of the following, with the first one being recommended:
+<p><assert>Protected samples SHALL use subsample encryption and pattern encryption</assert>.</p>
+
+<p><assert>Within a sample, tiles MAY be selected individually for protection</assert>. <assert>A sample MAY contain both protected and unprotected tiles, including within the same frame or layer</assert>. <assert>Protection MAY differ between [=extended layers=] and between [=embedded layers=] within an extended layer</assert>.</p>
+
+<p><assert>When a layer is selected for protection, its tile data SHOULD be protected in each sample in which that layer carries tile data, subject to the provider's selection of tiles for protection</assert>.</p>
+
+[[!CENC]] recommends that the Block Pattern length be 10, i.e. <code>crypt_byte_block + skip_byte_block = 10</code>, where a Block is of size 16 bytes. In this specification, the combination of <code>crypt_byte_block</code> and <code>skip_byte_block</code> SHALL be one of the following, with the first one being recommended:
 - <assert><code>crypt_byte_block = 1</code> and <code>skip_byte_block = 9</code></assert>,
 - <assert><code>crypt_byte_block = 5</code> and <code>skip_byte_block = 5</code></assert>,
 - <assert><code>crypt_byte_block = 10</code> and <code>skip_byte_block = 0</code></assert>.
@@ -821,8 +827,6 @@ changes the clear byte counts. Readers need to adjust the subsample information 
 
 <p class="issue">Multi-key support (<code>multi_key_flag</code>, SAI <code>aux_info_type_parameter</code>,
 key-to-layer policy) is to be specified.</p>
-<p class="issue">Which <code>senc</code> versions SHALL be supported (e.g. version 1 for
-<code>multi_subindex</code>) is to be specified.</p>
 <p class="issue">Filtering of layers or OBUs from protected samples and its effect on subsample
 information is to be studied.</p>
 
@@ -836,7 +840,7 @@ Within protected samples, the following constraints apply:
 
 - <assert>All [=num_bytes_in_obu=] fields and [=OBU Headers=] SHALL be unprotected</assert>.
 
-- <assert>[=Tile Group OBUs=] SHALL be protected as specified below</assert>. These are the OBUs with <code>obu_type</code>
+- <assert>[=Tile Group OBUs=] MAY be protected as specified below</assert>. These are the OBUs with <code>obu_type</code>
 equal to <code>OBU_LEADING_TILE_GROUP</code>, <code>OBU_REGULAR_TILE_GROUP</code>, <code>OBU_CLOSED_LOOP_KEY</code>,
 <code>OBU_OPEN_LOOP_KEY</code>, <code>OBU_SWITCH</code> or <code>OBU_RAS_FRAME</code>, i.e. those for which the
 <code>is_tile_group()</code> helper function of [[!AV2]] returns 1. <assert>All other OBU types SHALL be unprotected</assert>.
@@ -847,13 +851,9 @@ equal to <code>OBU_LEADING_TILE_GROUP</code>, <code>OBU_REGULAR_TILE_GROUP</code
 
     NOTE: A [=Tile Group OBU=] with <code>bru_inactive</code> equal to 1 has no <code>decode_tile</code> structure, hence no protected range.
 
-- Within [=Tile Group OBUs=], the following applies for the protected scheme <code>[=cbcs=]</code>:
-		- <assert>[=BytesOfProtectedData=] SHALL start on the first byte and end on the last byte of the <code>decode_tile</code> structure (including any trailing bits)</assert>.
+- <assert>[=BytesOfProtectedData=] SHALL start on the first byte and end on the last byte of the <code>decode_tile</code> structure (including any trailing bits)</assert>.
 
-	    NOTE: As a result of the above, [=BytesOfProtectedData=] is not necessarily a multiple of 16 bytes and partial blocks are included in the [=BytesOfProtectedData=] range, but per [[!CENC]] the data is not encrypted.
-
-	    - <assert>A subsample SHALL be created for each tile, even if its size is less than 16 bytes</assert>.
-		- <assert>All other parts of [=Tile Group OBUs=] SHALL be unprotected <span hidden>for cbcs</span></assert>.
+    NOTE: As a result of the above, [=BytesOfProtectedData=] is not necessarily a multiple of 16 bytes and partial blocks are included in the [=BytesOfProtectedData=] range, but per [[!CENC]] the data is not encrypted.
 
 # Codecs Parameter String # {#codecsparam}
 
