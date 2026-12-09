@@ -539,7 +539,7 @@ The following applies to a <l spec=ISOBMFF>[=sample=]</l> associated with an [=O
 - <assert>The [=OBUs=] present in both the <l spec=ISOBMFF>[=sample=]</l> and the associated [=OutOfBandAV2CodecConfigurationBox=], identified by the same type and content, SHALL be present in the same order.</assert>
 - <assert>A decoder implementation MAY skip all or none of the [=Possibly out-of-band OBUs=] in the <l spec=ISOBMFF>[=sample=]</l>.</assert> <assert>That <l spec=ISOBMFF>[=sample=]</l> SHALL lead to the exact same decoder process output whether its [=Possibly out-of-band OBUs=] are skipped or not.</assert>
 
-    <p class="issue">Editor's note: We study if a different decoder process output may or may not happen when stripping HLS OBUs as described in the previous bullet.</p>
+    <p class="issue">Editor's note: We must study if a different decoder process output may or may not happen when stripping HLS OBUs as described in the previous bullet.</p>
 
 ### Content Interpretation OBU
 
