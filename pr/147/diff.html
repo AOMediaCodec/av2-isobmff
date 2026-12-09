@@ -1491,7 +1491,7 @@ Possible extra rowspan handling
 </style>
 <meta content="Bikeshed version NORMALIZED" name="generator"/>
 <link href="https://aomediacodec.github.io/av2-isobmff/v1.0.0.html" rel="canonical"/>
-<meta content="5790726f9aac0b3bec9893ea7aa2f82a40cf7493" name="revision"/>
+<meta content="71651dd9184033b8fff90221f7807a7ab973e3a7" name="revision"/>
 <meta content="dark light" name="color-scheme"/>
 <style>/* Boilerplate: style-autolinks */
 .css.css, .property.property, .descriptor.descriptor {
@@ -5254,7 +5254,7 @@ obu_xlayer_id
 </span>
 </p>
 <p>
-<span id="assert-a80bea28">
+<span id="assert-5451a405">
 Each
 <a data-link-type="dfn" href="https://av2.aomedia.org/v1.0.0/index.html#layer" id="ref-for-layer">
 layer
@@ -5286,9 +5286,9 @@ bitstream
 </a>
 for
 the
-entire
-track
-duration
+whole
+video
+sequence
 and
 SHALL
 be
@@ -5607,6 +5607,12 @@ than
 <a class="css property" data-link-type="property" data-refhint-key="625c8643" href="https://www.iso.org/standard/95141.html#" id="ref-for-something②⑦">
 nclx
 </a>,
+<u class="link-error property" data-lt="alpx" title="LINK ERROR: No 'property' refs found for 'alpx'.">
+alpx
+</u>,
+<u class="link-error property" data-lt="depx" title="LINK ERROR: No 'property' refs found for 'depx'.">
+depx
+</u>,
 <a class="css property" data-link-type="property" data-refhint-key="d313f44d" href="https://www.iso.org/standard/95141.html#" id="ref-for-something②⑧">
 pasp
 </a>,
@@ -8069,20 +8075,19 @@ identifying
 a
 layer.
 <ins class="diff-new">However,
-the
-container
-of
-a
 </ins><code><ins class="diff-new">
 LayerSelectorProperty
 </ins></code><ins class="diff-new">
 is
+contained
+in
 an
 </ins><code><ins class="diff-new">
 ItemPropertyContainerBox
 </ins></code><ins class="diff-new">
 and
 not
+in
 a
 </ins><code><ins class="diff-new">
 SampleEntry
@@ -10105,7 +10110,7 @@ bytes.
 </li>
 </ul>
 <p>
-<span id="assert-9a4c5dd8">
+<span id="assert-104b4cae">
 An
 <a data-link-type="dfn" href="#av2-alpha-layer" id="ref-for-av2-alpha-layer⑤">
 AV2
@@ -10116,8 +10121,8 @@ present
 for
 the
 whole
-track
-duration
+video
+sequence
 SHALL
 be
 associated
