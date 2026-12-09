@@ -31,6 +31,9 @@ url: https://www.iso.org/standard/95141.html#; spec: ISOBMFF; type: property;
     text: ctts
     text: iso3
     text: iso6
+    text: lpco
+    text: lpma
+    text: lref
     text: mdcv
     text: mvhd
     text: nclx
@@ -337,11 +340,8 @@ NOTE: Non-monotonic output mode is new in AV2; AV1 supports only the monotonic m
 
 A file conformant to this version of this specification offers the following non-exhaustive list of features signalled at the container level using codec-agnostic boxes:
 - Single playable base content (single-layer)
-- Storage and identification of 1 or 3 colour channels (channel ordering and types)
-- Storage and identification of [=AV2 alpha video tracks=]
-
-    NOTE: More single-track features (such as [=AV2 alpha layers=]) are expected to be signalled at the container level using codec-agnostic boxes in a later version of this specification, once multi-layer capabilities such as the LayerPropertyAssociationBox as proposed in the draft of ISOBMFF 14496-12 10th Edition are available. In the meantime, some multi-layer features (such as [=AV2 alpha layers=]) are limited in this version of this document to make sure they consistently work in later versions.
-
+- Multiple output frames per sample (multi-layer)
+- Storage, identification, and association of colour, alpha, and depth information
 - Buffer extents signalling (frame dimensions, bit depth)
 - Metadata carriage (ICC, Exif, XMP, ITU-T T.35)
 
@@ -416,7 +416,9 @@ NOTE: The third character in the <dfn>OutOfBandAV2SampleEntry</dfn> four-charact
 
 NOTE: An [=AV2SampleEntry=] may contain additional direct child boxes permitted by [[!ISOBMFF]] for a [=VisualSampleEntry=], such as 'colr' with a 'colour_type' value other than 'nclx', 'alpx', 'depx', 'pasp', 'clli', 'mdcv', or 'btrt'. They may be located before and/or after the [=AV2CodecConfigurationBox=].
 
-NOTE: The <code>LayerPropertyContainerBox</code> as defined in the draft of ISOBMFF 14496-12 10th Edition allows for associating other [=extended layers=] or other [=embedded layers=] with direct or indirect sample entry child boxes.
+<p>'lpma' allows for associating other [=extended layers=] or other [=embedded layers=] with direct or indirect sample entry child boxes. 'lpco' allows for indirect sample entry child box storage. <assert>Decoders compliant with this version of this document SHALL support and parse 'lpco' and 'lpma'.</assert></p>
+
+NOTE: An earlier version of this document predates 'lpco' and 'lpma'.
 
 ### AV2 Codec Configuration Box ### {#av2c}
 
@@ -639,14 +641,14 @@ A layer-identifying integer is considered to contain:
 
 NOTE: For example, the <code>layer_id</code> field of the <code>LayerSelectorProperty</code> as defined in ISO/IEC 23008-12 (HEIF) is a single integer identifying a layer. However, <code>LayerSelectorProperty</code> is contained in an <code>ItemPropertyContainerBox</code> and not in a <code>SampleEntry</code> as of ISOBMFF 9th Edition.
 
-NOTE: The <code>target_id</code> field of the <code>LayerPropertyAssociationBox</code> as defined in the draft of ISOBMFF 14496-12 10th Edition is a single integer identifying a layer when the <code>target_type</code> flag is set to 0.
+NOTE: For example, the <code>target_id</code> field of 'lpma' as defined in ISO/IEC 14496-12 (ISOBMFF) is a single integer identifying a layer when the <code>target_type</code> flag is set to 0.
 
 A reconstruction point-identifying integer is considered to contain:
 - in the three least significant bits, the 0-based index <code>i</code> of the identified [=operating point=], or the value 7 to identify all [=operating points=] in the identified [=operating point set=];
 - in the next four least significant bits, the 0-based <code>ops_id</code> of the identified operating point set; and
 - in the next five least significant bits, the 0-based <code>xlayer_id</code> of the identified [=extended layer=], or the value 31 (<code>GLOBAL_XLAYER_ID</code>) to identify all extended layers.
 
-NOTE: The <code>target_id</code> field of the <code>LayerPropertyAssociationBox</code> as defined in the draft of ISOBMFF 14496-12 10th Edition is a single integer identifying a reconstruction point when the <code>target_type</code> flag is set to 1.
+NOTE: For example, the <code>target_id</code> field of 'lpma' as defined in ISO/IEC 14496-12 (ISOBMFF) is a single integer identifying a reconstruction point when the <code>target_type</code> flag is set to 1.
 
 <p>When <code>layer_id_method_idc</code> is set to 1, the <code>target_layers</code> field of the Stream access point sample group as defined in the draft of ISOBMFF 14496-12 9th Edition identifies layers as defined above. When <code>layer_id_method_idc</code> is set to 2, the <code>target_layers</code> field of the Stream access point sample group as defined in the draft of ISOBMFF 14496-12 9th Edition identifies operating points as defined above.</p>
 
@@ -731,21 +733,17 @@ An [[!AV2]] [=embedded layer=] is an <dfn>AV2 alpha layer</dfn> if:
 
     NOTE: The previous bullet excludes alpha information used for atlas composition from [=AV2 alpha layers=] which contain alpha information intended to be output along colour information by decoder implementations, even after atlas composition. If the same alpha information is supposed to be used for both atlas composition and for alpha channel output, two layers must be used, possibly with interprediction to save bytes.
 
-<p><assert>An [=AV2 alpha layer=] present for the whole video sequence SHALL be associated with a 'pixi' box in the associated [=AV2SampleEntry=] identifying a single channel as alpha, and SHALL be associated with the <code>TEXTURE_LAYER</code> [=embedded layer=] using container-level, codec-agnostic signalling.</assert></p>
+<p><assert>An [=AV2 alpha layer=] present for the whole video sequence SHALL be associated at the container level with a 'pixi' box in the associated [=AV2SampleEntry=] identifying a single channel as alpha. That 'pixi' box MAY be located in 'lpco', or MAY be a direct sample entry child 'pixi' box.</assert></p>
 
-NOTE: Since there is no multi-layer 'pixi' and no alpha [=layer=] association mechanisms specified in this version of this document based on [[!ISOBMFF]] 9th Edition, encoder implementations conformant to this version of this document cannot output files with any [=AV2 alpha layer=] respecting the previous requirement. The previous requirement is aimed at encoder implementations conformant to a future version of this document based on [[!ISOBMFF]] 10th Edition introducing multi-layer description mechanisms.
+<p><assert>An [=AV2 alpha layer=] present for the whole video sequence SHALL be associated at the container level with the <code>TEXTURE_LAYER</code> [=embedded layer=] by an 'lref' box (reference of type 'cdsc' from the alpha layer to the colour layer), or by an 'alpx' box (associated with both alpha and colour layers).</assert></p>
 
-<p>To preserve backward compatibility in the future, <assert>decoder implementations conformant to this version of this document SHALL detect and output [=AV2 alpha layers=] solely by looking into the [=OBUs=] in the [=OutOfBandAV2CodecConfigurationBox=] if any, or into the [=OBUs=] in the <l spec=ISOBMFF>[=samples=]</l> otherwise.</assert></p>
-
-NOTE: A future version of this document based on [[!ISOBMFF]] 10th Edition will permit future decoders to only look at container-level, codec-agnostic boxes to retrieve alpha presence information, because codec-level alpha presence requires container-level signalling in conformant files. Decoders conformant to this version of this document will render these files the same way as future decoders, but will have to retrieve the information from the OBUs instead.
-
-NOTE: Encoder implementations conformant to this version of this document can still output files with an [=AV2 alpha layer=] that will work with decoder implementations conformant to this version of this document, but these files may render as opaque with decoder implementations conformant to a future version of this document, or be rejected by future conformance verifiers.
+NOTE: There was no multi-layer 'pixi' and no alpha [=layer=] association mechanisms specified in an earlier version of this document based on [[!ISOBMFF]] 9th Edition. Encoder implementations conformant to this version of this document can output files with any [=AV2 alpha layer=] as long as the previous requirements are respected, so that decoder implementations conformant to any version of this document can fully support such files. Decoder implementations conformant to an earlier version of this document detect [=AV2 alpha layers=] solely by looking into [=OBUs=]. Decoder implementations conformant to this version detect [=AV2 alpha layers=] solely by looking into 'pixi'.
 
 ### Colour Spaces With More Than Three Channels
 
 <p><assert>If an [=AV2SampleEntry=] contains a direct child 'pixi' box containing no <code>channel_idc</code> set to 7 ("Fourth colour channel (e.g. K)"), there SHALL NOT be any other 'pixi' box containing a <code>channel_idc</code> set to 7 in that [=AV2SampleEntry=].</assert></p>
 
-NOTE: The draft of [[!ISOBMFF]] 10th Edition introduces multi-layer description mechanisms. This section makes sure decoders conformant to this version of this document will not silently render CMYK as CMY, but will encounter K first and may decide to reject the file instead.
+NOTE: This section makes sure decoders conformant to an earlier version of this document will not silently render CMYK as CMY, but will encounter K first and may decide to reject the file instead.
 
 ### AV2 Enhancement Layers
 
@@ -755,7 +753,7 @@ NOTE: The draft of [[!ISOBMFF]] 10th Edition introduces multi-layer description 
 
 <p><assert>Decoder implementations conformant to this version of this document MAY detect and output depth [=layers=], respectively segmentation [=layers=], solely by looking into the [=OBUs=] in the [=OutOfBandAV2CodecConfigurationBox=] if any, or into the [=OBUs=] in the <l spec=ISOBMFF>[=samples=]</l> otherwise, for a [=Layer Configuration Record OBU=] identifying an [=embedded layer=] with <code>lcr_auxiliary_type</code> set to <code>DEPTH_AUX</code>, respectively set to <code>SEGMENTATION_AUX</code>.</assert> <assert>Decoder implementations conformant to this version of this document MAY ignore depth [=layers=] and segmentation [=layers=].</assert></p>
 
-NOTE: <code>GAIN_MAP_AUX</code> layers are not mentioned in this version of this document because there is no gain map metadata carriage mechanism defined in [[!AV2]] and in [[!ISOBMFF]] (gain map metadata tells readers how to interpret the gain map data in tracks, like `tmap` does but for items).
+NOTE: <code>GAIN_MAP_AUX</code> layers are still not mentioned in this version of this document because there is no gain map metadata carriage mechanism defined in [[!AV2]] and in [[!ISOBMFF]] (gain map metadata tells readers how to interpret the gain map data in tracks, like `tmap` does but for items).
 
 # CMAF AV2 track format # {#cmaf}
 
