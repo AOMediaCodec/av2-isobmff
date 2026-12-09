@@ -462,27 +462,21 @@ An <dfn>In-band OBU</dfn> is an [=OBU=] of any of the following types:
 #### Syntax
 
 ```cpp
-abstract class AV2CodecConfigurationBox(int codingname) extends Box(codingname)
+aligned(8) class OutOfBandAV2CodecConfigurationBox extends FullBox('av2C', version = 0, flags = 0)
 {
-}
-
-aligned(8) class OutOfBandAV2CodecConfigurationBox extends AV2CodecConfigurationBox('av2C')
-{
-  bit(4) reserved1 = 0;
-  unsigned int(4) version;
-  unsigned int(8) config_obus_count_minus1;
-  for (i = 0; i < config_obus_count_minus1 + 1; ++i) {
-    unsigned int(8) config_obu[];
+  unsigned int(8) num_config_obus_minus1;
+  for (i = 0; i <= num_config_obus_minus1; i++) {
+    leb128()        num_bytes_in_obu;  // as in Annex B of [AV2]
+    unsigned int(8) config_obu[num_bytes_in_obu];
   }
 }
 
-aligned(8) class InBandAV2CodecConfigurationBox extends AV2CodecConfigurationBox('av2c')
+aligned(8) class InBandAV2CodecConfigurationBox extends FullBox('a2iC', version = 0, flags = 0)
 {
-  bit(1) reserved1 = 0;
-  unsigned int(4) version;
   unsigned int(5) max_profile_idc;
   unsigned int(5) max_level_idx;
   unsigned int(1) max_tier;
+  unsigned int(5) max_num_xlayers_minus1;
 }
 ```
 
@@ -490,17 +484,17 @@ aligned(8) class InBandAV2CodecConfigurationBox extends AV2CodecConfigurationBox
 
 #### Semantics #### {#av2c-semantics}
 
-<p><assert><code>reserved1</code> SHALL be set to 0. Readers SHALL ignore the value of <code>reserved1</code>.</assert></p>
+<p><assert><code>version</code> SHALL be set to 0 and <code>flags</code> SHALL be set to 0. Readers SHALL reject the [=AV2SampleEntry=] if <code>version</code> is not set to 0.</assert></p>
 
-<p class="issue">Editor's note: Should reserved1 be renamed to reserved?</p>
+<code>num_config_obus_minus1</code> is the number of <code>config_obu</code>s minus one.
 
-<p><assert><code>version</code> SHALL be set to 0. Readers SHALL reject the [=AV2SampleEntry=] if <code>version</code> is not set to 0.</assert></p>
+<code>num_bytes_in_obu</code> is the byte length of the following <code>config_obu</code>, coded as <code>leb128()</code> as specified in the [=Length delimited bitstream format=] from Annex B of [[!AV2]].
 
-<code>config_obus_count_minus1</code> is the number of <code>config_obu</code>s minus one.
-
-<code>config_obu</code> is a byte array. <assert>Each <code>config_obu</code> SHALL carry a single OBU preceded by a <code>leb128()</code> <code>num_bytes_in_obu</code> value giving the byte length of that OBU, as specified in the [=Length delimited bitstream format=] from Annex B of [[!AV2]].</assert>
+<code>config_obu</code> is a byte array. <assert>Each <code>config_obu</code> SHALL carry a single OBU.</assert>
 
 <p><code>max_profile_idc</code>, <code>max_level_idx</code>, and <code>max_tier</code> specify the maximum profile, level, and tier, respectively, for the coded video sequence. <assert>There SHALL NOT be any [=Sequence Header OBU=] (respectively [=Multi Stream Decoder Operation OBU=]) in the associated [=AV2 samples=] whose <code>seq_profile_idc</code>, <code>seq_level_idx</code>, and <code>seq_tier</code> (respectively <code>multistream_profile_idc</code>, <code>multistream_level_idx</code>, and <code>multistream_tier</code>) allow for [[!AV2]] features that are not allowed by <code>max_profile_idc</code>, <code>max_level_idx</code>, and <code>max_tier</code>.</assert> <assert>For any given [=AV2 samples=], the values of <code>max_profile_idc</code>, <code>max_level_idx</code>, and <code>max_tier</code> SHOULD be as low as possibly valid.</assert></p>
+
+<p><code>max_num_xlayers_minus1</code> plus one is the maximum number of [=extended layers=] present in the [=AV2 bitstream=]. <assert>The number of distinct <code>obu_xlayer_id</code> values (excluding <code>GLOBAL_XLAYER_ID</code>) present in the associated [=AV2 samples=] SHALL NOT exceed <code>max_num_xlayers_minus1 + 1</code>.</assert></p>
 
 <div class="example" id="max-ptl-example"><a class="self-link" href="#max-ptl-example"></a>
 A [=Sequence Header OBU=] with <code>seq_profile_idc</code> set to 3 (<code>Main_422_10_IP1</code>) and a [=Multi Stream Decoder Operation OBU=] with <code>multistream_profile_idc</code> set to 4 (<code>Main_444_10_IP1</code>) require a <code>max_profile_idc</code> strictly greater than 4 to be conformant, because the profiles 0, 1, 2 and 3 do not support the 4:4:4 chroma format, and the profile 4 does not support the 4:2:2 chroma format.
@@ -824,6 +818,8 @@ DASH and other applications require defined values for the 'Codecs' parameter sp
 ```
 
 <p><assert>The <code>max_profile_idc</code>, <code>max_level_idx</code>, and <code>max_tier</code> parameters have the same semantics as described in [[#av2c-semantics]], and the associated [=AV2 bitstream=] SHALL respect the same constraints.</assert></p>
+
+<p class="issue">Editor's note: An [=OutOfBandAV2CodecConfigurationBox=] does not carry <code>max_profile_idc</code>, <code>max_level_idx</code>, and <code>max_tier</code>. A rule is needed to derive them for the <code>av02</code> codecs string from the config [=OBUs=]. This is straightforward for a single [=extended layer=] (from the [=Sequence Header OBU=]), but remains open for multi-layer content.</p>
 
 - The <code>max_profile_idc</code> parameter value is represented by a single digit ranging from `0` to `9` for the values between 0 and 9 inclusive, and ranging from `A` to `V` for the values between 10 and 31 inclusive.
 - The <code>max_level_idx</code> parameter value is represented by a single digit ranging from `0` to `9` for the values between 0 and 9 inclusive, and ranging from `A` to `V` for the values between 10 and 31 inclusive.
