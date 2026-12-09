@@ -419,7 +419,7 @@ NOTE: The <code>LayerPropertyContainerBox</code> as defined in the draft of ISOB
 
 #### Definition
 
-The <dfn>AV2CodecConfigurationBox</dfn> carries the decoder initialisation data required to decode the [=AV2 samples=] of a track. There are two [=AV2CodecConfigurationBox=] flavours.
+The <dfn>AV2CodecConfigurationBox</dfn> carries the decoder initialisation data required to decode the [=AV2 samples=] of a track. There are two [=AV2CodecConfigurationBox=] flavours: [=OutOfBandAV2CodecConfigurationBox=] and [=InBandAV2CodecConfigurationBox=].
 
 An [=AV2CodecConfigurationBox=] that is the direct child box of an [=AV2SampleEntry=] describes all [=extended layers=], [=embedded layers=], and [=temporal layers=] in that [=AV2SampleEntry=].
 
