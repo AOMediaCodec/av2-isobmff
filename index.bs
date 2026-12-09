@@ -468,18 +468,18 @@ abstract class AV2CodecConfigurationBox(int codingname) extends Box(codingname)
 
 aligned(8) class OutOfBandAV2CodecConfigurationBox extends AV2CodecConfigurationBox('av2C')
 {
-  bit(4) reserved1 = 0;
-  unsigned int(4) version;
+  const unsigned int(4) VERSION = 0;
+  reserved bit(4) unused = 0;
   unsigned int(8) config_obus_count_minus1;
-  for (i = 0; i < config_obus_count_minus1 + 1; ++i) {
+  for (computed unsigned int i = 0; i < config_obus_count_minus1 + 1; ++i) {
     unsigned int(8) config_obu[];
   }
 }
 
 aligned(8) class InBandAV2CodecConfigurationBox extends AV2CodecConfigurationBox('av2c')
 {
-  bit(1) reserved1 = 0;
-  unsigned int(4) version;
+  const unsigned int(4) VERSION = 0;
+  reserved bit(1) unused = 0;
   unsigned int(5) max_profile_idc;
   unsigned int(5) max_level_idx;
   unsigned int(1) max_tier;
@@ -490,11 +490,9 @@ aligned(8) class InBandAV2CodecConfigurationBox extends AV2CodecConfigurationBox
 
 #### Semantics #### {#av2c-semantics}
 
-<p><assert><code>reserved1</code> SHALL be set to 0. Readers SHALL ignore the value of <code>reserved1</code>.</assert></p>
+<p><assert><code>unused</code> SHALL be set to 0. Readers SHALL ignore the value of <code>unused</code>.</assert></p>
 
-<p class="issue">Editor's note: Should reserved1 be renamed to reserved?</p>
-
-<p><assert><code>version</code> SHALL be set to 0. Readers SHALL reject the [=AV2SampleEntry=] if <code>version</code> is not set to 0.</assert></p>
+<p><assert><code>VERSION</code> SHALL be set to 0. Readers SHALL reject the [=AV2SampleEntry=] if <code>VERSION</code> is not set to 0.</assert></p>
 
 <code>config_obus_count_minus1</code> is the number of <code>config_obu</code>s minus one.
 
@@ -820,11 +818,13 @@ Within protected samples, the following constraints apply:
 
 DASH and other applications require defined values for the 'Codecs' parameter specified in [[!RFC6381]] for ISO Media tracks. The codecs parameter string for the AOM AV2 codec is as follows:
 ```
-<sample_entry_4cc>.<max_profile_idc><max_level_idx><max_tier>
+<sample_entry_4cc>.<VERSION><unused><max_profile_idc><max_level_idx><max_tier>
 ```
 
-<p><assert>The <code>max_profile_idc</code>, <code>max_level_idx</code>, and <code>max_tier</code> parameters have the same semantics as described in [[#av2c-semantics]], and the associated [=AV2 bitstream=] SHALL respect the same constraints.</assert></p>
+<p><assert>The <code>VERSION</code>, <code>unused</code>, <code>max_profile_idc</code>, <code>max_level_idx</code>, and <code>max_tier</code> parameters have the same semantics as described in [[#av2c-semantics]], and the associated [=AV2 bitstream=] SHALL respect the same constraints.</assert></p>
 
+- The <code>VERSION</code> parameter value is represented by the character `0`.
+- The <code>unused</code> parameter value is represented by a single hexadecimal digit ranging from `0` to `F` for the values between 0 and 15 inclusive.
 - The <code>max_profile_idc</code> parameter value is represented by a single digit ranging from `0` to `9` for the values between 0 and 9 inclusive, and ranging from `A` to `V` for the values between 10 and 31 inclusive.
 - The <code>max_level_idx</code> parameter value is represented by a single digit ranging from `0` to `9` for the values between 0 and 9 inclusive, and ranging from `A` to `V` for the values between 10 and 31 inclusive.
 - The <code>max_tier</code> parameter value is represented by a single digit `M` for the value 0, and `H` for the value 1.
