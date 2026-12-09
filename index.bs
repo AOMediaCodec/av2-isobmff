@@ -462,16 +462,16 @@ An <dfn>In-band OBU</dfn> is an [=OBU=] of any of the following types:
 #### Syntax
 
 ```cpp
-aligned(8) class OutOfBandAV2CodecConfigurationBox extends FullBox('av2C', version = 0, flags = 0)
+aligned(8) class OutOfBandAV2CodecConfigurationBox extends FullBox('av2C', 0, 0)
 {
   unsigned int(8) num_config_obus_minus1;
   for (i = 0; i <= num_config_obus_minus1; i++) {
-    leb128()        num_bytes_in_obu;  // as in Annex B of [AV2]
+    leb128          num_bytes_in_obu;  // as in Annex B of [AV2]
     unsigned int(8) config_obu[num_bytes_in_obu];
   }
 }
 
-aligned(8) class InBandAV2CodecConfigurationBox extends FullBox('a2iC', version = 0, flags = 0)
+aligned(8) class InBandAV2CodecConfigurationBox extends FullBox('a2iC', 0, 0)
 {
   unsigned int(5) max_profile_idc;
   unsigned int(5) max_level_idx;
