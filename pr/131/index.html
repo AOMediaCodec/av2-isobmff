@@ -1491,7 +1491,7 @@ Possible extra rowspan handling
 </style>
 <meta content="Bikeshed version d113b2e81, updated Tue Jun 9 14:57:55 2026 -0700" name="generator"/>
 <link href="https://aomediacodec.github.io/av2-isobmff/v1.0.0.html" rel="canonical"/>
-<meta content="a2111fb72ba041d6b0a31acf1fbf88135ba4b551" name="revision"/>
+<meta content="1f9dca216d06b0e9a0a8377368f999f4c41749dd" name="revision"/>
 <meta content="dark light" name="color-scheme"/>
 <style>/* Boilerplate: style-autolinks */
 .css.css, .property.property, .descriptor.descriptor {
@@ -3490,10 +3490,6 @@ A <a data-link-type="dfn" href="https://av2.aomedia.org/v1.0.0/index.html#genera
 <p><span id="assert-5358473a">Version 1 and version 2 of the <a class="css property" data-link-type="property" data-refhint-key="7b11590e" href="https://www.iso.org/standard/95141.html#" id="ref-for-something①⓪⑧">saiz</a> box as defined in <a data-link-type="biblio" href="#biblio-isobmff" title="Information technology — Coding of audio-visual objects — Part 12: ISO base media file format">[ISOBMFF]</a> SHALL be supported</span>.</p>
 <p class="note" role="note"><span class="marker">NOTE:</span> Prefixing the <a data-link-type="dfn" href="https://av2.aomedia.org/v1.0.0/index.html#temporal-delimiter-obu" id="ref-for-temporal-delimiter-obu⑥">Temporal Delimiter OBU</a> and out-of-band config OBUs, or discarding in-sample config OBUs per <a href="#av2-sample-reconstruction">§ 3.4.1 AV2 sample reconstruction</a>,
 changes the clear byte counts. Readers need to adjust the subsample information accordingly before decryption.</p>
-<p class="issue" id="issue-49d29f30"><a class="self-link" href="#issue-49d29f30"></a>Multi-key support (<code>multi_key_flag</code>, SAI <code>aux_info_type_parameter</code>,
-key-to-layer policy) is to be specified.</p>
-<p class="issue" id="issue-5415f080"><a class="self-link" href="#issue-5415f080"></a>Filtering of layers or OBUs from protected samples and its effect on subsample
-information is to be studied.</p>
 <h3 class="heading settled" data-level="5.1" id="subsample-encryption"><span class="secno">5.1. </span><span class="content">General Subsample Encryption constraints</span><a class="self-link" href="#subsample-encryption"></a></h3>
 <p>Within protected samples, the following constraints apply:</p>
 <ul>
