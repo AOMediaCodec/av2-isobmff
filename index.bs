@@ -795,11 +795,6 @@ Protected samples SHALL use subsample encryption and pattern encryption.
 NOTE: Prefixing the [=Temporal Delimiter OBU=] and out-of-band config OBUs, or discarding in-sample config OBUs per [[#av2-sample-reconstruction]],
 changes the clear byte counts. Readers need to adjust the subsample information accordingly before decryption.
 
-<p class="issue">Multi-key support (<code>multi_key_flag</code>, SAI <code>aux_info_type_parameter</code>,
-key-to-layer policy) is to be specified.</p>
-<p class="issue">Filtering of layers or OBUs from protected samples and its effect on subsample
-information is to be studied.</p>
-
 General Subsample Encryption constraints {#subsample-encryption}
 --------------------------------------
 
