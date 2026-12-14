@@ -1491,7 +1491,7 @@ Possible extra rowspan handling
 </style>
 <meta content="Bikeshed version d113b2e81, updated Tue Jun 9 14:57:55 2026 -0700" name="generator"/>
 <link href="https://aomediacodec.github.io/av2-isobmff/v1.0.0.html" rel="canonical"/>
-<meta content="d2c45a4062c4a8c7c99b312955b116af039bd8ee" name="revision"/>
+<meta content="281eee055897036203409bd0ce402189510b1e90" name="revision"/>
 <meta content="dark light" name="color-scheme"/>
 <style>/* Boilerplate: style-autolinks */
 .css.css, .property.property, .descriptor.descriptor {
@@ -3196,18 +3196,18 @@ figcaption.has-figure-number::before { content: none !important; }
 
 <c- n="">aligned</c-><c- p="">(</c-><c- mi="">8</c-><c- p="">)</c-> <c- k="">class</c-> <c- nc="">OutOfBandAV2CodecConfigurationBox</c-> <c- n="">extends</c-> <c- n="">AV2CodecConfigurationBox</c-><c- p="">(</c->'<c- n="">av2C</c->'<c- p="">)</c->
 <c- p="">{</c->
-  <c- n="">bit</c-><c- p="">(</c-><c- mi="">4</c-><c- p="">)</c-> <c- n="">reserved1</c-> <c- o="">=</c-> <c- mi="">0</c-><c- p="">;</c->
-  <c- b="">unsigned</c-> <c- nf="">int</c-><c- p="">(</c-><c- mi="">4</c-><c- p="">)</c-> <c- n="">version</c-><c- p="">;</c->
+  <c- k="">const</c-> <c- b="">unsigned</c-> <c- nf="">int</c-><c- p="">(</c-><c- mi="">4</c-><c- p="">)</c-> <c- n="">VERSION</c-> <c- o="">=</c-> <c- mi="">0</c-><c- p="">;</c->
+  <c- n="">reserved</c-> <c- nf="">bit</c-><c- p="">(</c-><c- mi="">4</c-><c- p="">)</c-> <c- n="">unused</c-> <c- o="">=</c-> <c- mi="">0</c-><c- p="">;</c->
   <c- b="">unsigned</c-> <c- nf="">int</c-><c- p="">(</c-><c- mi="">8</c-><c- p="">)</c-> <c- n="">config_obus_count_minus1</c-><c- p="">;</c->
-  <c- k="">for</c-> <c- p="">(</c-><c- n="">i</c-> <c- o="">=</c-> <c- mi="">0</c-><c- p="">;</c-> <c- n="">i</c-> <c- o="">&lt;</c-> <c- n="">config_obus_count_minus1</c-> <c- o="">+</c-> <c- mi="">1</c-><c- p="">;</c-> <c- o="">++</c-><c- n="">i</c-><c- p="">)</c-> <c- p="">{</c->
+  <c- k="">for</c-> <c- p="">(</c-><c- n="">computed</c-> <c- b="">unsigned</c-> <c- b="">int</c-> <c- n="">i</c-> <c- o="">=</c-> <c- mi="">0</c-><c- p="">;</c-> <c- n="">i</c-> <c- o="">&lt;</c-> <c- n="">config_obus_count_minus1</c-> <c- o="">+</c-> <c- mi="">1</c-><c- p="">;</c-> <c- o="">++</c-><c- n="">i</c-><c- p="">)</c-> <c- p="">{</c->
     <c- b="">unsigned</c-> <c- nf="">int</c-><c- p="">(</c-><c- mi="">8</c-><c- p="">)</c-> <c- n="">config_obu</c-><c- p="">[];</c->
   <c- p="">}</c->
 <c- p="">}</c->
 
 <c- n="">aligned</c-><c- p="">(</c-><c- mi="">8</c-><c- p="">)</c-> <c- k="">class</c-> <c- nc="">InBandAV2CodecConfigurationBox</c-> <c- n="">extends</c-> <c- n="">AV2CodecConfigurationBox</c-><c- p="">(</c->'<c- n="">av2c</c->'<c- p="">)</c->
 <c- p="">{</c->
-  <c- n="">bit</c-><c- p="">(</c-><c- mi="">1</c-><c- p="">)</c-> <c- n="">reserved1</c-> <c- o="">=</c-> <c- mi="">0</c-><c- p="">;</c->
-  <c- b="">unsigned</c-> <c- nf="">int</c-><c- p="">(</c-><c- mi="">4</c-><c- p="">)</c-> <c- n="">version</c-><c- p="">;</c->
+  <c- k="">const</c-> <c- b="">unsigned</c-> <c- nf="">int</c-><c- p="">(</c-><c- mi="">4</c-><c- p="">)</c-> <c- n="">VERSION</c-> <c- o="">=</c-> <c- mi="">0</c-><c- p="">;</c->
+  <c- n="">reserved</c-> <c- nf="">bit</c-><c- p="">(</c-><c- mi="">1</c-><c- p="">)</c-> <c- n="">unused</c-> <c- o="">=</c-> <c- mi="">0</c-><c- p="">;</c->
   <c- b="">unsigned</c-> <c- nf="">int</c-><c- p="">(</c-><c- mi="">5</c-><c- p="">)</c-> <c- n="">max_profile_idc</c-><c- p="">;</c->
   <c- b="">unsigned</c-> <c- nf="">int</c-><c- p="">(</c-><c- mi="">5</c-><c- p="">)</c-> <c- n="">max_level_idx</c-><c- p="">;</c->
   <c- b="">unsigned</c-> <c- nf="">int</c-><c- p="">(</c-><c- mi="">1</c-><c- p="">)</c-> <c- n="">max_tier</c-><c- p="">;</c->
@@ -3215,9 +3215,8 @@ figcaption.has-figure-number::before { content: none !important; }
 </pre>
 <p class="issue" id="issue-f4807d0f"><a class="self-link" href="#issue-f4807d0f"></a>Editor’s note: The exact fields to carry in InBandAV2CodecConfigurationBox should be studied further.</p>
 <h5 class="heading settled" data-level="3.2.2.4" id="av2c-semantics"><span class="secno">3.2.2.4. </span><span class="content">Semantics</span><a class="self-link" href="#av2c-semantics"></a></h5>
-<p><span id="assert-85033e17"><code>reserved1</code> SHALL be set to 0. Readers SHALL ignore the value of <code>reserved1</code>.</span></p>
-<p class="issue" id="issue-8b6c8be7"><a class="self-link" href="#issue-8b6c8be7"></a>Editor’s note: Should reserved1 be renamed to reserved?</p>
-<p><span id="assert-97a77bc9"><code>version</code> SHALL be set to 0. Readers SHALL reject the <a data-link-type="dfn" href="#av2sampleentry" id="ref-for-av2sampleentry⑧">AV2SampleEntry</a> if <code>version</code> is not set to 0.</span></p>
+<p><span id="assert-16e486ed"><code>unused</code> SHALL be set to 0. Readers SHALL ignore the value of <code>unused</code>.</span></p>
+<p><span id="assert-1b1ca275"><code>VERSION</code> SHALL be set to 0. Readers SHALL reject the <a data-link-type="dfn" href="#av2sampleentry" id="ref-for-av2sampleentry⑧">AV2SampleEntry</a> if <code>VERSION</code> is not set to 0.</span></p>
 <p><code>config_obus_count_minus1</code> is the number of <code>config_obu</code>s minus one.</p>
 <p><code>config_obu</code> is a byte array. <span id="assert-9c132eb8">Each <code>config_obu</code> SHALL carry a single OBU preceded by a <code>leb128()</code> <code>num_bytes_in_obu</code> value giving the byte length of that OBU, as specified in the <a data-link-type="dfn" href="https://av2.aomedia.org/v1.0.0/index.html#annex_b" id="ref-for-annex_b">Length delimited bitstream format</a> from Annex B of <a data-link-type="biblio" href="#biblio-av2" title="AV2 Bitstream &amp; Decoding Process Specification">[AV2]</a>.</span></p>
 <p><code>max_profile_idc</code>, <code>max_level_idx</code>, and <code>max_tier</code> specify the maximum profile, level, and tier, respectively, for the coded video sequence. <span id="assert-3d746403">There SHALL NOT be any <a data-link-type="dfn" href="https://av2.aomedia.org/v1.0.0/index.html#general_sequence_header_obu_syntax" id="ref-for-general_sequence_header_obu_syntax⑤">Sequence Header OBU</a> (respectively <a data-link-type="dfn" href="https://av2.aomedia.org/v1.0.0/index.html#multistream_decoder_operation_obu_syntax" id="ref-for-multistream_decoder_operation_obu_syntax">Multi Stream Decoder Operation OBU</a>) in the associated <a data-link-type="dfn" href="#av2-sample" id="ref-for-av2-sample⑤">AV2 samples</a> whose <code>seq_profile_idc</code>, <code>seq_level_idx</code>, and <code>seq_tier</code> (respectively <code>multistream_profile_idc</code>, <code>multistream_level_idx</code>, and <code>multistream_tier</code>) allow for <a data-link-type="biblio" href="#biblio-av2" title="AV2 Bitstream &amp; Decoding Process Specification">[AV2]</a> features that are not allowed by <code>max_profile_idc</code>, <code>max_level_idx</code>, and <code>max_tier</code>.</span> <span id="assert-aee3be82">For any given <a data-link-type="dfn" href="#av2-sample" id="ref-for-av2-sample⑥">AV2 samples</a>, the values of <code>max_profile_idc</code>, <code>max_level_idx</code>, and <code>max_tier</code> SHOULD be as low as possibly valid.</span></p>
@@ -3539,11 +3538,15 @@ A <a data-link-type="dfn" href="https://av2.aomedia.org/v1.0.0/index.html#genera
 </li></ul>
 <p class="back-to-toc-wrapper"><a class="back-to-toc" href="#toc">↑ Back to Table of Contents</a></p><h2 class="heading settled" data-level="6" id="codecsparam"><span class="secno">6. </span><span class="content">Codecs Parameter String</span><a class="self-link" href="#codecsparam"></a></h2>
 <p>DASH and other applications require defined values for the <a class="css property" data-link-type="property" href="https://tools.ietf.org/html/rfc6381#" id="ref-for-something①②③">Codecs</a> parameter specified in <a data-link-type="biblio" href="#biblio-rfc6381" title="The 'Codecs' and 'Profiles' Parameters for &quot;Bucket&quot; Media Types">[RFC6381]</a> for ISO Media tracks. The codecs parameter string for the AOM AV2 codec is as follows:</p>
-<pre>&lt;sample_entry_4cc&gt;.&lt;max_profile_idc&gt;&lt;max_level_idx&gt;&lt;max_tier&gt;
+<pre>&lt;sample_entry_4cc&gt;.&lt;VERSION&gt;&lt;unused&gt;&lt;max_profile_idc&gt;&lt;max_level_idx&gt;&lt;max_tier&gt;
 </pre>
-<p><span id="assert-2a271f45">The <code>max_profile_idc</code>, <code>max_level_idx</code>, and <code>max_tier</code> parameters have the same semantics as described in <a href="#av2c-semantics">§ 3.2.2.4 Semantics</a>, and the associated <a data-link-type="dfn" href="https://av2.aomedia.org/v1.0.0/index.html#bitstream" id="ref-for-bitstream①⓪">AV2 bitstream</a> SHALL respect the same constraints.</span></p>
+<p><span id="assert-776460c3">The <code>VERSION</code>, <code>unused</code>, <code>max_profile_idc</code>, <code>max_level_idx</code>, and <code>max_tier</code> parameters have the same semantics as described in <a href="#av2c-semantics">§ 3.2.2.4 Semantics</a>, and the associated <a data-link-type="dfn" href="https://av2.aomedia.org/v1.0.0/index.html#bitstream" id="ref-for-bitstream①⓪">AV2 bitstream</a> SHALL respect the same constraints.</span></p>
 <ul>
 <li data-md="">
+<p>The <code>VERSION</code> parameter value is represented by the hexadecimal digit `0`.</p>
+</li><li data-md="">
+<p>The <code>unused</code> parameter value is represented by a single hexadecimal digit ranging from `0` to `F` for the values between 0 and 15 inclusive.</p>
+</li><li data-md="">
 <p>The <code>max_profile_idc</code> parameter value is represented by a single digit ranging from `0` to `9` for the values between 0 and 9 inclusive, and ranging from `A` to `V` for the values between 10 and 31 inclusive.</p>
 </li><li data-md="">
 <p>The <code>max_level_idx</code> parameter value is represented by a single digit ranging from `0` to `9` for the values between 0 and 9 inclusive, and ranging from `A` to `V` for the values between 10 and 31 inclusive.</p>
