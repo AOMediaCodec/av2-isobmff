@@ -384,12 +384,12 @@ class OutOfBandAV2SampleEntry extends AV2SampleEntry('av02') {
     OutOfBandAV2CodecConfigurationBox config;  // Part of VisualSampleEntry's Box other_boxes[];
 }
 
-class InBandAV2SampleEntry extends AV2SampleEntry('avI2') {
+class InBandAV2SampleEntry extends AV2SampleEntry('au02') {
     InBandAV2CodecConfigurationBox config;  // Part of VisualSampleEntry's Box other_boxes[];
 }
 ```
 
-NOTE: The third character in the <dfn>OutOfBandAV2SampleEntry</dfn> four-character code is an ASCII zero (0x30). The third character in the <dfn>InBandAV2SampleEntry</dfn> four-character code is an ASCII uppercase "i" (0x49).
+NOTE: The third character in the <dfn>OutOfBandAV2SampleEntry</dfn> and <dfn>InBandAV2SampleEntry</dfn> four-character codes is an ASCII zero (0x30).
 
 <p><assert>An [=InBandAV2SampleEntry=] MAY be used instead of an [=OutOfBandAV2SampleEntry=], if the content of an [=OBU=] of a type that may be carried by an [=OutOfBandAV2CodecConfigurationBox=] changes during the sequence, and if that sequence cannot be split into multiple [=OutOfBandAV2SampleEntries=]. Otherwise, an [=OutOfBandAV2SampleEntry=] SHOULD be used.</assert></p>
 
@@ -458,7 +458,7 @@ aligned(8) class OutOfBandAV2CodecConfigurationBox extends AV2CodecConfiguration
   }
 }
 
-aligned(8) class InBandAV2CodecConfigurationBox extends AV2CodecConfigurationBox('av2c')
+aligned(8) class InBandAV2CodecConfigurationBox extends AV2CodecConfigurationBox('au2C')
 {
   const unsigned int(4) VERSION = 0;
   reserved bit(1) unused = 0;
@@ -826,6 +826,8 @@ DASH and other applications require defined values for the 'Codecs' parameter sp
 
 <p><assert>The <code>VERSION</code>, <code>unused</code>, <code>max_profile_idc</code>, <code>max_level_idx</code>, and <code>max_tier</code> parameters have the same semantics as described in [[#av2c-semantics]], and the associated [=AV2 bitstream=] SHALL respect the same constraints.</assert></p>
 
+NOTE: For an [=OutOfBandAV2SampleEntry=], the <code>max_profile_idc</code>, <code>max_level_idx</code>, and <code>max_tier</code> parameters apply to the reconstructed [=AV2 bitstream=], even though they are not carried in the [=OutOfBandAV2CodecConfigurationBox=].
+
 - The <code>VERSION</code> parameter value is represented by the hexadecimal digit `0`.
 - The <code>unused</code> parameter value is represented by a single hexadecimal digit ranging from `0` to `F` for the values between 0 and 15 inclusive.
 - The <code>max_profile_idc</code> parameter value is represented by a single digit ranging from `0` to `9` for the values between 0 and 9 inclusive, and ranging from `A` to `V` for the values between 10 and 31 inclusive.
@@ -837,7 +839,7 @@ DASH and other applications require defined values for the 'Codecs' parameter sp
 </div>
 
 <div class="example" id="codec-string-example2"><a class="self-link" href="#codec-string-example2"></a>
-<code>codecs="avI2.004AH"</code> represents [[!AV2]] <code>Main_444_10_IP1</code> profile, level 6.0, High tier.
+<code>codecs="au02.004AH"</code> represents [[!AV2]] <code>Main_444_10_IP1</code> profile, level 6.0, High tier.
 </div>
 
 <p><assert>All parameters are mandatory fields.</assert> <assert>If any of these fields is empty, or not within its allowed range, the processing device SHOULD treat it as an error.</assert></p>
