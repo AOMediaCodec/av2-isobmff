@@ -426,6 +426,8 @@ An <dfn>In-band OBU</dfn> is an [=OBU=] of any of the following types:
 - <code>OBU_SWITCH</code>
 - <code>OBU_LEADING_TIP</code>
 - <code>OBU_REGULAR_TIP</code>
+- <code>OBU_LEADING_SEF</code>
+- <code>OBU_REGULAR_SEF</code>
 - <code>OBU_BRIDGE_FRAME</code>
 - <code>OBU_RAS_FRAME</code>
 - <code>OBU_METADATA_SHORT</code> with <code>obu_xlayer_id</code> not equal to <code>GLOBAL_XLAYER_ID</code> or <code>metadata_is_suffix</code> equal to 1
@@ -763,7 +765,7 @@ NOTE: It is important to note that while the <code>[=cmf2=]</code> brand does no
 
 If a [=CMAF Video Track=] uses the brand <code>av02</code>, it is called a <dfn>CMAF AV2 Track</dfn> and the following constraints, defining the <dfn>CMAF Media Profile for AV2</dfn>, apply:
 - <assert>it SHALL use an [=AV2SampleEntry=], possibly transformed by encryption as specified in [[#CommonEncryption]]</assert>;
-- <assert>it MAY use multiple sample entries, and in that case the following values SHALL not change in the track</assert>:
+- <assert>it MAY use multiple sample entries, and in that case the following values SHALL NOT change in the track</assert>:
     - <code>seq_profile_idc</code>
     - <code>single_picture_header_flag</code>
     - <code>seq_level_idx</code>
@@ -831,11 +833,11 @@ DASH and other applications require defined values for the 'Codecs' parameter sp
 - The <code>max_tier</code> parameter value is represented by a single digit `M` for the value 0, and `H` for the value 1.
 
 <div class="example" id="codec-string-example"><a class="self-link" href="#codec-string-example"></a>
-<code>codecs="av02.00M"</code> represents [[!AV2]] <code>Main_420_10_IP0</code> profile at Interoperability Point 0, level 2.0, Main tier.
+<code>codecs="av02.0000M"</code> represents [[!AV2]] <code>Main_420_10_IP0</code> profile at Interoperability Point 0, level 2.0, Main tier.
 </div>
 
 <div class="example" id="codec-string-example2"><a class="self-link" href="#codec-string-example2"></a>
-<code>codecs="avI2.4AH"</code> represents [[!AV2]] <code>Main_444_10_IP1</code> profile at Interoperability Point 2, level 6.0, High tier.
+<code>codecs="avI2.004AH"</code> represents [[!AV2]] <code>Main_444_10_IP1</code> profile, level 6.0, High tier.
 </div>
 
 <p><assert>All parameters are mandatory fields.</assert> <assert>If any of these fields is empty, or not within its allowed range, the processing device SHOULD treat it as an error.</assert></p>
