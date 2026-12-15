@@ -1491,7 +1491,7 @@ Possible extra rowspan handling
 </style>
 <meta content="Bikeshed version d113b2e81, updated Tue Jun 9 14:57:55 2026 -0700" name="generator"/>
 <link href="https://aomediacodec.github.io/av2-isobmff/v1.0.0.html" rel="canonical"/>
-<meta content="adf850539f080a438cbfeeae2906b435eab8cee2" name="revision"/>
+<meta content="f0a4ba9fdcccb12b31249ea51f4baafbe0f3e508" name="revision"/>
 <meta content="dark light" name="color-scheme"/>
 <style>/* Boilerplate: style-autolinks */
 .css.css, .property.property, .descriptor.descriptor {
@@ -2939,7 +2939,7 @@ figcaption.has-figure-number::before { content: none !important; }
 </p>
 <h1 class="no-ref p-name" id="title">AV2 Codec ISO Media File Format Binding</h1>
 <h2 class="heading no-num no-ref no-toc settled" id="profile-and-date"><span class="content">Working Group Draft,
-    <time class="dt-updated" datetime="2026-12-15">15 December 2026</time></span></h2>
+    <time class="dt-updated" datetime="2026-12-14">14 December 2026</time></span></h2>
 <div data-fill-with="spec-metadata">
 <dl>
 <dt>This version:
@@ -3200,7 +3200,8 @@ figcaption.has-figure-number::before { content: none !important; }
   <c- n="">reserved</c-> <c- nf="">bit</c-><c- p="">(</c-><c- mi="">4</c-><c- p="">)</c-> <c- n="">unused</c-> <c- o="">=</c-> <c- mi="">0</c-><c- p="">;</c->
   <c- b="">unsigned</c-> <c- nf="">int</c-><c- p="">(</c-><c- mi="">8</c-><c- p="">)</c-> <c- n="">config_obus_count_minus1</c-><c- p="">;</c->
   <c- k="">for</c-> <c- p="">(</c-><c- n="">computed</c-> <c- b="">unsigned</c-> <c- b="">int</c-> <c- n="">i</c-> <c- o="">=</c-> <c- mi="">0</c-><c- p="">;</c-> <c- n="">i</c-> <c- o="">&lt;</c-> <c- n="">config_obus_count_minus1</c-> <c- o="">+</c-> <c- mi="">1</c-><c- p="">;</c-> <c- o="">++</c-><c- n="">i</c-><c- p="">)</c-> <c- p="">{</c->
-    <c- b="">unsigned</c-> <c- nf="">int</c-><c- p="">(</c-><c- mi="">8</c-><c- p="">)</c-> <c- n="">config_obu</c-><c- p="">[];</c->
+    <c- n="">leb128</c-> <c- n="">num_bytes_in_obu</c-><c- p="">;</c->
+    <c- b="">unsigned</c-> <c- nf="">int</c-><c- p="">(</c-><c- mi="">8</c-><c- p="">)</c-> <c- n="">config_obu</c-><c- p="">[</c-><c- n="">num_bytes_in_obu</c-><c- p="">];</c->
   <c- p="">}</c->
 <c- p="">}</c->
 
@@ -3218,7 +3219,8 @@ figcaption.has-figure-number::before { content: none !important; }
 <p><span id="assert-16e486ed"><code>unused</code> SHALL be set to 0. Readers SHALL ignore the value of <code>unused</code>.</span></p>
 <p><span id="assert-1b1ca275"><code>VERSION</code> SHALL be set to 0. Readers SHALL reject the <a data-link-type="dfn" href="#av2sampleentry" id="ref-for-av2sampleentry⑧">AV2SampleEntry</a> if <code>VERSION</code> is not set to 0.</span></p>
 <p><code>config_obus_count_minus1</code> is the number of <code>config_obu</code>s minus one.</p>
-<p><code>config_obu</code> is a byte array. <span id="assert-9c132eb8">Each <code>config_obu</code> SHALL carry a single OBU preceded by a <code>leb128()</code> <code>num_bytes_in_obu</code> value giving the byte length of that OBU, as specified in the <a data-link-type="dfn" href="https://av2.aomedia.org/v1.0.0/index.html#annex_b" id="ref-for-annex_b">Length delimited bitstream format</a> from Annex B of <a data-link-type="biblio" href="#biblio-av2" title="AV2 Bitstream &amp; Decoding Process Specification">[AV2]</a>.</span></p>
+<p><code>num_bytes_in_obu</code> is the byte length of the following <code>config_obu</code>, coded as <code>leb128()</code> as specified in the <a data-link-type="dfn" href="https://av2.aomedia.org/v1.0.0/index.html#annex_b" id="ref-for-annex_b">Length delimited bitstream format</a> from Annex B of <a data-link-type="biblio" href="#biblio-av2" title="AV2 Bitstream &amp; Decoding Process Specification">[AV2]</a>.</p>
+<p><code>config_obu</code> is a byte array. <span id="assert-fb8aa0b9">Each <code>config_obu</code> SHALL carry a single OBU, and its size in bytes SHALL be equal to <code>num_bytes_in_obu</code>.</span></p>
 <p><code>max_profile_idc</code>, <code>max_level_idx</code>, and <code>max_tier</code> specify the maximum profile, level, and tier, respectively, for the coded video sequence. <span id="assert-3d746403">There SHALL NOT be any <a data-link-type="dfn" href="https://av2.aomedia.org/v1.0.0/index.html#general_sequence_header_obu_syntax" id="ref-for-general_sequence_header_obu_syntax⑤">Sequence Header OBU</a> (respectively <a data-link-type="dfn" href="https://av2.aomedia.org/v1.0.0/index.html#multistream_decoder_operation_obu_syntax" id="ref-for-multistream_decoder_operation_obu_syntax">Multi Stream Decoder Operation OBU</a>) in the associated <a data-link-type="dfn" href="#av2-sample" id="ref-for-av2-sample⑤">AV2 samples</a> whose <code>seq_profile_idc</code>, <code>seq_level_idx</code>, and <code>seq_tier</code> (respectively <code>multistream_profile_idc</code>, <code>multistream_level_idx</code>, and <code>multistream_tier</code>) allow for <a data-link-type="biblio" href="#biblio-av2" title="AV2 Bitstream &amp; Decoding Process Specification">[AV2]</a> features that are not allowed by <code>max_profile_idc</code>, <code>max_level_idx</code>, and <code>max_tier</code>.</span> <span id="assert-aee3be82">For any given <a data-link-type="dfn" href="#av2-sample" id="ref-for-av2-sample⑥">AV2 samples</a>, the values of <code>max_profile_idc</code>, <code>max_level_idx</code>, and <code>max_tier</code> SHOULD be as low as possibly valid.</span></p>
 <div class="example" id="max-ptl-example"><a class="self-link" href="#max-ptl-example"></a><a class="self-link" href="#max-ptl-example"></a>
 A <a data-link-type="dfn" href="https://av2.aomedia.org/v1.0.0/index.html#general_sequence_header_obu_syntax" id="ref-for-general_sequence_header_obu_syntax⑥">Sequence Header OBU</a> with <code>seq_profile_idc</code> set to 3 (<code>Main_422_10_IP1</code>) and a <a data-link-type="dfn" href="https://av2.aomedia.org/v1.0.0/index.html#multistream_decoder_operation_obu_syntax" id="ref-for-multistream_decoder_operation_obu_syntax①">Multi Stream Decoder Operation OBU</a> with <code>multistream_profile_idc</code> set to 4 (<code>Main_444_10_IP1</code>) require a <code>max_profile_idc</code> strictly greater than 4 to be conformant, because the profiles 0, 1, 2 and 3 do not support the 4:4:4 chroma format, and the profile 4 does not support the 4:2:2 chroma format.

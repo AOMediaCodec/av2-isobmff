@@ -1491,7 +1491,7 @@ Possible extra rowspan handling
 </style>
 <meta content="Bikeshed version NORMALIZED" name="generator"/>
 <link href="https://aomediacodec.github.io/av2-isobmff/v1.0.0.html" rel="canonical"/>
-<meta content="adf850539f080a438cbfeeae2906b435eab8cee2" name="revision"/>
+<meta content="f0a4ba9fdcccb12b31249ea51f4baafbe0f3e508" name="revision"/>
 <meta content="dark light" name="color-scheme"/>
 <style>/* Boilerplate: style-autolinks */
 .css.css, .property.property, .descriptor.descriptor {
@@ -5701,7 +5701,11 @@ aligned(8) class OutOfBandAV2CodecConfigurationBox extends AV2CodecConfiguration
   reserved bit(4) unused = 0;
   unsigned int(8) config_obus_count_minus1;
   for (computed unsigned int i = 0; i &lt; config_obus_count_minus1 + 1; ++i) {
-    unsigned int(8) config_obu[];
+<del class="diff-old">    unsigned int(8) config_obu[];
+</del>
+<ins class="diff-chg">    leb128 num_bytes_in_obu;
+    unsigned int(8) config_obu[num_bytes_in_obu];
+</ins>
   }
 }
 <del class="diff-old">aligned(8) class InBandAV2CodecConfigurationBox extends AV2CodecConfigurationBox('av2c')
@@ -5809,18 +5813,28 @@ one.
 </p>
 <p>
 <code>
-config_obu
+<del class="diff-old">config_obu
+</del>
+<ins class="diff-chg">num_bytes_in_obu
+</ins>
 </code>
 is
-a
+<del class="diff-old">a
+</del>
+<ins class="diff-chg">the
+</ins>
 byte
-array.
-<span id="assert-9c132eb8">
+<del class="diff-old">array.
 Each
+</del>
+<ins class="diff-chg">length
+of
+the
+following
+</ins>
 <code>
 config_obu
-</code>
-SHALL
+<del class="diff-old">SHALL
 carry
 a
 single
@@ -5828,12 +5842,15 @@ OBU
 preceded
 by
 a
+</del>
+</code>,
+<ins class="diff-chg">coded
+as
+</ins>
 <code>
 leb128()
 </code>
-<code>
-num_bytes_in_obu
-</code>
+<del class="diff-old">num_bytes_in_obu
 value
 giving
 the
@@ -5842,6 +5859,7 @@ length
 of
 that
 OBU,
+</del>
 as
 specified
 in
@@ -5859,6 +5877,37 @@ of
 <a data-link-type="biblio" href="#biblio-av2" title="AV2 Bitstream &amp; Decoding Process Specification">
 [AV2]
 </a>.
+</p>
+<p>
+<code>
+<ins class="diff-new">config_obu
+</ins></code><ins class="diff-new">
+is
+a
+byte
+array.
+</ins><span id="assert-fb8aa0b9"><ins class="diff-new">
+Each
+</ins><code><ins class="diff-new">
+config_obu
+</ins></code><ins class="diff-new">
+SHALL
+carry
+a
+single
+OBU,
+and
+its
+size
+in
+bytes
+SHALL
+be
+equal
+to
+</ins><code><ins class="diff-new">
+num_bytes_in_obu
+</ins></code>.
 </span>
 </p>
 <p>
