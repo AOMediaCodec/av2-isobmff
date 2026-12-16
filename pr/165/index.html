@@ -1491,7 +1491,7 @@ Possible extra rowspan handling
 </style>
 <meta content="Bikeshed version d113b2e81, updated Tue Jun 9 14:57:55 2026 -0700" name="generator"/>
 <link href="https://aomediacodec.github.io/av2-isobmff/v1.0.0.html" rel="canonical"/>
-<meta content="c4990b067c1a6641d82639e6d97a3340b3402368" name="revision"/>
+<meta content="7ee4ac1bf0fc582a94a50551d77f956d6a408ecf" name="revision"/>
 <meta content="dark light" name="color-scheme"/>
 <style>/* Boilerplate: style-autolinks */
 .css.css, .property.property, .descriptor.descriptor {
@@ -3146,9 +3146,9 @@ figcaption.has-figure-number::before { content: none !important; }
 </li><li data-md="">
 <p><code>OBU_ATLAS_SEGMENT</code></p>
 </li><li data-md="">
-<p><code>OBU_METADATA_SHORT</code> with <code>obu_xlayer_id</code> equal to <code>GLOBAL_XLAYER_ID</code></p>
+<p><code>OBU_METADATA_SHORT</code> with <code>obu_xlayer_id</code> equal to <code>GLOBAL_XLAYER_ID</code> and <code>metadata_is_suffix</code> equal to 0</p>
 </li><li data-md="">
-<p><code>OBU_METADATA_GROUP</code> with <code>obu_xlayer_id</code> equal to <code>GLOBAL_XLAYER_ID</code></p>
+<p><code>OBU_METADATA_GROUP</code> with <code>obu_xlayer_id</code> equal to <code>GLOBAL_XLAYER_ID</code> and <code>metadata_is_suffix</code> equal to 0</p>
 </li><li data-md="">
 <p><code>OBU_SEQUENCE_HEADER</code></p>
 </li></ul>
@@ -3185,9 +3185,9 @@ figcaption.has-figure-number::before { content: none !important; }
 </li><li data-md="">
 <p><code>OBU_RAS_FRAME</code></p>
 </li><li data-md="">
-<p><code>OBU_METADATA_SHORT</code> with <code>obu_xlayer_id</code> not equal to <code>GLOBAL_XLAYER_ID</code></p>
+<p><code>OBU_METADATA_SHORT</code> with <code>obu_xlayer_id</code> not equal to <code>GLOBAL_XLAYER_ID</code> or <code>metadata_is_suffix</code> equal to 1</p>
 </li><li data-md="">
-<p><code>OBU_METADATA_GROUP</code> with <code>obu_xlayer_id</code> not equal to <code>GLOBAL_XLAYER_ID</code></p>
+<p><code>OBU_METADATA_GROUP</code> with <code>obu_xlayer_id</code> not equal to <code>GLOBAL_XLAYER_ID</code> or <code>metadata_is_suffix</code> equal to 1</p>
 </li></ul>
 <p><span id="assert-76cf0b53">An <dfn class="dfn-paneled" data-dfn-type="dfn" data-noexport="" id="outofbandav2codecconfigurationbox①">OutOfBandAV2CodecConfigurationBox</dfn> MAY carry <a data-link-type="dfn" href="#possibly-out-of-band-obu" id="ref-for-possibly-out-of-band-obu">Possibly out-of-band OBUs</a>.</span> <span id="assert-f39ec33c">An <a data-link-type="dfn" href="#outofbandav2codecconfigurationbox" id="ref-for-outofbandav2codecconfigurationbox③">OutOfBandAV2CodecConfigurationBox</a> SHALL NOT carry <a data-link-type="dfn" href="#in-band-obu" id="ref-for-in-band-obu">In-band OBUs</a>, <a data-link-type="dfn" href="https://av2.aomedia.org/v1.0.0/index.html#temporal-delimiter-obu" id="ref-for-temporal-delimiter-obu③">Temporal Delimiter OBUs</a>, <a data-link-type="dfn" href="https://av2.aomedia.org/v1.0.0/index.html#content_interpretation_obu_syntax" id="ref-for-content_interpretation_obu_syntax">Content Interpretation OBUs</a>, or <a data-link-type="dfn" href="https://av2.aomedia.org/v1.0.0/index.html#padding_obu_syntax" id="ref-for-padding_obu_syntax">Padding OBUs</a>.</span></p>
 <p><span id="assert-f83cb426">There SHOULD NOT be any <a data-link-type="dfn" href="https://av2.aomedia.org/v1.0.0/index.html#metadata_obu_syntax" id="ref-for-metadata_obu_syntax①">Metadata OBU</a> carried by an <a data-link-type="dfn" href="#outofbandav2codecconfigurationbox" id="ref-for-outofbandav2codecconfigurationbox④">OutOfBandAV2CodecConfigurationBox</a> if a codec-agnostic carriage solution exists for that metadata.</span></p>
