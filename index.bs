@@ -308,7 +308,7 @@ AV2 supports three scalability dimensions: temporal layers (identified by [=obu_
 
 AV2 defines two distinct [=metadata OBU=] types for carrying metadata: <code>OBU_METADATA_SHORT</code>, using the [=metadata short OBU syntax=], and <code>OBU_METADATA_GROUP</code>, using the [=metadata group OBU syntax=]. A separate OBU type carries film grain synthesis parameters; its presence is indicated by the <code>film_grain_params_present</code> flag in the [=sequence header OBU=].
 
-The [=sequence header OBU=] also carries the bitstream's profile, level, and (when applicable) tier, as defined in annex A of [[!AV2]].
+The [=sequence header OBU=] also carries the bitstream's profile, level, and (when applicable) tier, as defined in [[AV2#annex_a|annex A]] of [[!AV2]].
 
 The [=sequence header OBU=] carries a <code>monotonic_output_order_flag</code> that defines the output mode of the associated coded video sequence.
 
