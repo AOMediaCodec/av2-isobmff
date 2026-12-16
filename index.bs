@@ -696,13 +696,13 @@ NOTE: Even without reconstruction, two different implementations could lead to s
 
 <p><assert>Any codec-specific feature (such as multi-layer tracks) that is not signalled at the container level using codec-agnostic boxes MAY be ignored by decoders conformant with this document.</assert></p>
 
-NOTE: Future versions of this document plan on adding codec-agnostic signalling, for example for multi-layer tracks using the <code>LayerPropertyAssociationBox</code> as defined in the draft of ISOBMFF 14496-12 10th Edition. The following subsections make sure that no content that must be taken into account, such as alpha and the K from CMYK, can be silently ignored even in the future.
+NOTE: Future versions of this document plan on adding codec-agnostic signalling, for example for multi-layer tracks using the <code>LayerPropertyAssociationBox</code> as defined in the draft of ISOBMFF 14496-12 10th Edition. The following subsections make sure that none of the content that must be taken into account, such as alpha and the K from CMYK, can be silently ignored even in the future.
 
 <p>The clauses in this section apply to [=layers=] whose presence and association span the whole video sequence, making container-level signalling possible.</p>
 
 NOTE: In the case of an [=OutOfBandAV2SampleEntry=], there cannot be any layer change in the middle of a sequence, so the next clauses fully apply to [=OutOfBandAV2SampleEntries=].
 
-NOTE: In the case of an [=InBandAV2SampleEntry=], layer layout (such as alpha presence or association) may change in the middle of a sequence, and this change may not have been expected at the time when container signalling was written or sent. Decoders should still output alpha information even if temporally sparse and/or not signalled at the container level in the case of an [=InBandAV2SampleEntry=], but encoders cannot rely on that.
+NOTE: In the case of an [=InBandAV2SampleEntry=], layer layout (such as alpha presence or association) may change in the middle of a sequence, and this change may not have been expected at the time when container signalling was written or sent. Encoders cannot rely on decoders outputting alpha information unless signalled in a codec-agnostic manner.
 
 ### Alpha
 
