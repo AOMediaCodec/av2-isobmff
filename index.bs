@@ -829,8 +829,6 @@ DASH and other applications require defined values for the 'Codecs' parameter sp
 
 <p><assert>The <code>VERSION</code>, <code>unused</code>, <code>max_profile_idc</code>, <code>max_level_idx</code>, and <code>max_tier</code> parameters have the same semantics as described in [[#av2c-semantics]], and the associated [=AV2 bitstream=] SHALL respect the same constraints.</assert></p>
 
-NOTE: The [=OutOfBandAV2CodecConfigurationBox=] does not carry <code>max_profile_idc</code>, <code>max_level_idx</code>, and <code>max_tier</code>. For an [=OutOfBandAV2SampleEntry=], they can be determined from the profile, tier, and level information carried by the [=OBUs=] in the [=OutOfBandAV2CodecConfigurationBox=].
-
 - The <code>VERSION</code> parameter value is represented by the hexadecimal digit `0`.
 - The <code>unused</code> parameter value is represented by a single hexadecimal digit ranging from `0` to `F` for the values between 0 and 15 inclusive.
 - The <code>max_profile_idc</code> parameter value is represented by a single digit ranging from `0` to `9` for the values between 0 and 9 inclusive, and ranging from `A` to `V` for the values between 10 and 31 inclusive.
