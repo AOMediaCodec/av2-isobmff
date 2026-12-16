@@ -336,17 +336,17 @@ In both modes, a <l spec=ISOBMFF>[=sample=]</l> MAY additionally contain hidden 
 
 NOTE: Nonmonotonic output mode is new in AV2; AV1 supports only the monotonic mode.
 
-## AV2-ISOBMFF file
+## AV2-ISOBMFF File
 
-A file conformant to this version of this specification offers the following non-exhaustive list of features signalled at the container level using codec-agnostic boxes:
-- Single playable base content (single-layer)
-- Storage and identification of 1 or 3 colour channels (channel ordering and types)
-- Storage and identification of [=AV2 alpha video tracks=]
+A file conformant to this version of this specification offers the following nonexhaustive list of features signaled at the container level using codec-agnostic boxes:
+- single playable base content (single-layer)
+- storage and identification of one or three color channels (channel ordering and types)
+- storage and identification of [=AV2 alpha video tracks=]
 
-    NOTE: More single-track features (such as [=AV2 alpha layers=]) are expected to be signalled at the container level using codec-agnostic boxes in a later version of this specification, once multi-layer capabilities such as the LayerPropertyAssociationBox as proposed in the draft of ISOBMFF 14496-12 10th Edition are available. In the meantime, some multi-layer features (such as [=AV2 alpha layers=]) are limited in this version of this document to make sure they consistently work in later versions.
+    NOTE: More single-track features (such as [=AV2 alpha layers=]) are expected to be signaled at the container level using codec-agnostic boxes in a later version of this specification, once multilayer capabilities such as the LayerPropertyAssociationBox as proposed in the draft of ISOBMFF 14496-12 10th edition are available. In the meantime, some multilayer features (such as [=AV2 alpha layers=]) are limited in this version of this document to make sure they consistently work in later versions.
 
-- Buffer extents signalling (frame dimensions, bit depth)
-- Metadata carriage (ICC, Exif, XMP, ITU-T T.35)
+- buffer extents signaling (frame dimensions, bit depth)
+- metadata carriage (ICC, Exif, XMP, ITU-T T.35)
 
 [[#multitrack-and-multilayer]] describes codec-specific features available or not in files conformant to this version of this specification.
 
