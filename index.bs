@@ -366,8 +366,8 @@ A file conformant to this specification satisfies the following:
 - <assert>It SHALL have the <dfn value export for="ISOBMFF Brand">av02</dfn> brand in the FileTypeBox</assert>
 - <assert>It SHALL contain at least one track using an [=AV2SampleEntry=], possibly transformed by encryption as specified in [[#CommonEncryption]]</assert>
 - <assert>It SHALL contain at least one [=AV2 sample=]</assert>
-- <assert>Each [=AV2 sample=] it contains SHALL form exactly one [[!AV2]] [=Temporal Unit=] if reconstructed as described in [[#av2-sample-reconstruction]]</assert>
-- <assert>All [=AV2 samples=] associated with a single [=AV2SampleEntry=] it contains SHALL form exactly one [=AV2 bitstream=] if reconstructed as described in [[#av2-sample-reconstruction]]</assert>
+- <assert>Each [=AV2 sample=] in the file SHALL form exactly one [[!AV2]] [=Temporal Unit=] if reconstructed as described in [[#av2-reconstruction]]</assert>
+- <assert>All [=AV2 samples=] associated with a single [=AV2SampleEntry=] in the file SHALL form exactly one [=AV2 bitstream=] if reconstructed as described in [[#av2-reconstruction]]</assert>
 - <assert>It SHOULD indicate a structural ISOBMFF brand among the compatible brands array of the FileTypeBox, such as 'iso6'</assert>
 
 ## AV2 Sample Entry
@@ -663,7 +663,7 @@ NOTE: The <code>target_id</code> field of the <code>LayerPropertyAssociationBox<
 
 ## AV2 extraction
 
-### AV2 sample and bitstream reconstruction ### {#av2-sample-reconstruction}
+### AV2 sample and bitstream reconstruction ### {#av2-reconstruction}
 
 A byte sequence containing a conformant [[!AV2]] [=Temporal Unit=] using the [=Length delimited bitstream format=] specified in Annex B of [[!AV2]] MAY be reconstructed from the [=OBUs=] of an [=AV2 sample=] by applying the following steps:
 1. Write a [=Temporal Delimiter OBU=], preceded by its <code>leb128()</code> length prefix.
@@ -680,7 +680,7 @@ A byte sequence containing a conformant [[!AV2]] [=Temporal Unit=] using the [=L
 4. Write the remaining [=OBUs=] carried in the <l spec=ISOBMFF>[=sample=]</l>, in the same order as present in the <l spec=ISOBMFF>[=sample=]</l>, each preceded by its <code>leb128()</code> length prefix as present in the <l spec=ISOBMFF>[=sample=]</l>.
 5. Optionally insert [=Content Interpretation OBUs=] reflecting information signalled at the container level as described in <a class="table-ref" href="#table-redundant-information">Table</a>, each preceded by its <code>leb128()</code> length prefix, at positions in the resulting byte sequence respecting the [=ordering of OBUs in a temporal unit=] in [[!AV2]].
 
-A byte sequence containing a conformant [=AV2 bitstream=] using the [=Length delimited bitstream format=] specified in Annex B of [[!AV2]] MAY be reconstructed, from all [=AV2 samples=] associated with a single [=AV2SampleEntry=], by applying the steps described in [[#av2-sample-reconstruction]] for each [=AV2 sample=].
+A byte sequence containing a conformant [=AV2 bitstream=] using the [=Length delimited bitstream format=] specified in Annex B of [[!AV2]] MAY be reconstructed, from all [=AV2 samples=] associated with a single [=AV2SampleEntry=], by applying the steps described in [[#av2-reconstruction]] for each [=AV2 sample=].
 
 <p class="issue">Editor's note: Is there a specific AV2 sample order to mention here?</p>
 
