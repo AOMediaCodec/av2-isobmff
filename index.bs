@@ -128,6 +128,9 @@ url: https://av2.aomedia.org/v1.0.0/index.html#switch-frame; spec: AV2; type: df
 url: https://av2.aomedia.org/v1.0.0/index.html#ras; spec: AV2; type: dfn;
     text: RAS
 
+url: https://av2.aomedia.org/v1.0.0/index.html#tip; spec: AV2; type: dfn;
+    text: TIP
+
 url: https://av2.aomedia.org/v1.0.0/index.html#temporal-units; spec: AV2; type: dfn;
     text: Temporal Unit
 
@@ -291,9 +294,9 @@ An [=AV2 bitstream=] is composed of a sequence of open bitstream units ([=OBUs=]
 
 Every OBU begins with a 1- or 2-byte header that carries the [=obu_type=] and the temporal layer identifier [=obu_tlayer_id=]. When the OBU header extension is present (i.e., when [=obu_header_extension_flag=] is equal to 1 in that header), two additional layer identifiers are carried: the embedded layer identifier [=obu_mlayer_id=] and the extended layer identifier [=obu_xlayer_id=]. Depending on its type, an OBU can carry configuration information (e.g., a [=sequence header OBU=] or [=layer configuration record OBU=]), metadata, or coded video data.
 
-A temporal unit MAY contain multiple coded pictures and MAY output multiple pictures. AV2 defines a number of coded-frame OBU types, including [=closed loop key OBUs=], [=open loop key OBUs=], regular and leading tile-group OBUs, [=switch OBUs=], <code>OBU_RAS_FRAME</code>, [=bridge frame OBUs=], and temporally interpolated prediction (TIP) frames.
+A temporal unit MAY contain multiple coded pictures and MAY output multiple pictures. AV2 defines a number of coded-frame OBU types, including [=closed loop key OBUs=], [=open loop key OBUs=], regular and leading tile-group OBUs, [=switch OBUs=], <code>OBU_RAS_FRAME</code>, [=bridge frame OBUs=], and temporally interpolated prediction ([=TIP=]) frames.
 
-Frames that can be decoded without reference to other frames are [=key frames=] (carried in a [=closed loop key OBU=] or an [=open loop key OBU=]) and [=intra frames=]. All other coded frames—including [=inter frames=], [=switch frames=], random-access switch ([=RAS=]) frames, bridge frames, TIP frames, and frames with [=show_existing_frame=] equal to 1—have coding dependencies on other frames in the same or previous temporal units.
+Frames that can be decoded without reference to other frames are [=key frames=] (carried in a [=closed loop key OBU=] or an [=open loop key OBU=]) and [=intra frames=]. All other coded frames—including [=inter frames=], [=switch frames=], random-access switch ([=RAS=]) frames, bridge frames, [=TIP=] frames, and frames with [=show_existing_frame=] equal to 1—have coding dependencies on other frames in the same or previous temporal units.
 
 A [=closed random access=] is the random-access process that applies to an extended layer whose first coded frame is a [=key frame=] carried in a [=closed loop key OBU=]. It starts a new coded video sequence for the extended layer; the layer's reference frame buffers are invalidated, and every subsequent frame of that layer can be decoded. This is the primary random-access mechanism.
 
