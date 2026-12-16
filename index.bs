@@ -694,19 +694,23 @@ NOTE: Even without reconstruction, two different implementations could lead to s
 
 ## Multitrack and Multilayer ## {#multitrack-and-multilayer}
 
+<p><assert>Any codec-specific feature (such as multi-layer tracks) that is not signalled at the container level using codec-agnostic boxes MAY be ignored by decoders conformant with this document.</assert></p>
+
+NOTE: Future versions of this document plan on adding codec-agnostic signalling, for example for multi-layer tracks using the <code>LayerPropertyAssociationBox</code> as defined in the draft of ISOBMFF 14496-12 10th Edition. The following subsections make sure that no content that must be taken into account, such as alpha and the K from CMYK, can be silently ignored even in the future.
+
 <p>The clauses in this section apply to [=layers=] whose presence and association span the whole video sequence, making container-level signalling possible.</p>
 
 NOTE: In the case of an [=OutOfBandAV2SampleEntry=], there cannot be any layer change in the middle of a sequence, so the next clauses fully apply to [=OutOfBandAV2SampleEntries=].
 
-NOTE: In the case of an [=InBandAV2SampleEntry=], layer layout (such as alpha presence or association) may change in the middle of a sequence, and this change may not have been expected at the time when container signalling was written or sent. Decoders should still output alpha information even if temporally sparse and/or not signalled at the container level in the case of an [=InBandAV2SampleEntry=].
+NOTE: In the case of an [=InBandAV2SampleEntry=], layer layout (such as alpha presence or association) may change in the middle of a sequence, and this change may not have been expected at the time when container signalling was written or sent. Decoders should still output alpha information even if temporally sparse and/or not signalled at the container level in the case of an [=InBandAV2SampleEntry=], but encoders cannot rely on that.
 
 ### Alpha
 
-<p><assert>A decoder implementation SHALL output alpha information stored as an [=AV2 alpha video track=] or as an [=AV2 alpha layer=], if the linked or associated colour information is output by the decoder implementation.</assert></p>
+<p><assert>A decoder implementation SHALL output alpha information stored as an [=AV2 alpha video track=] or as an [=AV2 alpha layer=] signalled in a codec-agnostic way, if the linked or associated colour information is output by the decoder implementation.</assert></p>
 
 NOTE: Alpha information used for blending during composition described by an [=Atlas Segment Info OBU=] must not be output alongside the composited output, which is opaque as defined by [[!AV2]].
 
-<p><assert>Colour information SHALL NOT be linked or associated with alpha information more than once in a file conformant with this document.</assert></p>
+<p><assert>Colour information SHALL NOT be linked or associated with alpha information more than once in a codec-agnostic way in a file conformant with this document.</assert></p>
 
 <p><assert>If there is no linked [=AV2 alpha video track=] and no associated [=AV2 alpha layer=], colour information SHALL be output as opaque by decoder implementations conformant with this document.</assert></p>
 
@@ -729,15 +733,17 @@ An [[!AV2]] [=embedded layer=] is an <dfn>AV2 alpha layer</dfn> if:
 
     NOTE: The previous bullet excludes alpha information used for atlas composition from [=AV2 alpha layers=] which contain alpha information intended to be output along colour information by decoder implementations, even after atlas composition. If the same alpha information is supposed to be used for both atlas composition and for alpha channel output, two layers must be used, possibly with interprediction to save bytes.
 
-<p><assert>An [=AV2 alpha layer=] present for the whole video sequence SHALL be associated with a 'pixi' box in the associated [=AV2SampleEntry=] identifying a single channel as alpha, and SHALL be associated with the <code>TEXTURE_LAYER</code> [=embedded layer=] using container-level, codec-agnostic signalling.</assert></p>
+<p><assert>In the case of an [=OutOfBandAV2SampleEntry=], an [=AV2 alpha layer=] present for the whole video sequence SHALL be associated with a 'pixi' box in the associated [=AV2SampleEntry=] identifying a single channel as alpha, and SHALL be associated with the <code>TEXTURE_LAYER</code> [=embedded layer=] using container-level, codec-agnostic signalling.</assert></p>
 
-NOTE: Since there is no multi-layer 'pixi' and no alpha [=layer=] association mechanisms specified in this version of this document based on [[!ISOBMFF]] 9th Edition, encoder implementations conformant to this version of this document cannot output files with any [=AV2 alpha layer=] respecting the previous requirement. The previous requirement is aimed at encoder implementations conformant to a future version of this document based on [[!ISOBMFF]] 10th Edition introducing multi-layer description mechanisms.
+NOTE: Since there is no multi-layer 'pixi' and no alpha [=layer=] association mechanisms specified in this version of this document based on [[!ISOBMFF]] 9th Edition, encoder implementations conformant to this version of this document cannot output files with any [=AV2 alpha layer=] in an [=OutOfBandAV2SampleEntry=] respecting the previous requirement. The previous requirement is aimed at encoder implementations conformant to a future version of this document based on [[!ISOBMFF]] 10th Edition introducing multi-layer description mechanisms.
 
-<p>To preserve backward compatibility in the future, <assert>decoder implementations conformant to this version of this document SHALL detect and output [=AV2 alpha layers=] solely by looking into the [=OBUs=] in the [=OutOfBandAV2CodecConfigurationBox=] if any, or into the [=OBUs=] in the <l spec=ISOBMFF>[=samples=]</l> otherwise.</assert></p>
+<p>To preserve backward compatibility in the future, <assert>in the case of an [=OutOfBandAV2SampleEntry=], decoder implementations conformant to this version of this document SHALL detect and output [=AV2 alpha layers=] solely by looking into the [=OBUs=] in the [=OutOfBandAV2CodecConfigurationBox=].</assert></p>
 
-NOTE: A future version of this document based on [[!ISOBMFF]] 10th Edition will permit future decoders to only look at container-level, codec-agnostic boxes to retrieve alpha presence information, because codec-level alpha presence requires container-level signalling in conformant files. Decoders conformant to this version of this document will render these files the same way as future decoders, but will have to retrieve the information from the OBUs instead.
+<p><assert>In the case of an [=InBandAV2SampleEntry=], there SHOULD NOT be any [=AV2 alpha layer=]</assert>, because as specified in [[#multitrack-and-multilayer]], <assert>any [=AV2 alpha layer=] that is not signalled through a 'pixi' box MAY be ignored by decoders conformant with this document</assert>, even though <assert>any [=AV2 alpha layer=] that is not signalled through a 'pixi' box SHOULD be output by decoders conformant with this document</assert>.</p>
 
-NOTE: Encoder implementations conformant to this version of this document can still output files with an [=AV2 alpha layer=] that will work with decoder implementations conformant to this version of this document, but these files may render as opaque with decoder implementations conformant to a future version of this document, or be rejected by future conformance verifiers.
+NOTE: A future version of this document based on [[!ISOBMFF]] 10th Edition will permit future decoders to only look at container-level, codec-agnostic boxes to retrieve alpha presence information, because codec-level alpha presence requires container-level signalling in conformant files. Decoders conformant to this version of this document will render these out-of-band files the same way as future decoders, but will have to retrieve the information from the OBUs instead.
+
+NOTE: Encoder implementations conformant to this version of this document can still output files with an [=AV2 alpha layer=] that will work with decoder implementations conformant to this version of this document, but these files may render as opaque.
 
 ### Colour Spaces With More Than Three Channels
 
