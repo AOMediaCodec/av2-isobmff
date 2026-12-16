@@ -338,9 +338,9 @@ NOTE: Non-monotonic output mode is new in AV2; AV1 supports only the monotonic m
 A file conformant to this version of this specification offers the following non-exhaustive list of features signalled at the container level using codec-agnostic boxes:
 - Single playable base content (single-layer)
 - Storage and identification of 1 or 3 colour channels (channel ordering and types)
-- Storage and identification of [=AV2 alpha layers=] in the same track as the colour layer they apply to (with the premultiplication mode of the alpha), and of [=AV2 alpha video tracks=]
+- Storage and identification of an [=AV2 alpha layer=] associated with these 1 to 3 colour channels
 
-    NOTE: More single-track features (such as the container-level association of [=AV2 alpha layers=] with colour layers) are expected to be signalled at the container level using codec-agnostic boxes in a later version of this specification, once multi-layer capabilities such as the LayerPropertyAssociationBox as proposed in the draft of ISOBMFF 14496-12 10th Edition are available.
+    NOTE: More single-track features (such as several texture and alpha pairs, for example for several views) are expected to be signalled at the container level using codec-agnostic boxes in a later version of this specification, once multi-layer capabilities such as the LayerPropertyAssociationBox as proposed in the draft of ISOBMFF 14496-12 10th Edition are available.
 
 - Buffer extents signalling (frame dimensions, bit depth)
 - Metadata carriage (ICC, Exif, XMP, ITU-T T.35)
@@ -735,15 +735,11 @@ An [[!AV2]] [=embedded layer=] is an <dfn>AV2 alpha layer</dfn> if:
 
 <p><assert>In the case of an [=OutOfBandAV2SampleEntry=], an [=AV2 alpha layer=] present for the whole video sequence SHALL have an output frame in each [=AV2 sample=] in which the <code>TEXTURE_LAYER</code> [=embedded layer=] it is paired with has an output frame.</assert></p>
 
-<p><assert>In the case of an [=OutOfBandAV2SampleEntry=] containing an [=AV2 alpha layer=], the [=AV2SampleEntry=] SHALL contain a direct child 'alpx' box.</assert> That 'alpx' box describes the [=AV2 alpha layer=] and the colour channels of the <code>TEXTURE_LAYER</code> [=embedded layer=] it is paired with. If there are several such pairs, it describes the pair whose <code>TEXTURE_LAYER</code> [=embedded layer=] is the [=layer=] described by the other direct child boxes.</p>
-
-NOTE: [[!ISOBMFF]] 9th Edition cannot associate an [=AV2 alpha layer=] with its colour layer at the container level beyond the layer described by the direct child boxes. In this version of this document, an [=AV2 alpha layer=] is therefore identified by the [=Layer Configuration Record OBUs=] in the [=OutOfBandAV2CodecConfigurationBox=], and its premultiplication mode is described by the 'alpx' box.
+<p><assert>The presence of a direct child 'alpx' box in an [=AV2SampleEntry=] SHALL match the presence of an [=AV2 alpha layer=] paired with the <code>TEXTURE_LAYER</code> [=embedded layer=] described by the other direct child boxes, for the whole video sequence.</assert> <assert>In the case of an [=OutOfBandAV2SampleEntry=], the absence of a direct child 'alpx' box SHALL match the absence of such an [=AV2 alpha layer=].</assert> That 'alpx' box describes that [=AV2 alpha layer=].</p>
 
 <p>To preserve backward compatibility in the future, <assert>in the case of an [=OutOfBandAV2SampleEntry=], decoder implementations conformant to this version of this document SHALL detect and output [=AV2 alpha layers=] solely by looking into the [=OBUs=] in the [=OutOfBandAV2CodecConfigurationBox=].</assert></p>
 
 <p><assert>In the case of an [=InBandAV2SampleEntry=], there SHOULD NOT be any [=AV2 alpha layer=]</assert>, because as specified in [[#multitrack-and-multilayer]], <assert>any [=AV2 alpha layer=] that is not signalled through a 'pixi' box MAY be ignored by decoders conformant with this document</assert>, even though <assert>any [=AV2 alpha layer=] that is not signalled through a 'pixi' box SHOULD be output by decoders conformant with this document</assert>.</p>
-
-NOTE: Files conformant to this version of this document do not signal the association of an [=AV2 alpha layer=] with its colour layer at the container level. Decoders conformant to a future version of this document based on [[!ISOBMFF]] 10th Edition are expected to keep detecting [=AV2 alpha layers=] in such files by looking into the [=OBUs=], as decoders conformant to this version do.
 
 NOTE: Encoder implementations conformant to this version of this document can still output an [=AV2 alpha layer=] with an [=InBandAV2SampleEntry=]. Such files will work with decoder implementations conformant to this version of this document, but the [=AV2 alpha layer=] may be ignored.
 
