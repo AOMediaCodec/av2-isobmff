@@ -144,6 +144,9 @@ url: https://av2.aomedia.org/v1.0.0/index.html#switch-frame; spec: AV2; type: df
 url: https://av2.aomedia.org/v1.0.0/index.html#ras; spec: AV2; type: dfn;
     text: RAS
 
+url: https://av2.aomedia.org/v1.0.0/index.html#tip; spec: AV2; type: dfn;
+    text: TIP
+
 url: https://av2.aomedia.org/v1.0.0/index.html#temporal-units; spec: AV2; type: dfn;
     text: Temporal Unit
 
@@ -301,49 +304,49 @@ Informative notes begin with the word <i>Note</i> and are set apart from the nor
 
 NOTE: This is an example of an informative note.
 
-# Features overview
+# Features Overview
 
-## AV2 bitstream
+## AV2 Bitstream
 
-An [=AV2 bitstream=] is composed of a sequence of [=OBUs=] (Open Bitstream Units), grouped into [=Temporal Units=]. A Temporal Unit consists of a [=Temporal Delimiter OBU=] and all following OBUs up to, but not including, the next Temporal Delimiter OBU. Each Temporal Unit is associated with a single presentation time.
+An [=AV2 bitstream=] is composed of a sequence of open bitstream units ([=OBUs=]), grouped into [=temporal units=]. A temporal unit consists of a [=temporal delimiter OBU=] and all following OBUs up to, but not including, the next temporal delimiter OBU. Each temporal unit is associated with a single presentation time.
 
-Every OBU begins with a 1- or 2-byte header that carries the [=obu_type=] and the temporal layer identifier [=obu_tlayer_id=]. When the OBU header extension is present (i.e. when [=obu_header_extension_flag=] is equal to 1 in that header), two additional layer identifiers are carried: the embedded layer identifier [=obu_mlayer_id=] and the extended layer identifier [=obu_xlayer_id=]. Depending on its type, an OBU can carry configuration information (e.g., a [=Sequence Header OBU=] or [=Layer Configuration Record OBU=]), metadata, or coded video data.
+Every OBU begins with a 1- or 2-byte header that carries the [=obu_type=] and the temporal layer identifier [=obu_tlayer_id=]. When the OBU header extension is present (i.e., when [=obu_header_extension_flag=] is equal to 1 in that header), two additional layer identifiers are carried: the embedded layer identifier [=obu_mlayer_id=] and the extended layer identifier [=obu_xlayer_id=]. Depending on its type, an OBU can carry configuration information (e.g., a [=sequence header OBU=] or [=layer configuration record OBU=]), metadata, or coded video data.
 
-A Temporal Unit MAY contain multiple coded pictures and MAY output multiple pictures. AV2 defines a number of coded-frame OBU types, including [=Closed Loop Key OBUs=], [=Open Loop Key OBUs=], regular and leading tile-group OBUs, [=Switch OBUs=], <code>OBU_RAS_FRAME</code>, [=Bridge Frame OBUs=], and TIP (Temporally Interpolated Prediction) frames.
+A temporal unit MAY contain multiple coded pictures and MAY output multiple pictures. AV2 defines a number of coded-frame OBU types, including [=closed loop key OBUs=], [=open loop key OBUs=], regular and leading tile-group OBUs, [=switch OBUs=], <code>OBU_RAS_FRAME</code>, [=bridge frame OBUs=], and temporally interpolated prediction ([=TIP=]) frames.
 
-Frames that can be decoded without reference to other frames are [=Key Frames=] (carried in a [=Closed Loop Key OBU=] or an [=Open Loop Key OBU=]) and [=Intra frames=]. All other [=coded frames=] - including [=Inter Frames=], [=Switch Frames=], random-access switch ([=RAS=]) frames, Bridge frames, TIP frames, and frames with [=show_existing_frame=] equal to 1 - have coding dependencies on other frames in the same or previous Temporal Units.
+Frames that can be decoded without reference to other frames are [=key frames=] (carried in a [=closed loop key OBU=] or an [=open loop key OBU=]) and [=intra frames=]. All other [=coded frames=]—including [=inter frames=], [=switch frames=], random-access switch ([=RAS=]) frames, bridge frames, [=TIP=] frames, and frames with [=show_existing_frame=] equal to 1—have coding dependencies on other frames in the same or previous temporal units.
 
-A [=Closed Random Access=] is the random access process that applies to an extended layer whose first [=coded frame=] is a [=Key Frame=] carried in a [=Closed Loop Key OBU=]. It starts a new coded video sequence for the extended layer; the layer's reference frame buffers are invalidated and every subsequent frame of that layer can be decoded. This is the primary random-access mechanism.
+A [=closed random access=] is the random-access process that applies to an extended layer whose first [=coded frame=] is a [=key frame=] carried in a [=closed loop key OBU=]. It starts a new coded video sequence for the extended layer; the layer's reference frame buffers are invalidated, and every subsequent frame of that layer can be decoded. This is the primary random-access mechanism.
 
-An [=Open Random Access=] is the random access process that applies to an extended layer whose first [=coded frame=] is a [=Key Frame=] carried in an [=Open Loop Key OBU=]. During sequential decoding, an [=Open Random Access=] point does not start a new coded video sequence; however, when a decoder initiates decoding at that point, the decoding process is treated as if it were the start of a new coded video sequence for the extended layer. [=Leading frames=] that follow an [=Open Random Access=] point MAY reference frames that precede it, and are discarded when decoding begins at the [=Open Random Access=] point.
+An [=open random access=] is the random-access process that applies to an extended layer whose first [=coded frame=] is a [=key frame=] carried in an [=open loop key OBU=]. During sequential decoding, an [=open random access=] point does not start a new coded video sequence; however, when a decoder initiates decoding at that point, the decoding process is treated as if it were the start of a new coded video sequence for the extended layer. [=Leading frames=] that follow an [=open random access=] point MAY reference frames that precede it and are discarded when decoding begins at the [=open random access=] point.
 
-In addition to Key Frames, AV2 provides two further mechanisms that support random access or stream switching: a [=RAS=] frame (<code>OBU_RAS_FRAME</code>) is an inter-predicted frame that uses long-term reference frames and enables random access or switching without inserting a full key frame; a [=Switch Frame=] (<code>OBU_SWITCH</code>) is an inter-predicted frame that enables switching between representations at a given point, typically in adaptive streaming scenarios.
+In addition to key frames, AV2 provides two further mechanisms that support random access or stream switching: a [=RAS=] frame (<code>OBU_RAS_FRAME</code>) is an inter-predicted frame that uses long-term reference frames and enables random access or switching without inserting a full [=key frame=]; a [=switch frame=] (<code>OBU_SWITCH</code>) is an inter-predicted frame that enables switching between representations at a given point, typically in adaptive streaming scenarios.
 
-AV2 supports three scalability dimensions: temporal layers (identified by [=obu_tlayer_id=]), embedded layers (identified by [=obu_mlayer_id=]), and extended layers (identified by [=obu_xlayer_id=]). The reserved [=obu_xlayer_id=] value <code>GLOBAL_XLAYER_ID</code> (equal to 31, as defined in [[!AV2]]) denotes global scope and is used by OBUs that do not belong to any specific extended layer (such as the [=Temporal Delimiter OBU=]). A bitstream that uses a single distinct non-global value of [=obu_xlayer_id=] is a [=Singlestream=] bitstream; a bitstream that uses two or more distinct non-global values is a [=Multistream=] bitstream.
+AV2 supports three scalability dimensions: temporal layers (identified by [=obu_tlayer_id=]), embedded layers (identified by [=obu_mlayer_id=]), and extended layers (identified by [=obu_xlayer_id=]). The reserved [=obu_xlayer_id=] value <code>GLOBAL_XLAYER_ID</code> (equal to 31, as defined in [[!AV2]]) denotes global scope and is used by OBUs that do not belong to any specific extended layer (such as the [=temporal delimiter OBU=]). A bitstream that uses a single distinct nonglobal value of [=obu_xlayer_id=] is a [=singlestream=] bitstream; a bitstream that uses two or more distinct nonglobal values is a [=multistream=] bitstream.
 
-AV2 defines two distinct [=Metadata OBU=] types for carrying metadata: <code>OBU_METADATA_SHORT</code>, using the [=metadata short OBU syntax=], and <code>OBU_METADATA_GROUP</code>, using the [=metadata group OBU syntax=]. A separate OBU type carries film grain synthesis parameters; its presence is indicated by the <code>film_grain_params_present</code> flag in the [=Sequence Header OBU=].
+AV2 defines two distinct [=metadata OBU=] types for carrying metadata: <code>OBU_METADATA_SHORT</code>, using the [=metadata short OBU syntax=], and <code>OBU_METADATA_GROUP</code>, using the [=metadata group OBU syntax=]. A separate OBU type carries film grain synthesis parameters; its presence is indicated by the <code>film_grain_params_present</code> flag in the [=sequence header OBU=].
 
-The [=Sequence Header OBU=] also carries the bitstream's profile, level, and - when applicable - tier, as defined in Annex A of [[!AV2]].
+The [=sequence header OBU=] also carries the bitstream's profile, level, and (when applicable) tier, as defined in [[AV2#annex_a|annex A]] of [[!AV2]].
 
-The [=Sequence Header OBU=] carries a <code>monotonic_output_order_flag</code> that defines the output mode of the associated coded video sequence:
+The [=sequence header OBU=] carries a <code>monotonic_output_order_flag</code> that defines the output mode of the associated coded video sequence:
 - When <code>monotonic_output_order_flag</code> is equal to 1, the output order of coded output frames equals their decoding order within the coded video sequence. Within a <l spec=ISOBMFF>[=sample=]</l>, the composition time (CTS) of the associated output frame is equal to the <l spec=ISOBMFF>[=sample=]</l>'s decoding time (DTS).
-- When <code>monotonic_output_order_flag</code> is equal to 0, the output order of coded output frames MAY differ from their decoding order. The composition time of each <l spec=ISOBMFF>[=sample=]</l> is then derived from a 'ctts' box that signals the offset between the <l spec=ISOBMFF>[=sample=]</l>'s decoding time (DTS) and the composition time of its associated output frame.
+- When <code>monotonic_output_order_flag</code> is equal to 0, the output order of coded output frames MAY differ from their decoding order. The composition time of each <l spec=ISOBMFF>[=sample=]</l> is then derived from a 'ctts' box that signals the offset between the <l spec=ISOBMFF>[=sample=]</l>'s decoding time and the composition time of its associated output frame.
 
 In both modes, a <l spec=ISOBMFF>[=sample=]</l> MAY additionally contain hidden frames.
 
-NOTE: Non-monotonic output mode is new in AV2; AV1 supports only the monotonic mode.
+NOTE: Nonmonotonic output mode is new in AV2; AV1 supports only the monotonic mode.
 
-## AV2-ISOBMFF file
+## AV2-ISOBMFF File
 
-A file conformant to this version of this specification offers the following non-exhaustive list of features signalled at the container level using codec-agnostic boxes:
-- Single playable base content (single-layer)
-- Storage and identification of 1 or 3 colour channels (channel ordering and types)
-- Storage and identification of [=AV2 alpha video tracks=]
+A file conformant to this version of this specification offers the following nonexhaustive list of features signaled at the container level using codec-agnostic boxes:
+- single playable base content (single-layer)
+- storage and identification of one or three color channels (channel ordering and types)
+- storage and identification of [=AV2 alpha video tracks=]
 
-    NOTE: More single-track features (such as [=AV2 alpha layers=]) are expected to be signalled at the container level using codec-agnostic boxes in a later version of this specification, once multi-layer capabilities such as the LayerPropertyAssociationBox as proposed in the draft of ISOBMFF 14496-12 10th Edition are available. In the meantime, some multi-layer features (such as [=AV2 alpha layers=]) are limited in this version of this document to make sure they consistently work in later versions.
+    NOTE: More single-track features (such as [=AV2 alpha layers=]) are expected to be signaled at the container level using codec-agnostic boxes in a later version of this specification, once multilayer capabilities such as the LayerPropertyAssociationBox as proposed in the draft of ISOBMFF 14496-12 10th edition are available. In the meantime, some multilayer features (such as [=AV2 alpha layers=]) are limited in this version of this document to make sure they consistently work in later versions.
 
-- Buffer extents signalling (frame dimensions, bit depth)
-- Metadata carriage (ICC, Exif, XMP, ITU-T T.35)
+- buffer extents signaling (frame dimensions, bit depth)
+- metadata carriage (ICC, Exif, XMP, ITU-T T.35)
 
 [[#multitrack-and-multilayer]] describes codec-specific features available or not in files conformant to this version of this specification.
 
