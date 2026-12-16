@@ -225,6 +225,9 @@ url: https://av2.aomedia.org/v1.0.0/index.html#sample; spec: AV2; type: dfn;
 url: https://av2.aomedia.org/v1.0.0/index.html#sample-value; spec: AV2; type: dfn;
     text: sample value
 
+url: https://av2.aomedia.org/v1.0.0/index.html#interoperability-point; spec: AV2; type: dfn;
+    text: interoperability point
+
 url: https://www.iso.org/standard/71975.html#; spec: CMAF; type: dfn;
     text: CMAF Video Track
     text: cmfc
@@ -841,7 +844,7 @@ DASH and other applications require defined values for the 'codecs' parameter sp
 - The <code>max_tier</code> parameter value is represented by a single digit <code>M</code> for the value 0 and <code>H</code> for the value 1.
 
 <div class="example" id="codec-string-example"><a class="self-link" href="#codec-string-example"></a>
-<code>codecs="av02.0000M"</code> represents the [[!AV2]] <code>Main_420_10_IP0</code> profile at interoperability point 0, level 2.0, and main tier.
+<code>codecs="av02.0000M"</code> represents the [[!AV2]] <code>Main_420_10_IP0</code> profile at [=interoperability point=] 0, level 2.0, and main tier.
 </div>
 
 <div class="example" id="codec-string-example2"><a class="self-link" href="#codec-string-example2"></a>
