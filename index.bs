@@ -735,7 +735,9 @@ An [[!AV2]] [=embedded layer=] is an <dfn>AV2 alpha layer</dfn> if:
 
 <p><assert>In the case of an [=OutOfBandAV2SampleEntry=], an [=AV2 alpha layer=] present for the whole video sequence SHALL have an output frame in each [=AV2 sample=] in which the <code>TEXTURE_LAYER</code> [=embedded layer=] it is paired with has an output frame.</assert></p>
 
-<p><assert>The presence of a direct child 'alpx' box in an [=AV2SampleEntry=] SHALL match the presence of an [=AV2 alpha layer=] paired with the <code>TEXTURE_LAYER</code> [=embedded layer=] described by the other direct child boxes, for the whole video sequence.</assert> <assert>In the case of an [=OutOfBandAV2SampleEntry=], the absence of a direct child 'alpx' box SHALL match the absence of such an [=AV2 alpha layer=].</assert> That 'alpx' box describes that [=AV2 alpha layer=].</p>
+<p><assert>If the [=layer=] described by the direct child boxes of an [=AV2SampleEntry=] is a <code>TEXTURE_LAYER</code> [=embedded layer=], the presence of a direct child 'alpx' box in that [=AV2SampleEntry=] SHALL match the presence of an [=AV2 alpha layer=] paired with that <code>TEXTURE_LAYER</code> [=embedded layer=], for the whole video sequence.</assert> <assert>In the case of an [=OutOfBandAV2SampleEntry=], the absence of a direct child 'alpx' box SHALL match the absence of such an [=AV2 alpha layer=].</assert> That 'alpx' box describes that [=AV2 alpha layer=].</p>
+
+NOTE: This does not apply to an [=AV2 alpha video track=], whose direct child boxes describe an alpha layer and not a <code>TEXTURE_LAYER</code> [=embedded layer=]. An [=AV2 alpha layer=] that is not paired with the <code>TEXTURE_LAYER</code> [=embedded layer=] described by the direct child boxes (for example when the first layer is not a texture layer) is not signalled by an 'alpx' box.
 
 <p>To preserve backward compatibility in the future, <assert>in the case of an [=OutOfBandAV2SampleEntry=], decoder implementations conformant to this version of this document SHALL detect and output [=AV2 alpha layers=] solely by looking into the [=OBUs=] in the [=OutOfBandAV2CodecConfigurationBox=].</assert></p>
 
