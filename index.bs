@@ -473,7 +473,7 @@ aligned(8) class InBandAV2CodecConfigurationBox extends AV2CodecConfigurationBox
 
 #### Semantics #### {#av2c-semantics}
 
-<p><assert><code>VERSION</code> SHALL be set to 0. Readers SHALL reject the [=AV2SampleEntry=] if <code>VERSION</code> is not set to 0.</assert></p>
+<p><assert><code>VERSION</code> SHALL be set to 0. Readers conformant to this version of this document SHALL reject the [=AV2SampleEntry=] if <code>VERSION</code> is not set to 0.</assert></p>
 
 <p><assert><code>unused</code> SHALL be set to 0. Readers SHALL ignore the value of <code>unused</code>.</assert></p>
 
