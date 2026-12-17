@@ -742,15 +742,18 @@ An [[!AV2]] [=embedded layer=] is an <dfn>AV2 alpha layer</dfn> if:
 
 <p><assert>In the case of an [=OutOfBandAV2SampleEntry=], an [=AV2 alpha layer=] present for the whole video sequence SHALL have an output frame in each [=AV2 sample=] in which the <code>TEXTURE_LAYER</code> [=embedded layer=] it is paired with has an output frame.</assert></p>
 
-<p><assert>If the [=layer=] described by the direct child boxes of an [=AV2SampleEntry=] is a <code>TEXTURE_LAYER</code> [=embedded layer=], the presence of a direct child 'alpx' box in that [=AV2SampleEntry=] SHALL match the presence of an [=AV2 alpha layer=] paired with that <code>TEXTURE_LAYER</code> [=embedded layer=], for the whole video sequence.</assert> <assert>In the case of an [=OutOfBandAV2SampleEntry=], the absence of a direct child 'alpx' box SHALL match the absence of such an [=AV2 alpha layer=].</assert> That 'alpx' box describes that [=AV2 alpha layer=].</p>
+<p>In the following, the <dfn>default texture layer</dfn> is the [=layer=] described by the direct child boxes of an [=AV2SampleEntry=] (see [[#other-boxes-in-av2-sample-entry]]) when that [=layer=] is a <code>TEXTURE_LAYER</code> [=embedded layer=]. An [=AV2 alpha layer=] is <em>paired</em> with it as defined above.</p>
 
-NOTE: This does not apply to an [=AV2 alpha video track=], whose direct child boxes describe an alpha layer and not a <code>TEXTURE_LAYER</code> [=embedded layer=]. An [=AV2 alpha layer=] that is not paired with the <code>TEXTURE_LAYER</code> [=embedded layer=] described by the direct child boxes (for example when the first layer is not a texture layer) is not signalled by an 'alpx' box.
+- <assert>If an [=AV2SampleEntry=] has a direct child 'alpx' box, the [=default texture layer=] SHALL exist and an [=AV2 alpha layer=] paired with it SHALL be present for the whole video sequence.</assert> That 'alpx' box describes that [=AV2 alpha layer=].
+- <assert>In the case of an [=OutOfBandAV2SampleEntry=], if an [=AV2 alpha layer=] paired with the [=default texture layer=] is present, the [=AV2SampleEntry=] SHALL have a direct child 'alpx' box.</assert>
+
+NOTE: This does not apply to an [=AV2 alpha video track=], whose direct child boxes describe an alpha layer and not a <code>TEXTURE_LAYER</code> [=embedded layer=]. An [=AV2 alpha layer=] that is not paired with the [=default texture layer=] (for example because it belongs to another view, or because the first layer is not a texture layer) is not signalled by an 'alpx' box in this version of this document. Signalling such alpha layers is left to a later version.
 
 <p>To preserve backward compatibility in the future, <assert>in the case of an [=OutOfBandAV2SampleEntry=], decoder implementations conformant to this version of this document SHALL detect and output [=AV2 alpha layers=] solely by looking into the [=OBUs=] in the [=OutOfBandAV2CodecConfigurationBox=].</assert></p>
 
-<p><assert>In the case of an [=InBandAV2SampleEntry=], there SHOULD NOT be any [=AV2 alpha layer=]</assert>, because as specified in [[#multitrack-and-multilayer]], <assert>any [=AV2 alpha layer=] that is not signalled through a 'pixi' box MAY be ignored by decoders conformant with this document</assert>, even though <assert>any [=AV2 alpha layer=] that is not signalled through a 'pixi' box SHOULD be output by decoders conformant with this document</assert>.</p>
+<p><assert>In the case of an [=InBandAV2SampleEntry=], an [=AV2 alpha layer=] paired with the [=default texture layer=] and present for the whole video sequence SHOULD be signalled by a direct child 'alpx' box.</assert> As specified in [[#multitrack-and-multilayer]], <assert>any [=AV2 alpha layer=] that is not signalled by a direct child 'alpx' box MAY be ignored by decoders conformant with this document</assert>, even though <assert>it SHOULD be output by decoders conformant with this document</assert>.</p>
 
-NOTE: Encoder implementations conformant to this version of this document can still output an [=AV2 alpha layer=] with an [=InBandAV2SampleEntry=]. Such files will work with decoder implementations conformant to this version of this document, but the [=AV2 alpha layer=] may be ignored.
+NOTE: Encoder implementations conformant to this version of this document can still output an [=AV2 alpha layer=] with an [=InBandAV2SampleEntry=] without a direct child 'alpx' box. Such files will work with decoder implementations conformant to this version of this document, but the [=AV2 alpha layer=] may be ignored.
 
 ### Colour Spaces With More Than Three Channels
 
