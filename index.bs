@@ -855,8 +855,11 @@ DASH and other applications require defined values for the 'Codecs' parameter sp
 
 <p>Processing capabilities are signalled using the 'desc' 4CC as defined in Annex K of [[!ISOBMFF]].</p>
 
-<div class="example" id="codec-string-example"><a class="self-link" href="#codec-string-example"></a>
-<code>codecs="desc.codec=av02.0000M+colr=1.13.1+usecase=valpha"</code> represents an sRGB [=layer=] with an alpha [=layer=].
+<div class="example" id="codec-string-example3"><a class="self-link" href="#codec-string-example3"></a>
+<code>codecs="desc.codec=av02.0000M+colr=1.13.1+usecase=valpha"</code> represents an sRGB [=layer=] with an alpha [=layer=]:
+- <code>usecase=valpha</code>: the track contains an alpha [=layer=].
+- <code>colr</code>: the colour of the texture [=layer=].
+- <code>codec</code>: the string defined in [[#codecsparam]].
 </div>
 
 <div boilerplate="conformance"></div>
