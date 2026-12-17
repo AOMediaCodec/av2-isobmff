@@ -29,6 +29,7 @@ url: https://www.iso.org/standard/95141.html#; spec: ISOBMFF; type: property;
     text: colour_type
     text: colr
     text: ctts
+    text: desc
     text: iso3
     text: iso6
     text: mdcv
@@ -144,6 +145,9 @@ url: https://av2.aomedia.org/v1.0.0/index.html#switch-frame; spec: AV2; type: df
 url: https://av2.aomedia.org/v1.0.0/index.html#ras; spec: AV2; type: dfn;
     text: RAS
 
+url: https://av2.aomedia.org/v1.0.0/index.html#tip; spec: AV2; type: dfn;
+    text: TIP
+
 url: https://av2.aomedia.org/v1.0.0/index.html#temporal-units; spec: AV2; type: dfn;
     text: Temporal Unit
 
@@ -221,6 +225,9 @@ url: https://av2.aomedia.org/v1.0.0/index.html#sample; spec: AV2; type: dfn;
 
 url: https://av2.aomedia.org/v1.0.0/index.html#sample-value; spec: AV2; type: dfn;
     text: sample value
+
+url: https://av2.aomedia.org/v1.0.0/index.html#interoperability-point; spec: AV2; type: dfn;
+    text: interoperability point
 
 url: https://www.iso.org/standard/71975.html#; spec: CMAF; type: dfn;
     text: CMAF Video Track
@@ -301,49 +308,50 @@ Informative notes begin with the word <i>Note</i> and are set apart from the nor
 
 NOTE: This is an example of an informative note.
 
-# Features overview
+# Features Overview
 
-## AV2 bitstream
+## AV2 Bitstream
 
-An [=AV2 bitstream=] is composed of a sequence of [=OBUs=] (Open Bitstream Units), grouped into [=Temporal Units=]. A Temporal Unit consists of a [=Temporal Delimiter OBU=] and all following OBUs up to, but not including, the next Temporal Delimiter OBU. Each Temporal Unit is associated with a single presentation time.
+An [=AV2 bitstream=] is composed of a sequence of open bitstream units ([=OBUs=]), grouped into [=temporal units=]. A temporal unit consists of a [=temporal delimiter OBU=] and all following OBUs up to, but not including, the next temporal delimiter OBU. Each temporal unit is associated with a single presentation time.
 
-Every OBU begins with a 1- or 2-byte header that carries the [=obu_type=] and the temporal layer identifier [=obu_tlayer_id=]. When the OBU header extension is present (i.e. when [=obu_header_extension_flag=] is equal to 1 in that header), two additional layer identifiers are carried: the embedded layer identifier [=obu_mlayer_id=] and the extended layer identifier [=obu_xlayer_id=]. Depending on its type, an OBU can carry configuration information (e.g., a [=Sequence Header OBU=] or [=Layer Configuration Record OBU=]), metadata, or coded video data.
+Every OBU begins with a 1- or 2-byte header that carries the [=obu_type=] and the temporal layer identifier [=obu_tlayer_id=]. When the OBU header extension is present (i.e., when [=obu_header_extension_flag=] is equal to 1 in that header), two additional layer identifiers are carried: the embedded layer identifier [=obu_mlayer_id=] and the extended layer identifier [=obu_xlayer_id=]. Depending on its type, an OBU can carry configuration information (e.g., a [=sequence header OBU=] or [=layer configuration record OBU=]), metadata, or coded video data.
 
-A Temporal Unit MAY contain multiple coded pictures and MAY output multiple pictures. AV2 defines a number of coded-frame OBU types, including [=Closed Loop Key OBUs=], [=Open Loop Key OBUs=], regular and leading tile-group OBUs, [=Switch OBUs=], <code>OBU_RAS_FRAME</code>, [=Bridge Frame OBUs=], and TIP (Temporally Interpolated Prediction) frames.
+A temporal unit MAY contain multiple coded pictures and MAY output multiple pictures. AV2 defines a number of coded-frame OBU types, including [=closed loop key OBUs=], [=open loop key OBUs=], regular and leading tile-group OBUs, [=switch OBUs=], <code>OBU_RAS_FRAME</code>, [=bridge frame OBUs=], and temporally interpolated prediction ([=TIP=]) frames.
 
-Frames that can be decoded without reference to other frames are [=Key Frames=] (carried in a [=Closed Loop Key OBU=] or an [=Open Loop Key OBU=]) and [=Intra frames=]. All other [=coded frames=] - including [=Inter Frames=], [=Switch Frames=], random-access switch ([=RAS=]) frames, Bridge frames, TIP frames, and frames with [=show_existing_frame=] equal to 1 - have coding dependencies on other frames in the same or previous Temporal Units.
+Frames that can be decoded without reference to other frames are [=key frames=] (carried in a [=closed loop key OBU=] or an [=open loop key OBU=]) and [=intra frames=]. All other [=coded frames=]—including [=inter frames=], [=switch frames=], random-access switch ([=RAS=]) frames, bridge frames, [=TIP=] frames, and frames with [=show_existing_frame=] equal to 1—have coding dependencies on other frames in the same or previous temporal units.
 
-A [=Closed Random Access=] is the random access process that applies to an extended layer whose first [=coded frame=] is a [=Key Frame=] carried in a [=Closed Loop Key OBU=]. It starts a new coded video sequence for the extended layer; the layer's reference frame buffers are invalidated and every subsequent frame of that layer can be decoded. This is the primary random-access mechanism.
+A [=closed random access=] is the random-access process that applies to an extended layer whose first [=coded frame=] is a [=key frame=] carried in a [=closed loop key OBU=]. It starts a new coded video sequence for the extended layer; the layer's reference frame buffers are invalidated, and every subsequent frame of that layer can be decoded. This is the primary random-access mechanism.
 
-An [=Open Random Access=] is the random access process that applies to an extended layer whose first [=coded frame=] is a [=Key Frame=] carried in an [=Open Loop Key OBU=]. During sequential decoding, an [=Open Random Access=] point does not start a new coded video sequence; however, when a decoder initiates decoding at that point, the decoding process is treated as if it were the start of a new coded video sequence for the extended layer. [=Leading frames=] that follow an [=Open Random Access=] point MAY reference frames that precede it, and are discarded when decoding begins at the [=Open Random Access=] point.
+An [=open random access=] is the random-access process that applies to an extended layer whose first [=coded frame=] is a [=key frame=] carried in an [=open loop key OBU=]. During sequential decoding, an [=open random access=] point does not start a new coded video sequence; however, when a decoder initiates decoding at that point, the decoding process is treated as if it were the start of a new coded video sequence for the extended layer. [=Leading frames=] that follow an [=open random access=] point MAY reference frames that precede it and are discarded when decoding begins at the [=open random access=] point.
 
-In addition to Key Frames, AV2 provides two further mechanisms that support random access or stream switching: a [=RAS=] frame (<code>OBU_RAS_FRAME</code>) is an inter-predicted frame that uses long-term reference frames and enables random access or switching without inserting a full key frame; a [=Switch Frame=] (<code>OBU_SWITCH</code>) is an inter-predicted frame that enables switching between representations at a given point, typically in adaptive streaming scenarios.
+In addition to key frames, AV2 provides two further mechanisms that support random access or stream switching: a [=RAS=] frame (<code>OBU_RAS_FRAME</code>) is an inter-predicted frame that uses long-term reference frames and enables random access or switching without inserting a full [=key frame=]; a [=switch frame=] (<code>OBU_SWITCH</code>) is an inter-predicted frame that enables switching between representations at a given point, typically in adaptive streaming scenarios.
 
-AV2 supports three scalability dimensions: temporal layers (identified by [=obu_tlayer_id=]), embedded layers (identified by [=obu_mlayer_id=]), and extended layers (identified by [=obu_xlayer_id=]). The reserved [=obu_xlayer_id=] value <code>GLOBAL_XLAYER_ID</code> (equal to 31, as defined in [[!AV2]]) denotes global scope and is used by OBUs that do not belong to any specific extended layer (such as the [=Temporal Delimiter OBU=]). A bitstream that uses a single distinct non-global value of [=obu_xlayer_id=] is a [=Singlestream=] bitstream; a bitstream that uses two or more distinct non-global values is a [=Multistream=] bitstream.
+AV2 supports three scalability dimensions: temporal layers (identified by [=obu_tlayer_id=]), embedded layers (identified by [=obu_mlayer_id=]), and extended layers (identified by [=obu_xlayer_id=]). The reserved [=obu_xlayer_id=] value <code>GLOBAL_XLAYER_ID</code> (equal to 31, as defined in [[!AV2]]) denotes global scope and is used by OBUs that do not belong to any specific extended layer (such as the [=temporal delimiter OBU=]). A bitstream that uses a single distinct nonglobal value of [=obu_xlayer_id=] is a [=singlestream=] bitstream; a bitstream that uses two or more distinct nonglobal values is a [=multistream=] bitstream.
 
-AV2 defines two distinct [=Metadata OBU=] types for carrying metadata: <code>OBU_METADATA_SHORT</code>, using the [=metadata short OBU syntax=], and <code>OBU_METADATA_GROUP</code>, using the [=metadata group OBU syntax=]. A separate OBU type carries film grain synthesis parameters; its presence is indicated by the <code>film_grain_params_present</code> flag in the [=Sequence Header OBU=].
+AV2 defines two distinct [=metadata OBU=] types for carrying metadata: <code>OBU_METADATA_SHORT</code>, using the [=metadata short OBU syntax=], and <code>OBU_METADATA_GROUP</code>, using the [=metadata group OBU syntax=]. A separate OBU type carries film grain synthesis parameters; its presence is indicated by the <code>film_grain_params_present</code> flag in the [=sequence header OBU=].
 
-The [=Sequence Header OBU=] also carries the bitstream's profile, level, and - when applicable - tier, as defined in Annex A of [[!AV2]].
+The [=sequence header OBU=] also carries the bitstream's profile, level, and (when applicable) tier, as defined in [[AV2#annex_a|annex A]] of [[!AV2]].
 
-The [=Sequence Header OBU=] carries a <code>monotonic_output_order_flag</code> that defines the output mode of the associated coded video sequence.
+The [=sequence header OBU=] carries a <code>monotonic_output_order_flag</code> that defines the output mode of the associated coded video sequence:
+- When <code>monotonic_output_order_flag</code> is equal to 1, the output order of coded output frames equals their decoding order within the coded video sequence. Within a <l spec=ISOBMFF>[=sample=]</l>, the composition time (CTS) of the associated output frame is equal to the <l spec=ISOBMFF>[=sample=]</l>'s decoding time (DTS).
+- When <code>monotonic_output_order_flag</code> is equal to 0, the output order of coded output frames MAY differ from their decoding order. The composition time of each <l spec=ISOBMFF>[=sample=]</l> is then derived from a 'ctts' box that signals the offset between the <l spec=ISOBMFF>[=sample=]</l>'s decoding time and the composition time of its associated output frame.
 
-When <code>monotonic_output_order_flag</code> is equal to 1, the output order of coded output frame equals their decoding order within the coded video sequence. Within a <l spec=ISOBMFF>[=sample=]</l>, the composition time (CTS) of the associated output frame is equal to the <l spec=ISOBMFF>[=sample=]</l>'s decoding time (DTS); the <l spec=ISOBMFF>[=sample=]</l> MAY additionally contain hidden frames.
+In both modes, a <l spec=ISOBMFF>[=sample=]</l> MAY additionally contain hidden frames.
 
-When <code>monotonic_output_order_flag</code> is equal to 0, the output order of coded output frames MAY differ from their decoding order. The composition time of each <l spec=ISOBMFF>[=sample=]</l> is then derived from a 'ctts' box that signals the offset between the <l spec=ISOBMFF>[=sample=]</l>'s decoding time (DTS) and the composition time of its associated output frame. As in the monotonic case, a <l spec=ISOBMFF>[=sample=]</l> MAY additionally contain hidden frames.
+NOTE: Nonmonotonic output mode is new in AV2; AV1 supports only the monotonic mode.
 
-NOTE: Non-monotonic output mode is new in AV2; AV1 supports only the monotonic mode.
+## AV2-ISOBMFF File
 
-## AV2-ISOBMFF file
+A file conformant to this version of this specification offers the following nonexhaustive list of features signaled at the container level using codec-agnostic boxes:
+- single playable base content (single-layer)
+- storage and identification of one or three color channels (channel ordering and types)
+- storage and identification of [=AV2 alpha video tracks=]
+- storage and identification of an [=AV2 alpha layer=] associated with these one to three color channels
 
-A file conformant to this version of this specification offers the following non-exhaustive list of features signalled at the container level using codec-agnostic boxes:
-- Single playable base content (single-layer)
-- Storage and identification of 1 or 3 colour channels (channel ordering and types)
-- Storage and identification of an [=AV2 alpha layer=] associated with these 1 to 3 colour channels
+    NOTE: More single-track features (such as several texture and alpha pairs, for example for several views) are expected to be signaled at the container level using codec-agnostic boxes in a later version of this specification, once multilayer capabilities such as the LayerPropertyAssociationBox as proposed in the draft of ISOBMFF 14496-12 10th edition are available.
 
-    NOTE: More single-track features (such as several texture and alpha pairs, for example for several views) are expected to be signalled at the container level using codec-agnostic boxes in a later version of this specification, once multi-layer capabilities such as the LayerPropertyAssociationBox as proposed in the draft of ISOBMFF 14496-12 10th Edition are available.
-
-- Buffer extents signalling (frame dimensions, bit depth)
-- Metadata carriage (ICC, Exif, XMP, ITU-T T.35)
+- buffer extents signaling (frame dimensions, bit depth)
+- metadata carriage (ICC, Exif, XMP, ITU-T T.35)
 
 [[#multitrack-and-multilayer]] describes codec-specific features available or not in files conformant to this version of this specification.
 
@@ -365,10 +373,10 @@ A file conformant to this specification satisfies the following:
 - <assert>It SHALL conform to the normative requirements of [[!ISOBMFF]]</assert>
 - <assert>It SHALL have the <dfn value export for="ISOBMFF Brand">av02</dfn> brand in the FileTypeBox</assert>
 - <assert>It SHALL contain at least one track using an [=AV2SampleEntry=], possibly transformed by encryption as specified in [[#CommonEncryption]]</assert>
-- <assert>It SHOULD indicate a structural ISOBMFF brand among the compatible brands array of the FileTypeBox, such as 'iso6'</assert>
 - <assert>It SHALL contain at least one [=AV2 sample=]</assert>
-- <assert>Each [=AV2 sample=] it contains SHALL form exactly one [[!AV2]] [=Temporal Unit=] if reconstructed as described in [[#av2-sample-reconstruction]]</assert>
-- <assert>All [=AV2 samples=] associated with a single [=AV2SampleEntry=] it contains SHALL form exactly one [=AV2 bitstream=] if reconstructed as described in [[#av2-bitstream-reconstruction]]</assert>
+- <assert>Each [=AV2 sample=] in the file SHALL form exactly one [[!AV2]] [=Temporal Unit=] if reconstructed as described in [[#av2-reconstruction]]</assert>
+- <assert>All [=AV2 samples=] associated with a single [=AV2SampleEntry=] in the file SHALL form exactly one [=AV2 bitstream=] if reconstructed as described in [[#av2-reconstruction]]</assert>
+- <assert>It SHOULD indicate a structural ISOBMFF brand among the compatible brands array of the FileTypeBox, such as 'iso6'</assert>
 
 ## AV2 Sample Entry
 
@@ -384,12 +392,12 @@ class OutOfBandAV2SampleEntry extends AV2SampleEntry('av02') {
     OutOfBandAV2CodecConfigurationBox config;  // Part of VisualSampleEntry's Box other_boxes[];
 }
 
-class InBandAV2SampleEntry extends AV2SampleEntry('avI2') {
+class InBandAV2SampleEntry extends AV2SampleEntry('au02') {
     InBandAV2CodecConfigurationBox config;  // Part of VisualSampleEntry's Box other_boxes[];
 }
 ```
 
-NOTE: The third character in the <dfn>OutOfBandAV2SampleEntry</dfn> four-character code is an ASCII zero (0x30). The third character in the <dfn>InBandAV2SampleEntry</dfn> four-character code is an ASCII uppercase "i" (0x49).
+NOTE: The third character in the <dfn>OutOfBandAV2SampleEntry</dfn> and <dfn>InBandAV2SampleEntry</dfn> four-character codes is an ASCII zero (0x30).
 
 <p><assert>An [=InBandAV2SampleEntry=] MAY be used instead of an [=OutOfBandAV2SampleEntry=], if the content of an [=OBU=] of a type that may be carried by an [=OutOfBandAV2CodecConfigurationBox=] changes during the sequence, and if that sequence cannot be split into multiple [=OutOfBandAV2SampleEntries=]. Otherwise, an [=OutOfBandAV2SampleEntry=] SHOULD be used.</assert></p>
 
@@ -454,11 +462,12 @@ aligned(8) class OutOfBandAV2CodecConfigurationBox extends AV2CodecConfiguration
   reserved bit(4) unused = 0;
   unsigned int(8) config_obus_count_minus1;
   for (computed unsigned int i = 0; i < config_obus_count_minus1 + 1; ++i) {
-    unsigned int(8) config_obu[];
+    leb128 num_bytes_in_obu;
+    unsigned int(8) config_obu[num_bytes_in_obu];
   }
 }
 
-aligned(8) class InBandAV2CodecConfigurationBox extends AV2CodecConfigurationBox('av2c')
+aligned(8) class InBandAV2CodecConfigurationBox extends AV2CodecConfigurationBox('au2C')
 {
   const unsigned int(4) VERSION = 0;
   reserved bit(1) unused = 0;
@@ -472,13 +481,15 @@ aligned(8) class InBandAV2CodecConfigurationBox extends AV2CodecConfigurationBox
 
 #### Semantics #### {#av2c-semantics}
 
-<p><assert><code>unused</code> SHALL be set to 0. Readers SHALL ignore the value of <code>unused</code>.</assert></p>
+<p><assert><code>VERSION</code> SHALL be set to 0. Readers conformant to this version of this document SHALL reject the [=AV2SampleEntry=] if <code>VERSION</code> is not set to 0.</assert></p>
 
-<p><assert><code>VERSION</code> SHALL be set to 0. Readers SHALL reject the [=AV2SampleEntry=] if <code>VERSION</code> is not set to 0.</assert></p>
+<p><assert><code>unused</code> SHALL be set to 0. Readers SHALL ignore the value of <code>unused</code>.</assert></p>
 
 <code>config_obus_count_minus1</code> is the number of <code>config_obu</code>s minus one.
 
-<code>config_obu</code> is a byte array. <assert>Each <code>config_obu</code> SHALL carry a single OBU preceded by a <code>leb128()</code> <code>num_bytes_in_obu</code> value giving the byte length of that OBU, as specified in the [=Length delimited bitstream format=] from Annex B of [[!AV2]].</assert>
+<code>num_bytes_in_obu</code> is the byte length of the following <code>config_obu</code>, coded as <code>leb128()</code> as specified in the [=Length delimited bitstream format=] from Annex B of [[!AV2]].
+
+<code>config_obu</code> is a byte array. <assert>Each <code>config_obu</code> SHALL carry a single OBU, and its size in bytes SHALL be equal to <code>num_bytes_in_obu</code>.</assert>
 
 <p><code>max_profile_idc</code>, <code>max_level_idx</code>, and <code>max_tier</code> specify the maximum profile, level, and tier, respectively, for the coded video sequence. <assert>There SHALL NOT be any [=Sequence Header OBU=] (respectively [=Multi Stream Decoder Operation OBU=]) in the associated [=AV2 samples=] whose <code>seq_profile_idc</code>, <code>seq_level_idx</code>, and <code>seq_tier</code> (respectively <code>multistream_profile_idc</code>, <code>multistream_level_idx</code>, and <code>multistream_tier</code>) allow for [[!AV2]] features that are not allowed by <code>max_profile_idc</code>, <code>max_level_idx</code>, and <code>max_tier</code>.</assert> <assert>For any given [=AV2 samples=], the values of <code>max_profile_idc</code>, <code>max_level_idx</code>, and <code>max_tier</code> SHOULD be as low as possibly valid.</assert></p>
 
@@ -500,9 +511,9 @@ NOTE: The <code>LayerPropertyContainerBox</code> as defined in the draft of ISOB
 
 - <assert>Each [=layer=] in an [=AV2SampleEntry=] SHALL be described by at most one 'colr' box with the 'nclx' 'colour_type'.</assert>
 - Each value among <code>colour_primaries</code>, <code>transfer_characteristics</code>, and <code>matrix_coefficients</code> carried in a 'colr' box with the 'nclx' 'colour_type', for the [=layers=] it applies to:
-    - <assert>SHALL equal the corresponding effective value carried by the associated [=AV2 bitstream=] as described in <a class="figure-ref" href="#figure-redundant-information">Figure</a>, unless that value is equal to 2 (<code>Unspecified</code>)</assert>;
+    - <assert>SHALL equal the corresponding effective value carried by the associated [=AV2 bitstream=] as described in <a class="table-ref" href="#table-redundant-information">Table</a>, unless that value is equal to 2 (<code>Unspecified</code>)</assert>;
     - <assert>SHALL take precedence over the corresponding effective value carried by the associated [=AV2 bitstream=]</assert>.
-- <assert>The value of <code>full_range_flag</code> carried in a 'colr' box with the 'nclx' 'colour_type', for the [=layers=] it applies to, SHALL equal the corresponding effective value carried by the associated [=AV2 bitstream=] as described in <a class="figure-ref" href="#figure-redundant-information">Figure</a>.</assert>
+- <assert>The value of <code>full_range_flag</code> carried in a 'colr' box with the 'nclx' 'colour_type', for the [=layers=] it applies to, SHALL equal the corresponding effective value carried by the associated [=AV2 bitstream=] as described in <a class="table-ref" href="#table-redundant-information">Table</a>.</assert>
 
 #### Pixel Information Box
 
@@ -512,8 +523,8 @@ NOTE: The <code>LayerPropertyContainerBox</code> as defined in the draft of ISOB
 - In an [=AV2 sample=], the following applies to each [=layer=] associated with a 'pixi' box:
     - <assert>If the 'pixi' box describes a channel to be a color channel (<code>channel_idc</code> values such as 2, 3, 4, and 7), the corresponding [=layer=] in the [=AV2 sample=] SHALL contain color information: if signalled, the <code>lcr_layer_type</code> field of its associated [=Layer Configuration Record OBU=] SHALL be set to 0 (<code>TEXTURE_LAYER</code>).</assert>
     - <assert>If the 'pixi' box describes a channel to be a color channel (<code>channel_idc</code> values such as 2, 3, 4, and 7), the corresponding [=layer=] in the [=AV2 sample=] SHALL be described by a 'colr' box with the 'nclx' 'colour_type'.</assert>
-    - <assert>If the 'pixi' box describes a channel to be an alpha channel (<code>channel_idc</code> 5), respectively depth channel (<code>channel_idc</code> 6), the corresponding [=layer=] in the [=AV2 sample=] SHALL contain alpha information, respectively depth information, signalled by at least one of the means described in <a class="figure-ref" href="#figure-redundant-information">Figure</a>.</assert>
-    - <assert>If the 'pixi' box describes a channel with <code>subsampling_flag</code> set to 1, the corresponding [=layer=] in the [=AV2 sample=] SHALL have the same subsampling pattern, signalled by at least one of the means described in <a class="figure-ref" href="#figure-redundant-information">Figure</a>.</assert>
+    - <assert>If the 'pixi' box describes a channel to be an alpha channel (<code>channel_idc</code> 5), respectively depth channel (<code>channel_idc</code> 6), the corresponding [=layer=] in the [=AV2 sample=] SHALL contain alpha information, respectively depth information, signalled by at least one of the means described in <a class="table-ref" href="#table-redundant-information">Table</a>.</assert>
+    - <assert>If the 'pixi' box describes a channel with <code>subsampling_flag</code> set to 1, the corresponding [=layer=] in the [=AV2 sample=] SHALL have the same subsampling pattern, signalled by at least one of the means described in <a class="table-ref" href="#table-redundant-information">Table</a>.</assert>
     - <assert>If the 'pixi' box describes a channel, the corresponding [=layer=] in the [=AV2 sample=] SHALL have the value of the <code>BitDepth</code> variable computed from its associated [=Sequence Header OBU=] equal to the value of the 'pixi' box's channel's <code>bits_per_channel</code> value.</assert>
 
         NOTE: Channels of different types of [=layers=], such as texture and alpha, may have different bit depths, but all channels in a single 'pixi' box shall have the same <code>bits_per_channel</code> value because AV2 does not support different bit depths within a single [=layer=].
@@ -566,67 +577,65 @@ The following container-level signalling is available to replace the semantics o
 
 ### Redundant information
 
-<a class="figure-ref" href="#figure-redundant-information">Figure</a> lists fields that can be found at the container level and in the bitstream.
+<a class="table-ref" href="#table-redundant-information">Table</a> lists fields that can be found at the container level and in the bitstream.
 
-<figure class="table" id="figure-redundant-information">
-    <table class='complex data'>
-        <tr>
-            <th>Information</th>
-            <th>Container-level source</th>
-            <th>Bitstream source</th>
-        </tr>
-        <tr>
-            <td rowspan=2>Bit depth per channel</td>
-            <td rowspan=2>'pixi' <code>bits_per_channel</code></td>
-            <td>[=Sequence Header OBU=] <code>bit_depth_idc</code></td>
-        </tr>
-        <tr>
-            <td>[=Layer Configuration Record OBU=] <code>lcr_bit_depth_idc</code></td>
-        </tr>
-        <tr>
-            <td rowspan=4>Channel count and types</td>
-            <td rowspan=4>'pixi' <code>num_channels</code>, <code>channel_idc</code></td>
-            <td>[=Sequence Header OBU=] <code>chroma_format_idc</code> (one or three channels)</td>
-        </tr>
-        <tr>
-            <td>[=Layer Configuration Record OBU=] <code>lcr_chroma_format_idc</code>, <code>lcr_layer_type</code>, <code>lcr_auxiliary_type</code> (alpha, depth, segmentation, or gain map [=embedded layer=])</td>
-        </tr>
-        <tr>
-            <td>[=Atlas Segment Info OBU=] <code>ats_msi_alpha_segment_flag</code> ([=extended layer=] used for alpha blending during composition)</td>
-        </tr>
-        <tr>
-            <td>[=Operating Point Set OBU=] <code>ops_intent</code> (alpha, depth, or gain map [=extended layer=])</td>
-        </tr>
-        <tr>
-            <td rowspan=2>Chroma format</td>
-            <td rowspan=2>'pixi' <code>subsampling_type</code></td>
-            <td>[=Sequence Header OBU=] <code>chroma_format_idc</code></td>
-        </tr>
-        <tr>
-            <td>[=Layer Configuration Record OBU=] <code>lcr_chroma_format_idc</code></td>
-        </tr>
-        <tr>
-            <td rowspan=3>Profile, level, tier</td>
-            <td rowspan=3>[=AV2CodecConfigurationBox=]</td>
-            <td>[=Sequence Header OBU=]</td>
-        </tr>
-        <tr>
-            <td>[=Operating Point Set OBU=]</td>
-        </tr>
-        <tr>
-            <td>[=Multi Stream Decoder Operation OBU=]</td>
-        </tr>
-        <tr>
-            <td rowspan=2>Colour primaries, transfer characteristics, matrix coefficients, full range flag</td>
-            <td rowspan=2>'colr' with 'nclx'</td>
-            <td>[=Layer Configuration Record OBU=]</td>
-        </tr>
-        <tr>
-            <td>[=Operating Point Set OBU=]</td>
-        </tr>
-    </table>
-    <figcaption>Non-exhaustive list of potentially redundant information</figcaption>
-</figure>
+<table class='complex data'>
+<caption id="table-redundant-information">Non-exhaustive list of potentially redundant information</caption>
+    <tr>
+        <th>Information</th>
+        <th>Container-level source</th>
+        <th>Bitstream source</th>
+    </tr>
+    <tr>
+        <td rowspan=2>Bit depth per channel</td>
+        <td rowspan=2>'pixi' <code>bits_per_channel</code></td>
+        <td>[=Sequence Header OBU=] <code>bit_depth_idc</code></td>
+    </tr>
+    <tr>
+        <td>[=Layer Configuration Record OBU=] <code>lcr_bit_depth_idc</code></td>
+    </tr>
+    <tr>
+        <td rowspan=4>Channel count and types</td>
+        <td rowspan=4>'pixi' <code>num_channels</code>, <code>channel_idc</code></td>
+        <td>[=Sequence Header OBU=] <code>chroma_format_idc</code> (one or three channels)</td>
+    </tr>
+    <tr>
+        <td>[=Layer Configuration Record OBU=] <code>lcr_chroma_format_idc</code>, <code>lcr_layer_type</code>, <code>lcr_auxiliary_type</code> (alpha, depth, segmentation, or gain map [=embedded layer=])</td>
+    </tr>
+    <tr>
+        <td>[=Atlas Segment Info OBU=] <code>ats_msi_alpha_segment_flag</code> ([=extended layer=] used for alpha blending during composition)</td>
+    </tr>
+    <tr>
+        <td>[=Operating Point Set OBU=] <code>ops_intent</code> (alpha, depth, or gain map [=extended layer=])</td>
+    </tr>
+    <tr>
+        <td rowspan=2>Chroma format</td>
+        <td rowspan=2>'pixi' <code>subsampling_type</code></td>
+        <td>[=Sequence Header OBU=] <code>chroma_format_idc</code></td>
+    </tr>
+    <tr>
+        <td>[=Layer Configuration Record OBU=] <code>lcr_chroma_format_idc</code></td>
+    </tr>
+    <tr>
+        <td rowspan=3>Profile, level, tier</td>
+        <td rowspan=3>[=AV2CodecConfigurationBox=]</td>
+        <td>[=Sequence Header OBU=]</td>
+    </tr>
+    <tr>
+        <td>[=Operating Point Set OBU=]</td>
+    </tr>
+    <tr>
+        <td>[=Multi Stream Decoder Operation OBU=]</td>
+    </tr>
+    <tr>
+        <td rowspan=2>Colour primaries, transfer characteristics, matrix coefficients, full range flag</td>
+        <td rowspan=2>'colr' with 'nclx'</td>
+        <td>[=Layer Configuration Record OBU=]</td>
+    </tr>
+    <tr>
+        <td>[=Operating Point Set OBU=]</td>
+    </tr>
+</table>
 
 NOTE: In AV2, CICP information can also be carried by a [=Content Interpretation OBU=], but this OBU type is forbidden in files conformant to this specification.
 
@@ -665,7 +674,7 @@ NOTE: The <code>target_id</code> field of the <code>LayerPropertyAssociationBox<
 
 ## AV2 extraction
 
-### AV2 sample reconstruction ### {#av2-sample-reconstruction}
+### AV2 sample and bitstream reconstruction ### {#av2-reconstruction}
 
 A byte sequence containing a conformant [[!AV2]] [=Temporal Unit=] using the [=Length delimited bitstream format=] specified in Annex B of [[!AV2]] MAY be reconstructed from the [=OBUs=] of an [=AV2 sample=] by applying the following steps:
 1. Write a [=Temporal Delimiter OBU=], preceded by its <code>leb128()</code> length prefix.
@@ -680,11 +689,9 @@ A byte sequence containing a conformant [[!AV2]] [=Temporal Unit=] using the [=L
     NOTE: As described in [[#sample-obus]], decoders may skip such [=Possibly out-of-band OBUs=] in a sample if they are already available through external means (out-of-band). To guarantee the [=ordering of OBUs in a temporal unit=] in [[!AV2]], they are always skipped when reconstructing a sample.
 
 4. Write the remaining [=OBUs=] carried in the <l spec=ISOBMFF>[=sample=]</l>, in the same order as present in the <l spec=ISOBMFF>[=sample=]</l>, each preceded by its <code>leb128()</code> length prefix as present in the <l spec=ISOBMFF>[=sample=]</l>.
-5. Optionally insert [=Content Interpretation OBUs=] reflecting information signalled at the container level as described in <a class="figure-ref" href="#figure-redundant-information">Figure</a>, each preceded by its <code>leb128()</code> length prefix, at positions in the resulting byte sequence respecting the [=ordering of OBUs in a temporal unit=] in [[!AV2]].
+5. Optionally insert [=Content Interpretation OBUs=] reflecting information signalled at the container level as described in <a class="table-ref" href="#table-redundant-information">Table</a>, each preceded by its <code>leb128()</code> length prefix, at positions in the resulting byte sequence respecting the [=ordering of OBUs in a temporal unit=] in [[!AV2]].
 
-### AV2 bitstream reconstruction ### {#av2-bitstream-reconstruction}
-
-A byte sequence containing a conformant [=AV2 bitstream=] using the [=Length delimited bitstream format=] specified in Annex B of [[!AV2]] MAY be reconstructed, from all [=AV2 samples=] associated with a single [=AV2SampleEntry=], by applying the steps described in [[#av2-sample-reconstruction]] for each [=AV2 sample=].
+A byte sequence containing a conformant [=AV2 bitstream=] using the [=Length delimited bitstream format=] specified in Annex B of [[!AV2]] MAY be reconstructed, from all [=AV2 samples=] associated with a single [=AV2SampleEntry=], by applying the steps described in [[#av2-reconstruction]] for each [=AV2 sample=].
 
 <p class="issue">Editor's note: Is there a specific AV2 sample order to mention here?</p>
 
@@ -696,13 +703,13 @@ NOTE: Even without reconstruction, two different implementations could lead to s
 
 <p><assert>Any codec-specific feature (such as multi-layer tracks) that is not signalled at the container level using codec-agnostic boxes MAY be ignored by decoders conformant with this document.</assert></p>
 
-NOTE: Future versions of this document plan on adding codec-agnostic signalling, for example for multi-layer tracks using the <code>LayerPropertyAssociationBox</code> as defined in the draft of ISOBMFF 14496-12 10th Edition. The following subsections make sure that no content that must be taken into account, such as alpha and the K from CMYK, can be silently ignored even in the future.
+NOTE: Future versions of this document plan on adding codec-agnostic signalling, for example for multi-layer tracks using the <code>LayerPropertyAssociationBox</code> as defined in the draft of ISOBMFF 14496-12 10th Edition. The following subsections make sure that none of the content that must be taken into account, such as alpha and the K from CMYK, can be silently ignored even in the future.
 
 <p>The clauses in this section apply to [=layers=] whose presence and association span the whole video sequence, making container-level signalling possible.</p>
 
 NOTE: In the case of an [=OutOfBandAV2SampleEntry=], there cannot be any layer change in the middle of a sequence, so the next clauses fully apply to [=OutOfBandAV2SampleEntries=].
 
-NOTE: In the case of an [=InBandAV2SampleEntry=], layer layout (such as alpha presence or association) may change in the middle of a sequence, and this change may not have been expected at the time when container signalling was written or sent. Decoders should still output alpha information even if temporally sparse and/or not signalled at the container level in the case of an [=InBandAV2SampleEntry=], but encoders cannot rely on that.
+NOTE: In the case of an [=InBandAV2SampleEntry=], layer layout (such as alpha presence or association) may change in the middle of a sequence, and this change may not have been expected at the time when container signalling was written or sent. Encoders cannot rely on decoders outputting alpha information unless signalled in a codec-agnostic manner.
 
 ### Alpha
 
@@ -751,9 +758,9 @@ NOTE: Encoder implementations conformant to this version of this document can st
 
 NOTE: The draft of [[!ISOBMFF]] 10th Edition introduces multi-layer description mechanisms. This section makes sure decoders conformant to this version of this document will not silently render CMYK as CMY, but will encounter K first and may decide to reject the file instead.
 
-### AV2 Enhancement Layers
+### AV2 Optional Layers
 
-<p><assert>Decoder implementations conformant to this version of this document MAY detect and output enhancement [=layers=] (such as [=temporal layers=]) solely by looking into the [=OBUs=] in the [=OutOfBandAV2CodecConfigurationBox=] if any, or into the [=OBUs=] in the <l spec=ISOBMFF>[=samples=]</l> otherwise.</assert> <assert>Decoder implementations conformant to this version of this document MAY ignore enhancement [=layers=].</assert></p>
+<p><assert>Decoder implementations conformant to this version of this document MAY detect and output optional [=layers=] used for quality enhancement (such as [=temporal layers=]) solely by looking into the [=OBUs=] in the [=OutOfBandAV2CodecConfigurationBox=] if any, or into the [=OBUs=] in the <l spec=ISOBMFF>[=samples=]</l> otherwise.</assert> <assert>Decoder implementations conformant to this version of this document MAY ignore such [=layers=].</assert></p>
 
 ### AV2 Depth And Segmentation Layers
 
@@ -761,17 +768,17 @@ NOTE: The draft of [[!ISOBMFF]] 10th Edition introduces multi-layer description 
 
 NOTE: <code>GAIN_MAP_AUX</code> layers are not mentioned in this version of this document because there is no gain map metadata carriage mechanism defined in [[!AV2]] and in [[!ISOBMFF]] (gain map metadata tells readers how to interpret the gain map data in tracks, like `tmap` does but for items).
 
-# CMAF AV2 track format # {#cmaf}
+# CMAF AV2 Track Format # {#cmaf}
 
-[[!CMAF]] defines structural constraints on ISOBMFF files additional to [[!ISOBMFF]] for the purpose of, for example, adaptive streaming or for protected files. Conformance to these structural constraints is signaled by the presence of the brands <code>[=cmfc=]</code> or <code>[=cmf2=]</code> in the <code>FileTypeBox</code>.
+[[!CMAF]] defines structural constraints on ISOBMFF files additional to [[!ISOBMFF]] for the purpose of, for example, adaptive streaming or protected files. Conformance to these structural constraints is signaled by the presence of the brands <code>[=cmfc=]</code> or <code>[=cmf2=]</code> in the <code>FileTypeBox</code>.
 
-NOTE: It is important to note that while the <code>[=cmf2=]</code> brand does not introduce any new requirements compared to the previously defined <code>[=cmfc=]</code> brand, it further restricts the <code>[=cmfc=]</code> constraints.
+NOTE: It is important to note that although the <code>[=cmf2=]</code> brand does not introduce any new requirements compared to the previously defined <code>[=cmfc=]</code> brand, it further restricts the <code>[=cmfc=]</code> constraints.
 
 <p><assert>For compatibility reasons, when the <code>[=cmf2=]</code> brand is used, the <code>[=cmfc=]</code> brand SHOULD also be included in the <code>FileTypeBox</code>.</assert></p>
 
-If a [=CMAF Video Track=] uses the brand <code>av02</code>, it is called a <dfn>CMAF AV2 Track</dfn> and the following constraints, defining the <dfn>CMAF Media Profile for AV2</dfn>, apply:
-- <assert>it SHALL use an [=AV2SampleEntry=], possibly transformed by encryption as specified in [[#CommonEncryption]]</assert>;
-- <assert>it MAY use multiple sample entries, and in that case the following values SHALL NOT change in the track</assert>:
+If a [=CMAF video track=] uses the brand <code>av02</code>, it is called a <dfn>CMAF AV2 track</dfn>, and the following constraints, defining the <dfn>CMAF media profile for AV2</dfn>, apply:
+- <assert>It SHALL use an [=AV2SampleEntry=], possibly transformed by encryption as specified in [[#CommonEncryption]]</assert>.
+- <assert>It MAY use multiple sample entries, and in that case the following values SHALL NOT change in the track</assert>:
     - <code>seq_profile_idc</code>
     - <code>single_picture_header_flag</code>
     - <code>seq_level_idx</code>
@@ -780,15 +787,15 @@ If a [=CMAF Video Track=] uses the brand <code>av02</code>, it is called a <dfn>
     - <code>bit_depth_idc</code>
     - <code>seq_initial_display_delay_minus_1</code>
 
-<p><assert>When protected, [=CMAF AV2 Tracks=] SHALL use the signaling defined in [[!CMAF]], which in turn relies on [[!CENC]], with the provisions specified in [[#CommonEncryption]].</assert></p>
+<p><assert>When protected, [=CMAF AV2 tracks=] SHALL use the signaling defined in [[!CMAF]], which in turn relies on [[!CENC]], with the provisions specified in [[#CommonEncryption]].</assert></p>
 
 # Common Encryption # {#CommonEncryption}
 
 <p><assert>[=CMAF AV2 Tracks=] and non-segmented AV2 files MAY be protected</assert>. <assert>If protected, they SHALL conform to [[!CENC]]</assert>. <assert>Files SHOULD be protected using the <code>[=cbcs=]</code> protection scheme</assert> and <assert>MAY be protected using the <code>[=cenc=]</code> protection scheme</assert>.</p>
 
-<p><assert>When the protected scheme <code>[=cenc=]</code> is used, samples SHALL be protected using subsample encryption</assert> and <assert>SHALL NOT use pattern encryption</assert>.</p>
+<p><assert>When the protection scheme <code>[=cenc=]</code> is used, samples SHALL be protected using subsample encryption</assert> and <assert>SHALL NOT use pattern encryption</assert>.</p>
 
-<assert>When the protected scheme <code>[=cbcs=]</code> is used, samples SHALL be protected using subsample encryption</assert> and <assert>SHALL use pattern encryption</assert>. [[!CENC]] recommends that the Block Pattern length be 10, i.e. <code>crypt_byte_block + skip_byte_block = 10</code>, where a Block is of size 16 bytes. In this specification, the combination of <code>crypt_byte_block</code> and <code>skip_byte_block</code> SHALL be one of the following, with the first one being recommended:
+<assert>When the protection scheme <code>[=cbcs=]</code> is used, samples SHALL be protected using subsample encryption</assert> and <assert>SHALL use pattern encryption</assert>. [[!CENC]] recommends that the Block Pattern length be 10, i.e. <code>crypt_byte_block + skip_byte_block = 10</code>, where a Block is of size 16 bytes. In this specification, the combination of <code>crypt_byte_block</code> and <code>skip_byte_block</code> SHALL be one of the following, with the first one being recommended:
 - <assert><code>crypt_byte_block = 1</code> and <code>skip_byte_block = 9</code></assert>,
 - <assert><code>crypt_byte_block = 5</code> and <code>skip_byte_block = 5</code></assert>,
 - <assert><code>crypt_byte_block = 10</code> and <code>skip_byte_block = 0</code></assert>.
@@ -806,7 +813,7 @@ Within protected samples, the following constraints apply:
 - <assert>All [=num_bytes_in_obu=] fields and [=OBU Headers=] SHALL be unprotected</assert>.
 - <assert>[=Tile Group OBUs=] (the collection of OBU types identified by the <code>is_tile_group()</code> helper function) SHALL be protected as specified below</assert>. <assert>All other OBU types SHALL be unprotected</assert>.
 - Within [=Tile Group OBUs=], the following applies:
-	- for the protected scheme <code>[=cbcs=]</code>:
+	- for the protection scheme <code>[=cbcs=]</code>:
 		- <assert>[=BytesOfProtectedData=] SHALL start on the first byte and end on the last byte of the <code>decode_tile</code> structure (including any trailing bits)</assert>.
 
 	    NOTE: As a result of the above, [=BytesOfProtectedData=] is not necessarily a multiple of 16 bytes and partial blocks are included in the [=BytesOfProtectedData=] range, but per [[!CENC]] the data is not encrypted.
@@ -814,7 +821,7 @@ Within protected samples, the following constraints apply:
 	    - <assert>A subsample SHALL be created for each tile, even if its size is less than 16 bytes</assert>.
 		- <assert>All other parts of [=Tile Group OBUs=] SHALL be unprotected <span hidden>for cbcs</span></assert>.
 
-	- for the protected scheme <code>[=cenc=]</code>:
+	- for the protection scheme <code>[=cenc=]</code>:
 	    - <assert>[=BytesOfProtectedData=] SHALL be a multiple of 16 bytes</assert>.
 	    - <assert>[=BytesOfProtectedData=] SHALL end on the last byte of the <code>decode_tile</code> structure (including any trailing bits)</assert>.
 	    - <assert>[=BytesOfProtectedData=] SHALL span all complete 16-byte blocks of the <code>decode_tile</code> structure (including any trailing bits)</assert>.
@@ -825,27 +832,38 @@ Within protected samples, the following constraints apply:
 
 # Codecs Parameter String # {#codecsparam}
 
-DASH and other applications require defined values for the 'Codecs' parameter specified in [[!RFC6381]] for ISO Media tracks. The codecs parameter string for the AOM AV2 codec is as follows:
+DASH and other applications require defined values for the 'codecs' parameter specified in [[!RFC6381]] for ISO media tracks. The codecs parameter string for the AOM AV2 codec is as follows:
 ```
 <sample_entry_4cc>.<VERSION><unused><max_profile_idc><max_level_idx><max_tier>
 ```
 
 <p><assert>The <code>VERSION</code>, <code>unused</code>, <code>max_profile_idc</code>, <code>max_level_idx</code>, and <code>max_tier</code> parameters have the same semantics as described in [[#av2c-semantics]], and the associated [=AV2 bitstream=] SHALL respect the same constraints.</assert></p>
 
-- The <code>VERSION</code> parameter value is represented by the hexadecimal digit `0`.
-- The <code>unused</code> parameter value is represented by a single hexadecimal digit ranging from `0` to `F` for the values between 0 and 15 inclusive.
-- The <code>max_profile_idc</code> parameter value is represented by a single digit ranging from `0` to `9` for the values between 0 and 9 inclusive, and ranging from `A` to `V` for the values between 10 and 31 inclusive.
-- The <code>max_level_idx</code> parameter value is represented by a single digit ranging from `0` to `9` for the values between 0 and 9 inclusive, and ranging from `A` to `V` for the values between 10 and 31 inclusive.
-- The <code>max_tier</code> parameter value is represented by a single digit `M` for the value 0, and `H` for the value 1.
+- The <code>VERSION</code> parameter value is represented by the hexadecimal digit <code>0</code>.
+- The <code>unused</code> parameter value is represented by a single hexadecimal digit ranging from <code>0</code> to <code>F</code> for the values between 0 and 15 inclusive.
+- The <code>max_profile_idc</code> parameter value is represented by a single digit ranging from <code>0</code> to <code>9</code> for the values between 0 and 9 inclusive and ranging from <code>A</code> to <code>V</code> for the values between 10 and 31 inclusive.
+- The <code>max_level_idx</code> parameter value is represented by a single digit ranging from <code>0</code> to <code>9</code> for the values between 0 and 9 inclusive and ranging from <code>A</code> to <code>V</code> for the values between 10 and 31 inclusive.
+- The <code>max_tier</code> parameter value is represented by a single digit <code>M</code> for the value 0 and <code>H</code> for the value 1.
 
 <div class="example" id="codec-string-example"><a class="self-link" href="#codec-string-example"></a>
-<code>codecs="av02.0000M"</code> represents [[!AV2]] <code>Main_420_10_IP0</code> profile at Interoperability Point 0, level 2.0, Main tier.
+<code>codecs="av02.0000M"</code> represents the [[!AV2]] <code>Main_420_10_IP0</code> profile at [=interoperability point=] 0, level 2.0, and main tier.
 </div>
 
 <div class="example" id="codec-string-example2"><a class="self-link" href="#codec-string-example2"></a>
-<code>codecs="avI2.004AH"</code> represents [[!AV2]] <code>Main_444_10_IP1</code> profile, level 6.0, High tier.
+<code>codecs="au02.004AH"</code> represents the [[!AV2]] <code>Main_444_10_IP1</code> profile, level 6.0, and high tier.
 </div>
 
-<p><assert>All parameters are mandatory fields.</assert> <assert>If any of these fields is empty, or not within its allowed range, the processing device SHOULD treat it as an error.</assert></p>
+<p><assert>All parameters are mandatory fields.</assert> <assert>If any of these fields is empty or not within its allowed range, the processing device SHOULD treat it as an error.</assert></p>
+
+## 'desc' 4CC extension
+
+<p>Processing capabilities are signalled using the 'desc' 4CC as defined in Annex K of [[!ISOBMFF]].</p>
+
+<div class="example" id="codec-string-example3"><a class="self-link" href="#codec-string-example3"></a>
+<code>codecs="desc.codec=av02.0000M+colr=1.13.1+usecase=valpha"</code> represents an sRGB [=layer=] with an alpha [=layer=]:
+- <code>usecase=valpha</code>: the track contains an alpha [=layer=].
+- <code>colr</code>: the colour of the texture [=layer=].
+- <code>codec</code>: the string defined in [[#codecsparam]].
+</div>
 
 <div boilerplate="conformance"></div>
