@@ -791,9 +791,9 @@ If a [=CMAF video track=] uses the brand <code>av02</code>, it is called a <dfn>
 
 <p><assert>[=CMAF AV2 Tracks=] and non-segmented AV2 files MAY be protected</assert>. <assert>If protected, they SHALL conform to [[!CENC]]</assert>. <assert>Files SHOULD be protected using the <code>[=cbcs=]</code> protection scheme</assert> and <assert>MAY be protected using the <code>[=cenc=]</code> protection scheme</assert>.</p>
 
-<p><assert>When the protected scheme <code>[=cenc=]</code> is used, samples SHALL be protected using subsample encryption</assert> and <assert>SHALL NOT use pattern encryption</assert>.</p>
+<p><assert>When the protection scheme <code>[=cenc=]</code> is used, samples SHALL be protected using subsample encryption</assert> and <assert>SHALL NOT use pattern encryption</assert>.</p>
 
-<assert>When the protected scheme <code>[=cbcs=]</code> is used, samples SHALL be protected using subsample encryption</assert> and <assert>SHALL use pattern encryption</assert>. [[!CENC]] recommends that the Block Pattern length be 10, i.e. <code>crypt_byte_block + skip_byte_block = 10</code>, where a Block is of size 16 bytes. In this specification, the combination of <code>crypt_byte_block</code> and <code>skip_byte_block</code> SHALL be one of the following, with the first one being recommended:
+<assert>When the protection scheme <code>[=cbcs=]</code> is used, samples SHALL be protected using subsample encryption</assert> and <assert>SHALL use pattern encryption</assert>. [[!CENC]] recommends that the Block Pattern length be 10, i.e. <code>crypt_byte_block + skip_byte_block = 10</code>, where a Block is of size 16 bytes. In this specification, the combination of <code>crypt_byte_block</code> and <code>skip_byte_block</code> SHALL be one of the following, with the first one being recommended:
 - <assert><code>crypt_byte_block = 1</code> and <code>skip_byte_block = 9</code></assert>,
 - <assert><code>crypt_byte_block = 5</code> and <code>skip_byte_block = 5</code></assert>,
 - <assert><code>crypt_byte_block = 10</code> and <code>skip_byte_block = 0</code></assert>.
@@ -811,7 +811,7 @@ Within protected samples, the following constraints apply:
 - <assert>All [=num_bytes_in_obu=] fields and [=OBU Headers=] SHALL be unprotected</assert>.
 - <assert>[=Tile Group OBUs=] (the collection of OBU types identified by the <code>is_tile_group()</code> helper function) SHALL be protected as specified below</assert>. <assert>All other OBU types SHALL be unprotected</assert>.
 - Within [=Tile Group OBUs=], the following applies:
-	- for the protected scheme <code>[=cbcs=]</code>:
+	- for the protection scheme <code>[=cbcs=]</code>:
 		- <assert>[=BytesOfProtectedData=] SHALL start on the first byte and end on the last byte of the <code>decode_tile</code> structure (including any trailing bits)</assert>.
 
 	    NOTE: As a result of the above, [=BytesOfProtectedData=] is not necessarily a multiple of 16 bytes and partial blocks are included in the [=BytesOfProtectedData=] range, but per [[!CENC]] the data is not encrypted.
@@ -819,7 +819,7 @@ Within protected samples, the following constraints apply:
 	    - <assert>A subsample SHALL be created for each tile, even if its size is less than 16 bytes</assert>.
 		- <assert>All other parts of [=Tile Group OBUs=] SHALL be unprotected <span hidden>for cbcs</span></assert>.
 
-	- for the protected scheme <code>[=cenc=]</code>:
+	- for the protection scheme <code>[=cenc=]</code>:
 	    - <assert>[=BytesOfProtectedData=] SHALL be a multiple of 16 bytes</assert>.
 	    - <assert>[=BytesOfProtectedData=] SHALL end on the last byte of the <code>decode_tile</code> structure (including any trailing bits)</assert>.
 	    - <assert>[=BytesOfProtectedData=] SHALL span all complete 16-byte blocks of the <code>decode_tile</code> structure (including any trailing bits)</assert>.
