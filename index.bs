@@ -789,6 +789,8 @@ If a [=CMAF Video Track=] uses the brand <code>av02</code>, it is called a <dfn>
 
 <p><assert>Version 1 and version 2 of the 'saiz' box as defined in [[!ISOBMFF]] SHALL be supported</assert>.</p>
 
+<p><assert>Version 1 of the 'senc' box as defined in [[!CENC]] SHALL be supported</assert>.</p>
+
 
 NOTE: Prefixing the [=Temporal Delimiter OBU=] and out-of-band config OBUs, or discarding in-sample config OBUs per [[#av2-sample-reconstruction]],
 changes the clear byte counts. Readers need to adjust the subsample information accordingly before decryption.
