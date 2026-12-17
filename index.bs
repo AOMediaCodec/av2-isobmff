@@ -780,9 +780,9 @@ If a [=CMAF Video Track=] uses the brand <code>av02</code>, it is called a <dfn>
 
 <p><assert>Within a sample, tiles MAY be selected individually for protection</assert>. <assert>A sample MAY contain both protected and unprotected tiles, including within the same frame or layer</assert>. <assert>Protection MAY differ between [=extended layers=] and between [=embedded layers=] within an extended layer</assert>.</p>
 
-<p><assert>When a layer is selected for protection, its tile data SHOULD be protected in each sample in which that layer carries tile data, subject to the provider's selection of tiles for protection</assert>.</p>
+<p><assert>When a layer is selected for protection, its tile data SHOULD be protected in each sample in which that layer carries tile data</assert>.</p>
 
-Protected samples SHALL use subsample encryption and pattern encryption.
+<assert>Protected samples SHALL use subsample encryption and pattern encryption</assert>.
 [[!CENC]] recommends that the Block Pattern length be 10, i.e. <code>crypt_byte_block + skip_byte_block = 10</code>, where a Block is of size 16 bytes. In this specification, the combination of <code>crypt_byte_block</code> and <code>skip_byte_block</code> SHALL be one of the following, with the first one being recommended:
 - <assert><code>crypt_byte_block = 1</code> and <code>skip_byte_block = 9</code></assert>,
 - <assert><code>crypt_byte_block = 5</code> and <code>skip_byte_block = 5</code></assert>,
@@ -801,7 +801,8 @@ General Subsample Encryption constraints {#subsample-encryption}
 Within protected samples, the following constraints apply:
 - <assert>Protected samples SHALL be exactly spanned by one or more contiguous subsamples</assert>.
 	- <assert>An OBU MAY be spanned by one or more subsamples</assert>, especially when it has multiple ranges of protected data. However, as recommended in [[!CENC]], subsample encryption entries SHOULD be as compactly represented as possible. For example, only one subsample encryption entry should be created for multiple consecutive unprotected OBUs as well as the first unprotected and protected parts of the following protected OBU, if such a protected OBU exists.
-	- <assert>A large unprotected OBU whose data size is larger than the maximum size of a single [=BytesOfClearData=] field MAY be spanned by multiple subsamples with zero size [=BytesOfProtectedData=]</assert>.
+	- <assert>A contiguous unprotected byte range (including unprotected tiles within a [=Tile Group OBU=]) whose data size is larger than the maximum size of a single [=BytesOfClearData=] field MAY be spanned by multiple subsamples with zero size [=BytesOfProtectedData=]</assert>.
+- <assert>Contiguous unprotected tiles MAY be merged into the [=BytesOfClearData=] of a surrounding subsample</assert>.
 
 - <assert>All [=num_bytes_in_obu=] fields and [=OBU Headers=] SHALL be unprotected</assert>.
 
@@ -812,14 +813,15 @@ equal to <code>OBU_LEADING_TILE_GROUP</code>, <code>OBU_REGULAR_TILE_GROUP</code
 
     NOTE: SEF, TIP, and bridge frame OBUs carry no tile data and are therefore unprotected.
 
-- <assert>All other parts of [=Tile Group OBUs=] SHALL be unprotected</assert>.
-
-
 - <assert>For each protected tile, [=BytesOfProtectedData=] SHALL start on the first byte and end on the last byte of the <code>decode_tile</code> structure (including any trailing bits)</assert>.
 
     NOTE: As a result of the above, [=BytesOfProtectedData=] is not necessarily a multiple of 16 bytes and partial blocks are included in the [=BytesOfProtectedData=] range, but per [[!CENC]] the data is not encrypted.
 
+- <assert>A subsample SHALL be created for each protected tile, even if its size is less than 16 bytes</assert>.
+
     NOTE: A [=Tile Group OBU=] with <code>bru_inactive</code> equal to 1 has no <code>decode_tile</code> structure, hence no protected range.
+
+- <assert>All other parts of [=Tile Group OBUs=] SHALL be unprotected</assert>.
 
 # Codecs Parameter String # {#codecsparam}
 
