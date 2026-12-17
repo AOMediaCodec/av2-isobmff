@@ -29,6 +29,7 @@ url: https://www.iso.org/standard/95141.html#; spec: ISOBMFF; type: property;
     text: colour_type
     text: colr
     text: ctts
+    text: desc
     text: iso3
     text: iso6
     text: mdcv
@@ -849,5 +850,13 @@ DASH and other applications require defined values for the 'Codecs' parameter sp
 </div>
 
 <p><assert>All parameters are mandatory fields.</assert> <assert>If any of these fields is empty, or not within its allowed range, the processing device SHOULD treat it as an error.</assert></p>
+
+## 'desc' 4CC extension
+
+<p>Processing capabilities are signalled using the 'desc' 4CC as defined in Annex K of [[!ISOBMFF]].</p>
+
+<div class="example" id="codec-string-example"><a class="self-link" href="#codec-string-example"></a>
+<code>codecs="desc.codec=av02.0000M+colr=1.13.1+usecase=valpha"</code> represents an sRGB [=layer=] with an alpha [=layer=].
+</div>
 
 <div boilerplate="conformance"></div>
