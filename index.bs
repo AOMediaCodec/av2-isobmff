@@ -756,9 +756,9 @@ NOTE: Encoder implementations conformant to this version of this document can st
 
 NOTE: The draft of [[!ISOBMFF]] 10th Edition introduces multi-layer description mechanisms. This section makes sure decoders conformant to this version of this document will not silently render CMYK as CMY, but will encounter K first and may decide to reject the file instead.
 
-### AV2 Enhancement Layers
+### AV2 Optional Layers
 
-<p><assert>Decoder implementations conformant to this version of this document MAY detect and output enhancement [=layers=] (such as [=temporal layers=]) solely by looking into the [=OBUs=] in the [=OutOfBandAV2CodecConfigurationBox=] if any, or into the [=OBUs=] in the <l spec=ISOBMFF>[=samples=]</l> otherwise.</assert> <assert>Decoder implementations conformant to this version of this document MAY ignore enhancement [=layers=].</assert></p>
+<p><assert>Decoder implementations conformant to this version of this document MAY detect and output optional [=layers=] used for quality enhancement (such as [=temporal layers=]) solely by looking into the [=OBUs=] in the [=OutOfBandAV2CodecConfigurationBox=] if any, or into the [=OBUs=] in the <l spec=ISOBMFF>[=samples=]</l> otherwise.</assert> <assert>Decoder implementations conformant to this version of this document MAY ignore such [=layers=].</assert></p>
 
 ### AV2 Depth And Segmentation Layers
 
