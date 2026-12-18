@@ -830,7 +830,7 @@ equal to <code>OBU_LEADING_TILE_GROUP</code>, <code>OBU_REGULAR_TILE_GROUP</code
 
     NOTE: As a result of the above, [=BytesOfProtectedData=] is not necessarily a multiple of 16 bytes and partial blocks are included in the [=BytesOfProtectedData=] range, but per [[!CENC]] the data is not encrypted.
 
-    NOTE: A [=Tile Group OBU=] with <code>bru_inactive</code> equal to 1 has no <code>decode_tile</code> structure, hence no protected range.
+    NOTE: A [=Tile Group OBU=] with <code>bru_inactive</code> equal to 1 has no <code>decode_tile</code> structure, hence no [=BytesOfProtectedData=] range.
 
 - <assert>A subsample SHALL be created for each tile, even if its size is less than 16 bytes</assert>.
 
