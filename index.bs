@@ -806,7 +806,7 @@ If a [=CMAF video track=] uses the brand <code>av02</code>, it is called a <dfn>
 <p><assert>Version 1 of the 'senc' box as defined in [[!CENC]] SHALL be supported</assert>.</p>
 
 
-NOTE: Prefixing the [=Temporal Delimiter OBU=] and out-of-band config OBUs, or discarding in-sample config OBUs per [[#av2-sample-reconstruction]],
+NOTE: Prefixing the [=Temporal Delimiter OBU=] and out-of-band config OBUs, or discarding in-sample config OBUs per [[#av2-reconstruction]],
 changes the clear byte counts. Readers need to adjust the subsample information accordingly before decryption.
 
 General Subsample Encryption constraints {#subsample-encryption}
@@ -822,7 +822,7 @@ Within protected samples, the following constraints apply:
 - <assert>[=Tile Group OBUs=] of a layer selected for protection SHALL be protected as specified below</assert>. These are the OBUs with <code>obu_type</code>
 equal to <code>OBU_LEADING_TILE_GROUP</code>, <code>OBU_REGULAR_TILE_GROUP</code>, <code>OBU_CLOSED_LOOP_KEY</code>,
 <code>OBU_OPEN_LOOP_KEY</code>, <code>OBU_SWITCH</code> or <code>OBU_RAS_FRAME</code>, i.e. those for which the
-<code>is_tile_group()</code> helper function of [[!AV2]] returns 1. <assert>[=Tile Group OBUs=] of a layer not selected for protection, and all other OBU types, SHALL be unprotected</assert>.
+<code>is_tile_group()</code> helper function of [[!AV2]] returns 1. <assert>[=Tile Group OBUs=] of a layer not selected for protection and all other OBU types SHALL be unprotected</assert>.
 
     NOTE: SEF, TIP, and bridge frame OBUs carry no tile data and are therefore unprotected.
 
@@ -830,9 +830,9 @@ equal to <code>OBU_LEADING_TILE_GROUP</code>, <code>OBU_REGULAR_TILE_GROUP</code
 
     NOTE: As a result of the above, [=BytesOfProtectedData=] is not necessarily a multiple of 16 bytes and partial blocks are included in the [=BytesOfProtectedData=] range, but per [[!CENC]] the data is not encrypted.
 
-- <assert>A subsample SHALL be created for each tile, even if its size is less than 16 bytes</assert>.
-
     NOTE: A [=Tile Group OBU=] with <code>bru_inactive</code> equal to 1 has no <code>decode_tile</code> structure, hence no protected range.
+
+- <assert>A subsample SHALL be created for each tile, even if its size is less than 16 bytes</assert>.
 
 - <assert>All other parts of [=Tile Group OBUs=] SHALL be unprotected</assert>.
 
