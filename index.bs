@@ -103,7 +103,7 @@ url: https://av2.aomedia.org/v1.0.0/index.html#layer_config_record_obu_syntax; s
 url: https://av2.aomedia.org/v1.0.0/index.html#operating_point_set_obu_syntax; spec: AV2; type: dfn;
     text: Operating Point Set OBU
 
-url: https://av2.aomedia.org/v1.0.0/index.html#atlas_segment_info_obu_syntax spec: AV2; type: dfn;
+url: https://av2.aomedia.org/v1.0.0/index.html#atlas_segment_info_obu_syntax; spec: AV2; type: dfn;
     text: Atlas Segment Info OBU
 
 url: https://av2.aomedia.org/v1.0.0/index.html#switch-frame; spec: AV2; type: dfn;
@@ -205,7 +205,7 @@ url: https://av2.aomedia.org/v1.0.0/index.html#ordering_of_obus_extended_layer; 
 url: https://av2.aomedia.org/v1.0.0/index.html#layer; spec: AV2; type: dfn;
     text: layer
 
-url: https://av2.aomedia.org/v1.0.0/index.html#extended-layer; spec: AV2; type: dfn;
+url: https://av2.aomedia.org/v1.0.0/index.html#extended-layers; spec: AV2; type: dfn;
     text: extended layer
 
 url: https://av2.aomedia.org/v1.0.0/index.html#embedded-layer; spec: AV2; type: dfn;
