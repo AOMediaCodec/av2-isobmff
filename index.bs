@@ -52,130 +52,72 @@ url: https://www.iso.org/standard/89120.html#; spec: 23001-17; type: property;
 url: https://tools.ietf.org/html/rfc6381#; spec: RFC6381; type: property;
     text: codecs
 
-url: https://av2.aomedia.org/v1.0.0/index.html#bitstream; spec: AV2; type: dfn;
-    text: AV2 bitstream
-
-url: https://av2.aomedia.org/v1.0.0/index.html#obu; spec: AV2; type: dfn;
+urlPrefix: https://av2.aomedia.org/v1.0.0/index.html; spec: AV2; type: dfn;
     text: OBU
-
-url: https://av2.aomedia.org/v1.0.0/index.html#operating_point_set_obu_semantics; spec: AV2; type: dfn;
-    text: operating point
-    text: operating point set
-
-url: https://av2.aomedia.org/v1.0.0/index.html#content_interpretation_obu_syntax; spec: AV2; type: dfn;
-    text: Content Interpretation OBU
-
-url: https://av2.aomedia.org/v1.0.0/index.html#multistream_decoder_operation_obu_syntax; spec: AV2; type: dfn;
-    text: Multi Stream Decoder Operation OBU
-
-url: https://av2.aomedia.org/v1.0.0/index.html#general_sequence_header_obu_syntax; spec: AV2; type: dfn;
-    text: Sequence Header OBU
-
-url: https://av2.aomedia.org/v1.0.0/index.html#temporal-delimiter-obu; spec: AV2; type: dfn;
     text: Temporal Delimiter OBU
-
-url: https://av2.aomedia.org/v1.0.0/index.html#tile_group_obu_syntax; spec: AV2; type: dfn;
-    text: Tile Group OBU
-
-url: https://av2.aomedia.org/v1.0.0/index.html#metadata_obu_syntax; spec: AV2; type: dfn;
-    text: Metadata OBU
-
-url: https://av2.aomedia.org/v1.0.0/index.html#padding_obu_syntax; spec: AV2; type: dfn;
-    text: Padding OBU
-
-url: https://av2.aomedia.org/v1.0.0/index.html#layer_config_record_obu_syntax; spec: AV2; type: dfn;
-    text: Layer Configuration Record OBU
-
-url: https://av2.aomedia.org/v1.0.0/index.html#operating_point_set_obu_syntax; spec: AV2; type: dfn;
-    text: Operating Point Set OBU
-
-url: https://av2.aomedia.org/v1.0.0/index.html#atlas_segment_info_obu_syntax; spec: AV2; type: dfn;
-    text: Atlas Segment Info OBU
-
-url: https://av2.aomedia.org/v1.0.0/index.html#switch-frame; spec: AV2; type: dfn;
-    text: Switch OBU
-
-url: https://av2.aomedia.org/v1.0.0/index.html#bridge-frame; spec: AV2; type: dfn;
-    text: Bridge Frame OBU
-
-url: https://av2.aomedia.org/v1.0.0/index.html#clk; spec: AV2; type: dfn;
-    text: Closed Loop Key OBU
-
-url: https://av2.aomedia.org/v1.0.0/index.html#olk; spec: AV2; type: dfn;
-    text: Open Loop Key OBU
-
-url: https://av2.aomedia.org/v1.0.0/index.html#closed-random-access; spec: AV2; type: dfn;
     text: Closed Random Access
-
-url: https://av2.aomedia.org/v1.0.0/index.html#open-random-access; spec: AV2; type: dfn;
     text: Open Random Access
-
-url: https://av2.aomedia.org/v1.0.0/index.html#coded-frame; spec: AV2; type: dfn;
     text: Coded frame
-
-url: https://av2.aomedia.org/v1.0.0/index.html#leading-frame; spec: AV2; type: dfn;
     text: Leading frame
-
-url: https://av2.aomedia.org/v1.0.0/index.html#inter-frame; spec: AV2; type: dfn;
     text: Inter Frame
-
-url: https://av2.aomedia.org/v1.0.0/index.html#intra-frame; spec: AV2; type: dfn;
     text: Intra frame
-
-url: https://av2.aomedia.org/v1.0.0/index.html#key-frame; spec: AV2; type: dfn;
     text: Key Frame
-
-url: https://av2.aomedia.org/v1.0.0/index.html#switch-frame; spec: AV2; type: dfn;
     text: Switch Frame
-
-url: https://av2.aomedia.org/v1.0.0/index.html#ras; spec: AV2; type: dfn;
     text: RAS
-
-url: https://av2.aomedia.org/v1.0.0/index.html#tip; spec: AV2; type: dfn;
     text: TIP
-
-url: https://av2.aomedia.org/v1.0.0/index.html#temporal-units; spec: AV2; type: dfn;
-    text: Temporal Unit
-
-url: https://av2.aomedia.org/v1.0.0/index.html#sef; spec: AV2; type: dfn;
-    text: show_existing_frame
-
-url: https://av2.aomedia.org/v1.0.0/index.html#obu_header_syntax; spec: AV2; type: dfn;
-    text: obu_type
-    text: obu_header_extension_flag
-    text: obu_tlayer_id
-    text: obu_mlayer_id
-    text: obu_xlayer_id
-
-url: https://av2.aomedia.org/v1.0.0/index.html#singlestream; spec: AV2; type: dfn;
     text: Singlestream
-
-url: https://av2.aomedia.org/v1.0.0/index.html#multistream; spec: AV2; type: dfn;
     text: Multistream
-
-url: https://av2.aomedia.org/v1.0.0/index.html#grouped-high-level-syntax-block; spec: AV2; type: dfn;
-    text: grouped high level syntax block
-
-url: https://av2.aomedia.org/v1.0.0/index.html#layer; spec: AV2; type: dfn;
     text: layer
-
-url: https://av2.aomedia.org/v1.0.0/index.html#extended-layers; spec: AV2; type: dfn;
-    text: extended layer
-
-url: https://av2.aomedia.org/v1.0.0/index.html#embedded-layer; spec: AV2; type: dfn;
     text: embedded layer
-
-url: https://av2.aomedia.org/v1.0.0/index.html#temporal-layer; spec: AV2; type: dfn;
     text: temporal layer
-
-url: https://av2.aomedia.org/v1.0.0/index.html#sample; spec: AV2; type: dfn;
     text: sample
-
-url: https://av2.aomedia.org/v1.0.0/index.html#sample-value; spec: AV2; type: dfn;
     text: sample value
-
-url: https://av2.aomedia.org/v1.0.0/index.html#interoperability-point; spec: AV2; type: dfn;
     text: interoperability point
+    url: #bitstream
+        text: AV2 bitstream
+    url: #operating_point_set_obu_semantics
+        text: operating point
+        text: operating point set
+    url: #content_interpretation_obu_syntax
+        text: Content Interpretation OBU
+    url: #multistream_decoder_operation_obu_syntax
+        text: Multi Stream Decoder Operation OBU
+    url: #general_sequence_header_obu_syntax
+        text: Sequence Header OBU
+    url: #tile_group_obu_syntax
+        text: Tile Group OBU
+    url: #metadata_obu_syntax
+        text: Metadata OBU
+    url: #padding_obu_syntax
+        text: Padding OBU
+    url: #layer_config_record_obu_syntax
+        text: Layer Configuration Record OBU
+    url: #operating_point_set_obu_syntax
+        text: Operating Point Set OBU
+    url: #atlas_segment_info_obu_syntax
+        text: Atlas Segment Info OBU
+    url: #switch-frame
+        text: Switch OBU
+    url: #bridge-frame
+        text: Bridge Frame OBU
+    url: #clk
+        text: Closed Loop Key OBU
+    url: #olk
+        text: Open Loop Key OBU
+    url: #temporal-units
+        text: Temporal Unit
+    url: #sef
+        text: show_existing_frame
+    url: #obu_header_syntax
+        text: obu_type
+        text: obu_header_extension_flag
+        text: obu_tlayer_id
+        text: obu_mlayer_id
+        text: obu_xlayer_id
+    url: #grouped-high-level-syntax-block
+        text: grouped high level syntax block
+    url: #extended-layers
+        text: extended layer
 
 url: https://www.iso.org/standard/71975.html#; spec: CMAF; type: dfn;
     text: CMAF Video Track
