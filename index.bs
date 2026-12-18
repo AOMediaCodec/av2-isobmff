@@ -18,7 +18,6 @@ Metadata Order: This version, !*, *
 url: https://www.iso.org/standard/95141.html#; spec: ISOBMFF; type: dfn;
     text: sample
     text: VisualSampleEntry
-    text: Sample Auxiliary Information
     text: alpha video track
 
 url: https://www.iso.org/standard/95141.html#; spec: ISOBMFF; type: property;
@@ -49,10 +48,6 @@ url: https://www.iso.org/standard/95141.html#; spec: ISOBMFF; type: property;
 
 url: https://www.iso.org/standard/89120.html#; spec: 23001-17; type: property;
     text: ilce
-
-url: https://www.webmproject.org/vp9/mp4/#; spec: VP9; type: property;
-    text: SmDm
-    text: CoLL
 
 url: https://tools.ietf.org/html/rfc6381#; spec: RFC6381; type: property;
     text: codecs
@@ -151,9 +146,6 @@ url: https://av2.aomedia.org/v1.0.0/index.html#tip; spec: AV2; type: dfn;
 url: https://av2.aomedia.org/v1.0.0/index.html#temporal-units; spec: AV2; type: dfn;
     text: Temporal Unit
 
-url: https://av2.aomedia.org/v1.0.0/index.html#frame_header_info_semantics; spec: AV2; type: dfn;
-    text: immediate_output_frame
-
 url: https://av2.aomedia.org/v1.0.0/index.html#sef; spec: AV2; type: dfn;
     text: show_existing_frame
 
@@ -169,17 +161,6 @@ url: https://av2.aomedia.org/v1.0.0/index.html#singlestream; spec: AV2; type: df
 
 url: https://av2.aomedia.org/v1.0.0/index.html#multistream; spec: AV2; type: dfn;
     text: Multistream
-
-url: https://av2.aomedia.org/v1.0.0/index.html#general_sequence_header_obu_semantics; spec: AV2; type: dfn;
-    text: seq_profile_idc
-    text: single_picture_header_flag
-    text: seq_level_idx
-    text: seq_tier
-    text: chroma_format_idc
-    text: bit_depth_idc
-    text: monotonic_output_order_flag
-    text: seq_initial_display_delay_minus_1
-    text: film_grain_params_present
 
 url: https://av2.aomedia.org/v1.0.0/index.html#annex_b; spec: AV2; type: dfn;
     text: Length delimited bitstream format
@@ -216,9 +197,6 @@ url: https://av2.aomedia.org/v1.0.0/index.html#temporal-layer; spec: AV2; type: 
 
 url: https://av2.aomedia.org/v1.0.0/index.html#annex_f_multistream_decoder; spec: AV2; type: dfn;
     text: Full bitstream decoding
-
-url: https://av2.aomedia.org/v1.0.0/index.html#annex_g_interoperability; spec: AV2; type: dfn;
-    text: Interoperability considerations
 
 url: https://av2.aomedia.org/v1.0.0/index.html#sample; spec: AV2; type: dfn;
     text: sample
