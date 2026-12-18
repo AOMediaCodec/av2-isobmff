@@ -806,7 +806,7 @@ If a [=CMAF video track=] uses the brand <code>av02</code>, it is called a <dfn>
 <p><assert>Version 1 of the 'senc' box as defined in [[!CENC]] SHALL be supported</assert>.</p>
 
 
-NOTE: Prefixing the [=Temporal Delimiter OBU=] and out-of-band config OBUs, or discarding in-sample config OBUs per [[#av2-reconstruction]],
+NOTE: Prepending the [=Temporal Delimiter OBU=] and out-of-band config OBUs to a sample, or discarding in-sample config OBUs per [[#av2-reconstruction]],
 changes the clear byte counts. Readers need to adjust the subsample information accordingly before decryption.
 
 General Subsample Encryption constraints {#subsample-encryption}
