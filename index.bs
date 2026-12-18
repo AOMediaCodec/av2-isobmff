@@ -856,7 +856,7 @@ DASH and other applications require defined values for the 'codecs' parameter sp
 <code>codecs="au02.004AH"</code> represents the [[!AV2]] <code>Main_444_10_IP1</code> profile, level 6.0, and high tier.
 </div>
 
-<p><assert>All parameters are mandatory fields.</assert> <assert>If any of these fields is empty or not within its allowed range, the processing device SHOULD treat it as an error.</assert></p>
+<p><assert>All parameters are mandatory fields.</assert> <assert>If any of these fields is empty or outside its allowed range, the processing device SHOULD treat it as an error.</assert></p>
 
 ## 'desc' 4CC extension
 
