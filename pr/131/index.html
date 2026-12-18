@@ -1491,7 +1491,7 @@ Possible extra rowspan handling
 </style>
 <meta content="Bikeshed version d113b2e81, updated Tue Jun 9 14:57:55 2026 -0700" name="generator"/>
 <link href="https://aomediacodec.github.io/av2-isobmff/v1.0.0.html" rel="canonical"/>
-<meta content="75a0e0e5ea665f3ddef34adb6496b90ff837c37c" name="revision"/>
+<meta content="8901e91f7bc35e3398c2686159b482ff5591fd52" name="revision"/>
 <meta content="dark light" name="color-scheme"/>
 <style>/* Boilerplate: style-autolinks */
 .css.css, .property.property, .descriptor.descriptor {
@@ -3503,7 +3503,7 @@ A <a data-link-type="dfn" href="https://av2.aomedia.org/v1.0.0/index.html#genera
    </li></ul>
 <p><span id="assert-5358473a">Version 1 and version 2 of the <a class="css property" data-link-type="property" data-refhint-key="7b11590e" href="https://www.iso.org/standard/95141.html#" id="ref-for-something①⓪⑧">saiz</a> box as defined in <a data-link-type="biblio" href="#biblio-isobmff" title="Information technology — Coding of audio-visual objects — Part 12: ISO base media file format">[ISOBMFF]</a> SHALL be supported</span>.</p>
 <p><span id="assert-a828416c">Version 1 of the <u class="link-error property" data-lt="senc" title="LINK ERROR: No 'property' refs found for 'senc'.">senc</u> box as defined in <a data-link-type="biblio" href="#biblio-cenc" title="Information technology — MPEG systems technologies — Part 7: Common encryption in ISO base media file format files">[CENC]</a> SHALL be supported</span>.</p>
-<p class="note" role="note"><span class="marker">NOTE:</span> Prefixing the <a data-link-type="dfn" href="https://av2.aomedia.org/v1.0.0/index.html#temporal-delimiter-obu" id="ref-for-temporal-delimiter-obu⑥">Temporal Delimiter OBU</a> and out-of-band config OBUs, or discarding in-sample config OBUs per <a href="#av2-sample-reconstruction"></a>,
+<p class="note" role="note"><span class="marker">NOTE:</span> Prefixing the <a data-link-type="dfn" href="https://av2.aomedia.org/v1.0.0/index.html#temporal-delimiter-obu" id="ref-for-temporal-delimiter-obu⑥">Temporal Delimiter OBU</a> and out-of-band config OBUs, or discarding in-sample config OBUs per <a href="#av2-reconstruction">§ 3.4.1 AV2 sample and bitstream reconstruction</a>,
 changes the clear byte counts. Readers need to adjust the subsample information accordingly before decryption.</p>
 <h3 class="heading settled" data-level="5.1" id="subsample-encryption"><span class="secno">5.1. </span><span class="content">General Subsample Encryption constraints</span><a class="self-link" href="#subsample-encryption"></a></h3>
 <p>Within protected samples, the following constraints apply:</p>
@@ -3524,7 +3524,7 @@ changes the clear byte counts. Readers need to adjust the subsample information 
 <span id="assert-0d7aab00"><a data-link-type="dfn" href="https://av2.aomedia.org/v1.0.0/index.html#tile_group_obu_syntax" id="ref-for-tile_group_obu_syntax">Tile Group OBUs</a> of a layer selected for protection SHALL be protected as specified below</span>. These are the OBUs with <code>obu_type</code>
 equal to <code>OBU_LEADING_TILE_GROUP</code>, <code>OBU_REGULAR_TILE_GROUP</code>, <code>OBU_CLOSED_LOOP_KEY</code>,
 <code>OBU_OPEN_LOOP_KEY</code>, <code>OBU_SWITCH</code> or <code>OBU_RAS_FRAME</code>, i.e. those for which the
-<code>is_tile_group()</code> helper function of <a data-link-type="biblio" href="#biblio-av2" title="AV2 Bitstream &amp; Decoding Process Specification">[AV2]</a> returns 1. <span id="assert-ef354fa9"><a data-link-type="dfn" href="https://av2.aomedia.org/v1.0.0/index.html#tile_group_obu_syntax" id="ref-for-tile_group_obu_syntax①">Tile Group OBUs</a> of a layer not selected for protection, and all other OBU types, SHALL be unprotected</span>.
+<code>is_tile_group()</code> helper function of <a data-link-type="biblio" href="#biblio-av2" title="AV2 Bitstream &amp; Decoding Process Specification">[AV2]</a> returns 1. <span id="assert-b3339464"><a data-link-type="dfn" href="https://av2.aomedia.org/v1.0.0/index.html#tile_group_obu_syntax" id="ref-for-tile_group_obu_syntax①">Tile Group OBUs</a> of a layer not selected for protection and all other OBU types SHALL be unprotected</span>.
 
 
      <p class="note" role="note"><span class="marker">NOTE:</span> SEF, TIP, and bridge frame OBUs carry no tile data and are therefore unprotected.</p>
@@ -3533,12 +3533,11 @@ equal to <code>OBU_LEADING_TILE_GROUP</code>, <code>OBU_REGULAR_TILE_GROUP</code
 
 
      <p class="note" role="note"><span class="marker">NOTE:</span> As a result of the above, <a data-link-type="dfn" data-refhint-key="6ee5ab68" href="https://www.iso.org/standard/84637.html#" id="ref-for-something①①②">BytesOfProtectedData</a> is not necessarily a multiple of 16 bytes and partial blocks are included in the <a data-link-type="dfn" data-refhint-key="6ee5ab68" href="https://www.iso.org/standard/84637.html#" id="ref-for-something①①③">BytesOfProtectedData</a> range, but per <a data-link-type="biblio" href="#biblio-cenc" title="Information technology — MPEG systems technologies — Part 7: Common encryption in ISO base media file format files">[CENC]</a> the data is not encrypted.</p>
-</li><li data-md="">
-<span id="assert-6547e5e3">A subsample SHALL be created for each tile, even if its size is less than 16 bytes</span>.
+<p class="note" role="note"><span class="marker">NOTE:</span> A <a data-link-type="dfn" href="https://av2.aomedia.org/v1.0.0/index.html#tile_group_obu_syntax" id="ref-for-tile_group_obu_syntax②">Tile Group OBU</a> with <code>bru_inactive</code> equal to 1 has no <code>decode_tile</code> structure, hence no protected range.</p>
+</li><li data-md=""><span id="assert-6547e5e3">A subsample SHALL be created for each tile, even if its size is less than 16 bytes</span>.
 
 
-     <p class="note" role="note"><span class="marker">NOTE:</span> A <a data-link-type="dfn" href="https://av2.aomedia.org/v1.0.0/index.html#tile_group_obu_syntax" id="ref-for-tile_group_obu_syntax②">Tile Group OBU</a> with <code>bru_inactive</code> equal to 1 has no <code>decode_tile</code> structure, hence no protected range.</p>
-</li><li data-md=""><span id="assert-31048300">All other parts of <a data-link-type="dfn" href="https://av2.aomedia.org/v1.0.0/index.html#tile_group_obu_syntax" id="ref-for-tile_group_obu_syntax③">Tile Group OBUs</a> SHALL be unprotected</span>.
+    </li><li data-md=""><span id="assert-31048300">All other parts of <a data-link-type="dfn" href="https://av2.aomedia.org/v1.0.0/index.html#tile_group_obu_syntax" id="ref-for-tile_group_obu_syntax③">Tile Group OBUs</a> SHALL be unprotected</span>.
 
    </li></ul>
 <p class="back-to-toc-wrapper"><a class="back-to-toc" href="#toc">↑ Back to Table of Contents</a></p><h2 class="heading settled" data-level="6" id="codecsparam"><span class="secno">6. </span><span class="content">Codecs Parameter String</span><a class="self-link" href="#codecsparam"></a></h2>

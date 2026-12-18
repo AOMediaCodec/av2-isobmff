@@ -1491,7 +1491,7 @@ Possible extra rowspan handling
 </style>
 <meta content="Bikeshed version NORMALIZED" name="generator"/>
 <link href="https://aomediacodec.github.io/av2-isobmff/v1.0.0.html" rel="canonical"/>
-<meta content="75a0e0e5ea665f3ddef34adb6496b90ff837c37c" name="revision"/>
+<meta content="8901e91f7bc35e3398c2686159b482ff5591fd52" name="revision"/>
 <meta content="dark light" name="color-scheme"/>
 <style>/* Boilerplate: style-autolinks */
 .css.css, .property.property, .descriptor.descriptor {
@@ -11712,7 +11712,14 @@ in-sample
 config
 OBUs
 per
-</ins><a href="#av2-sample-reconstruction"></a>,<ins class="diff-new">
+</ins><a href="#av2-reconstruction"><ins class="diff-new">
+§ 3.4.1
+AV2
+sample
+and
+bitstream
+reconstruction
+</ins></a>,<ins class="diff-new">
 changes
 the
 clear
@@ -11974,7 +11981,7 @@ of
 </ins></a><ins class="diff-chg">
 returns
 1.
-</ins><span id="assert-ef354fa9"><a data-link-type="dfn" href="https://av2.aomedia.org/v1.0.0/index.html#tile_group_obu_syntax" id="ref-for-tile_group_obu_syntax①"><ins class="diff-chg">
+</ins><span id="assert-b3339464"><a data-link-type="dfn" href="https://av2.aomedia.org/v1.0.0/index.html#tile_group_obu_syntax" id="ref-for-tile_group_obu_syntax①"><ins class="diff-chg">
 Tile
 Group
 OBUs
@@ -11985,16 +11992,13 @@ layer
 not
 selected
 for
-protection,
+protection
 and
 all
 </ins>
 other
 OBU
-<del class="diff-old">types
-</del>
-<ins class="diff-chg">types,
-</ins>
+types
 SHALL
 be
 unprotected
@@ -12112,11 +12116,12 @@ is
 not
 encrypted.
 </p>
-</li>
-<li data-md="">
-<span id="assert-6547e5e3">
+<p class="note" role="note">
+<span class="marker">
+<ins class="diff-chg">NOTE:
+</ins></span>
 A
-subsample
+<del class="diff-old">subsample
 SHALL
 be
 created
@@ -12132,14 +12137,16 @@ less
 than
 16
 bytes
-</span>.
-<del class="diff-old">All
+.
+All
 other
 parts
 of
+</del>
+<a data-link-type="dfn" href="https://av2.aomedia.org/v1.0.0/index.html#tile_group_obu_syntax" id="ref-for-tile_group_obu_syntax②">
 Tile
 Group
-OBUs
+<del class="diff-old">OBUs
 SHALL
 be
 unprotected
@@ -12178,7 +12185,11 @@ trailing
 bits)
 .
 BytesOfProtectedData
-SHALL
+</del>
+<ins class="diff-chg">OBU
+</ins>
+</a>
+<del class="diff-old">SHALL
 span
 all
 complete
@@ -12186,19 +12197,23 @@ complete
 blocks
 of
 the
-decode_tile
-structure
+</del>
+<ins class="diff-chg">with
+</ins>
+<code>
+<del class="diff-old">decode_tile
+</del>
+<ins class="diff-chg">bru_inactive
+</ins>
+</code>
+<del class="diff-old">structure
 (including
 any
 trailing
 bits)
 .
-</del>
-<p class="note" role="note">
-<span class="marker">
 NOTE:
-</span>
-<del class="diff-old">As
+As
 a
 result
 of
@@ -12224,9 +12239,18 @@ first
 byte
 of
 the
+</del>
+<ins class="diff-chg">equal
+to
+1
+has
+no
+</ins>
+<code>
 decode_tile
+</code>
 structure,
-but
+<del class="diff-old">but
 some
 number
 of
@@ -12234,35 +12258,37 @@ bytes
 following
 that.
 </del>
+<ins class="diff-chg">hence
+no
+protected
+range.
+</ins>
+</p>
+</li>
+<li data-md="">
+<span id="assert-6547e5e3">
 A
-<del class="diff-old">subsample
+subsample
 SHALL
 be
 created
 for
 each
-tile
+<del class="diff-old">tile
 that
 has
 a
-</del>
-<a data-link-type="dfn" href="https://av2.aomedia.org/v1.0.0/index.html#tile_group_obu_syntax" id="ref-for-tile_group_obu_syntax②">
-<ins class="diff-chg">Tile
-Group
-OBU
-</ins></a><ins class="diff-chg">
-with
-</ins>
-<code>
-<del class="diff-old">decode_tile
-</del>
-<ins class="diff-chg">bru_inactive
-</ins>
-</code>
-<del class="diff-old">structure
+decode_tile
+structure
 whose
+</del>
+<ins class="diff-chg">tile,
+even
+if
+its
+</ins>
 size
-(including
+<del class="diff-old">(including
 any
 trailing
 bits)
@@ -12270,41 +12296,35 @@ is
 greater
 than
 or
-</del>
 equal
 to
-<del class="diff-old">16
+16
 bytes
 .
 If
 it
+</del>
 is
 less
 than
 16
-bytes,
+<del class="diff-old">bytes,
 per
 the
 rules
 above,
 the
-</del>
-<ins class="diff-chg">1
-has
-no
-</ins>
-<code>
 decode_tile
-</code>
-<del class="diff-old">structure
+structure
 is
 not
 encrypted
 and
 the
 corresponding
+</del>
 bytes
-SHOULD
+<del class="diff-old">SHOULD
 be
 included
 in
@@ -12317,14 +12337,8 @@ surrounding
 subsample,
 if
 any
-.
 </del>
-<ins class="diff-chg">structure,
-hence
-no
-protected
-range.
-</ins></p>
+</span>.
 </li>
 <li data-md="">
 <span id="assert-31048300">
