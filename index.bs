@@ -523,9 +523,9 @@ NOTE: The <code>LayerPropertyContainerBox</code> as defined in the draft of ISOB
 
 - <assert>The <code>component_format</code> of every channel in the 'pixi' box SHALL indicate an unsigned integer format.</assert>
 - In an [=AV2 sample=], the following applies to each [=layer=] associated with a 'pixi' box:
-    - <assert>If the 'pixi' box describes a channel to be a color channel (<code>channel_idc</code> values such as 2, 3, 4, and 7), the corresponding [=layer=] in the [=AV2 sample=] SHALL contain color information: if signalled, the <code>lcr_layer_type</code> field of its associated [=Layer Configuration Record OBU=] SHALL be set to 0 (<code>TEXTURE_LAYER</code>).</assert>
+    - <assert>If the 'pixi' box describes a channel to be a color channel (<code>channel_idc</code> values such as 2, 3, 4, and 7), the corresponding [=layer=] in the [=AV2 sample=] SHALL contain color values: if signalled, the <code>lcr_layer_type</code> field of its associated [=Layer Configuration Record OBU=] SHALL be set to 0 (<code>TEXTURE_LAYER</code>).</assert>
     - <assert>If the 'pixi' box describes a channel to be a color channel (<code>channel_idc</code> values such as 2, 3, 4, and 7), the corresponding [=layer=] in the [=AV2 sample=] SHALL be described by a 'colr' box with the 'nclx' 'colour_type'.</assert>
-    - <assert>If the 'pixi' box describes a channel to be an alpha channel (<code>channel_idc</code> 5), respectively depth channel (<code>channel_idc</code> 6), the corresponding [=layer=] in the [=AV2 sample=] SHALL contain alpha information, respectively depth information, signalled by at least one of the means described in <a class="table-ref" href="#table-redundant-information">Table</a>.</assert>
+    - <assert>If the 'pixi' box describes a channel to be an alpha channel (<code>channel_idc</code> 5), respectively depth channel (<code>channel_idc</code> 6), the corresponding [=layer=] in the [=AV2 sample=] SHALL contain alpha values, respectively depth values, signalled by at least one of the means described in <a class="table-ref" href="#table-redundant-information">Table</a>.</assert>
     - <assert>If the 'pixi' box describes a channel with <code>subsampling_flag</code> set to 1, the corresponding [=layer=] in the [=AV2 sample=] SHALL have the same subsampling pattern, signalled by at least one of the means described in <a class="table-ref" href="#table-redundant-information">Table</a>.</assert>
     - <assert>If the 'pixi' box describes a channel, the corresponding [=layer=] in the [=AV2 sample=] SHALL have the value of the <code>BitDepth</code> variable computed from its associated [=Sequence Header OBU=] equal to the value of the 'pixi' box's channel's <code>bits_per_channel</code> value.</assert>
 
@@ -711,17 +711,17 @@ NOTE: Future versions of this document plan on adding codec-agnostic signalling,
 
 NOTE: In the case of an [=OutOfBandAV2SampleEntry=], there cannot be any layer change in the middle of a sequence, so the next clauses fully apply to [=OutOfBandAV2SampleEntries=].
 
-NOTE: In the case of an [=InBandAV2SampleEntry=], layer layout (such as alpha presence or association) may change in the middle of a sequence, and this change may not have been expected at the time when container signalling was written or sent. Encoders cannot rely on decoders outputting alpha information unless signalled in a codec-agnostic manner.
+NOTE: In the case of an [=InBandAV2SampleEntry=], layer layout (such as alpha presence or association) may change in the middle of a sequence, and this change may not have been expected at the time when container signalling was written or sent. Encoders cannot rely on decoders outputting alpha values unless signalled in a codec-agnostic manner.
 
 ### Alpha
 
-<p><assert>A decoder implementation SHALL output alpha information stored as an [=AV2 alpha video track=] or as an [=AV2 alpha layer=] signalled in a codec-agnostic way, if the linked or associated colour information is output by the decoder implementation.</assert></p>
+<p><assert>A decoder implementation SHALL output alpha values stored as an [=AV2 alpha video track=] or as an [=AV2 alpha layer=] signalled in a codec-agnostic way, if the linked or associated colour values are output by the decoder implementation.</assert></p>
 
-NOTE: Alpha information used for blending during composition described by an [=Atlas Segment Info OBU=] must not be output alongside the composited output, which is opaque as defined by [[!AV2]].
+NOTE: Alpha values used for blending during composition described by an [=Atlas Segment Info OBU=] must not be output alongside the composited output, which is opaque as defined by [[!AV2]].
 
-<p><assert>Colour information SHALL NOT be linked or associated with alpha information more than once in a codec-agnostic way in a file conformant with this document.</assert></p>
+<p><assert>Colour values SHALL NOT be linked or associated with alpha values more than once in a codec-agnostic way in a file conformant with this document.</assert></p>
 
-<p><assert>If there is no linked [=AV2 alpha video track=] and no associated [=AV2 alpha layer=], colour information SHALL be output as opaque by decoder implementations conformant with this document.</assert></p>
+<p><assert>If there is no linked [=AV2 alpha video track=] and no associated [=AV2 alpha layer=], colour values SHALL be output as opaque by decoder implementations conformant with this document.</assert></p>
 
 #### Alpha Video Tracks
 
@@ -740,7 +740,7 @@ An [[!AV2]] [=embedded layer=] is an <dfn>AV2 alpha layer</dfn> if:
 - The <code>TEXTURE_LAYER</code> [=embedded layer=] is identified as a colour layer by a direct child 'pixi' box in the associated [=AV2SampleEntry=] (<code>channel_idc</code> values such as 2, 3, 4, and 7); and
 - There is no [=Atlas Segment Info OBU=] using that <code>ALPHA_AUX</code> [=embedded layer=] to composit the <code>TEXTURE_LAYER</code> [=embedded layer=] onto an opaque canvas.
 
-    NOTE: The previous bullet excludes alpha information used for atlas composition from [=AV2 alpha layers=] which contain alpha information intended to be output along colour information by decoder implementations, even after atlas composition. If the same alpha information is supposed to be used for both atlas composition and for alpha channel output, two layers must be used, possibly with interprediction to save bytes.
+    NOTE: The previous bullet excludes alpha values used for atlas composition from [=AV2 alpha layers=] which contain alpha values intended to be output along colour values by decoder implementations, even after atlas composition. If the same alpha values are supposed to be used for both atlas composition and for alpha channel output, two layers must be used, possibly with interprediction to save bytes.
 
 <p><assert>In the case of an [=OutOfBandAV2SampleEntry=], an [=AV2 alpha layer=] present for the whole video sequence SHALL be associated with a 'pixi' box in the associated [=AV2SampleEntry=] identifying a single channel as alpha, and SHALL be associated with the <code>TEXTURE_LAYER</code> [=embedded layer=] using container-level, codec-agnostic signalling.</assert></p>
 
