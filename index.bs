@@ -220,7 +220,7 @@ AV2 supports three scalability dimensions: temporal layers (identified by [=obu_
 
 AV2 defines two distinct [=metadata OBU=] types for carrying metadata: <code>OBU_METADATA_SHORT</code>, using the [[AV2#metadata_short_obu_syntax|metadata short OBU syntax]], and <code>OBU_METADATA_GROUP</code>, using the [[AV2#metadata_group_obu_syntax|metadata group OBU syntax]]. A separate OBU type carries film grain synthesis parameters; its presence is indicated by the <code>film_grain_params_present</code> flag in the [=sequence header OBU=].
 
-The [=sequence header OBU=] also carries the bitstream's profile, level, and (when applicable) tier, as defined in [[AV2#annex_a|annex A]] of [[!AV2]].
+The [=sequence header OBU=] also carries the bitstream's profile, level, and (when applicable) tier, as defined in [[AV2#annex_a|annex A of AV2]].
 
 The [=sequence header OBU=] carries a <code>monotonic_output_order_flag</code> that defines the output mode of the associated coded video sequence:
 - When <code>monotonic_output_order_flag</code> is equal to 1, the output order of coded output frames equals their decoding order within the coded video sequence. Within a <l spec=ISOBMFF>[=sample=]</l>, the composition time (CTS) of the associated output frame is equal to the <l spec=ISOBMFF>[=sample=]</l>'s decoding time (DTS).
@@ -334,7 +334,7 @@ An <dfn>In-band OBU</dfn> is an [=OBU=] of any of the following types:
 
 <p><assert>There SHOULD NOT be any [=Metadata OBU=] carried by an [=OutOfBandAV2CodecConfigurationBox=] if a codec-agnostic carriage solution exists for that metadata.</assert></p>
 
-<p><assert>The [=OBUs=] carried by an [=OutOfBandAV2CodecConfigurationBox=] SHALL appear in the order specified by the [[AV2#ordering_of_obus_temporal_unit|ordering of OBUs in a temporal unit]] in [[!AV2]], with the [=grouped high level syntax block=] being present.</assert></p>
+<p><assert>The [=OBUs=] carried by an [=OutOfBandAV2CodecConfigurationBox=] SHALL appear in the order specified by the [[AV2#ordering_of_obus_temporal_unit|ordering of OBUs in a temporal unit]], with the [=grouped high level syntax block=] being present.</assert></p>
 
 <p><assert> The <dfn>InBandAV2CodecConfigurationBox</dfn> only carries the minimum information required to instantiate the decoder and any capabilities REQUIRED to decode the stream. </assert></p>
 
@@ -376,7 +376,7 @@ aligned(8) class InBandAV2CodecConfigurationBox extends AV2CodecConfigurationBox
 
 <code>config_obus_count_minus1</code> is the number of <code>config_obu</code>s minus one.
 
-<code>num_bytes_in_obu</code>, coded as <code>leb128()</code> as specified in the Length delimited bitstream format from [[AV2#annex_b|Annex B]] of [[!AV2]], is the byte length of the following <code>config_obu</code>.
+<code>num_bytes_in_obu</code>, coded as <code>leb128()</code> as specified in the Length delimited bitstream format from [[AV2#annex_b|Annex B of AV2]], is the byte length of the following <code>config_obu</code>.
 
 <code>config_obu</code> is a byte array. <assert>Each <code>config_obu</code> SHALL carry a single OBU, and its size in bytes SHALL be equal to <code>num_bytes_in_obu</code>.</assert>
 
@@ -394,7 +394,7 @@ A [=Sequence Header OBU=] with <code>seq_profile_idc</code> set to 3 (<code>Main
 
 NOTE: The <code>LayerPropertyContainerBox</code> as defined in the draft of ISOBMFF 14496-12 10th Edition allows for associating other [=extended layers=] or other [=embedded layers=] with direct or indirect sample entry child boxes.
 
-<p><assert>Each [=layer=] described by a box other than an [=AV2CodecConfigurationBox=] in an [=AV2SampleEntry=] SHALL be present in the associated [=AV2 bitstream=] for the whole video sequence and SHALL be output as specified in the [=Singlestream=] and [=Multistream=] [[AV2#annex_f_multistream_decoder|Full bitstream decoding]] process from [[AV2#annex_f_sub_bitstream|Annex F]] of [[!AV2]].</assert></p>
+<p><assert>Each [=layer=] described by a box other than an [=AV2CodecConfigurationBox=] in an [=AV2SampleEntry=] SHALL be present in the associated [=AV2 bitstream=] for the whole video sequence and SHALL be output as specified in the [=Singlestream=] and [=Multistream=] [[AV2#annex_f_multistream_decoder|Full bitstream decoding]] process from [[AV2#annex_f_sub_bitstream|Annex F of AV2]].</assert></p>
 
 #### Colour Information Box
 
@@ -432,7 +432,7 @@ NOTE: An [=AV2SampleEntry=] may contain additional direct child boxes permitted 
 
 The [=AV2 sample=] boundary delimits the temporal unit.
 
-<p><assert>Each [=OBU=] within a <l spec=ISOBMFF>[=sample=]</l> SHALL be framed using the Length delimited bitstream format specified in [[AV2#annex_b|Annex B]] of [[!AV2]]: each OBU is preceded by a <code>leb128()</code> <code>num_bytes_in_obu</code> field giving the byte length of the OBU that follows.</assert> <a class="figure-ref" href="#figure-sample-tu-mapping">Figure</a> illustrates this mapping.</p>
+<p><assert>Each [=OBU=] within a <l spec=ISOBMFF>[=sample=]</l> SHALL be framed using the Length delimited bitstream format specified in [[AV2#annex_b|Annex B of AV2]]: each OBU is preceded by a <code>leb128()</code> <code>num_bytes_in_obu</code> field giving the byte length of the OBU that follows.</assert> <a class="figure-ref" href="#figure-sample-tu-mapping">Figure</a> illustrates this mapping.</p>
 
 <figure id="figure-sample-tu-mapping">
   <img src="images/av2_sample_tu_mapping.svg" alt="Mapping of AV2 temporal units to ISOBMFF track samples" width="800" height="420">
@@ -442,7 +442,7 @@ The [=AV2 sample=] boundary delimits the temporal unit.
 ### OBUs in samples ### {#sample-obus}
 
 The following applies to a <l spec=ISOBMFF>[=sample=]</l> associated with an [=AV2SampleEntry=]:
-- <assert>The [=OBUs=] carried by a <l spec=ISOBMFF>[=sample=]</l> SHALL appear in the order specified by the [[AV2#ordering_of_obus_temporal_unit|ordering of OBUs in a temporal unit]] in [[!AV2]].</assert>
+- <assert>The [=OBUs=] carried by a <l spec=ISOBMFF>[=sample=]</l> SHALL appear in the order specified by the [[AV2#ordering_of_obus_temporal_unit|ordering of OBUs in a temporal unit]].</assert>
 - <assert>The <l spec=ISOBMFF>[=sample=]</l> MAY carry [=Possibly out-of-band OBUs=].</assert>
 - <assert>The <l spec=ISOBMFF>[=sample=]</l> MAY carry [=In-band OBUs=].</assert>
 - <assert>The <l spec=ISOBMFF>[=sample=]</l> SHALL NOT carry [=Temporal Delimiter OBUs=], [=Content Interpretation OBUs=], or [=Padding OBUs=].</assert>
@@ -536,7 +536,7 @@ NOTE: In AV2, CICP information can also be carried by a [=Content Interpretation
 
 <p>An [=AV2 sample=] is a <dfn>sync AV2 sample</dfn> if, for every [[AV2#ordering_of_obus_extended_layer|coded extended layer unit]] present in the [=AV2 sample=], the first [=coded frame=] OBU of that coded extended layer unit has <code>obu_type</code> equal to <code>OBU_CLOSED_LOOP_KEY</code>. Such an [=AV2 sample=] is a [=Closed Random Access=] point for the carried bitstream and corresponds to a SAP of type 1 or 2 as defined in Annex I of [[!ISOBMFF]].</p>
 
-<p><assert>A [=sync AV2 sample=] SHALL be self-sufficient for starting decoding at that point for all layers: every OBU referenced by the [=coded frame=] OBUs of the [=sync AV2 sample=] SHALL be available either by being carried in the [=AV2CodecConfigurationBox=] of the active [=AV2SampleEntry=] or by being present in the <l spec=ISOBMFF>[=sample=]</l>, as required by the [[AV2#availability_of_hls_obus_general|availability of HLS OBUs]] in [[!AV2]].</assert></p>
+<p><assert>A [=sync AV2 sample=] SHALL be self-sufficient for starting decoding at that point for all layers: every OBU referenced by the [=coded frame=] OBUs of the [=sync AV2 sample=] SHALL be available either by being carried in the [=AV2CodecConfigurationBox=] of the active [=AV2SampleEntry=] or by being present in the <l spec=ISOBMFF>[=sample=]</l>, as required by the [[AV2#availability_of_hls_obus_general|availability of HLS OBUs]].</assert></p>
 
 NOTE: In ISOBMFF terms, sync samples are signalled using the SyncSampleBox ('stss') in unfragmented tracks, or by setting <code>sample_is_non_sync_sample</code> equal to 0 in fragmented tracks. When every sample in a track is a sync sample, the SyncSampleBox is omitted in unfragmented tracks (per [[!ISOBMFF]]), and in fragmented tracks this is expressed through the default sample flags of the MovieExtendsBox ('trex') or TrackFragmentHeaderBox ('tfhd') with no per-sample override.
 
@@ -569,7 +569,7 @@ NOTE: The <code>target_id</code> field of the <code>LayerPropertyAssociationBox<
 
 ### AV2 sample and bitstream reconstruction ### {#av2-reconstruction}
 
-A byte sequence containing a conformant [[!AV2]] [=Temporal Unit=] using the Length delimited bitstream format specified in [[AV2#annex_b|Annex B]] of [[!AV2]] MAY be reconstructed from the [=OBUs=] of an [=AV2 sample=] by applying the following steps:
+A byte sequence containing a conformant [[!AV2]] [=Temporal Unit=] using the Length delimited bitstream format specified in [[AV2#annex_b|Annex B of AV2]] MAY be reconstructed from the [=OBUs=] of an [=AV2 sample=] by applying the following steps:
 1. Write a [=Temporal Delimiter OBU=], preceded by its <code>leb128()</code> length prefix.
 2. If there is an [=OutOfBandAV2CodecConfigurationBox=] in the corresponding [=AV2SampleEntry=], write the [=Possibly out-of-band OBUs=] it carries, in the same order as present in the [=OutOfBandAV2CodecConfigurationBox=], each preceded by its <code>leb128()</code> length prefix as present in the [=OutOfBandAV2CodecConfigurationBox=].
 
@@ -579,12 +579,12 @@ A byte sequence containing a conformant [[!AV2]] [=Temporal Unit=] using the Len
 
 3. If there is an [=OutOfBandAV2CodecConfigurationBox=] in the corresponding [=AV2SampleEntry=], discard all [=Possibly out-of-band OBUs=] carried in the <l spec=ISOBMFF>[=sample=]</l>.
 
-    NOTE: As described in [[#sample-obus]], decoders may skip such [=Possibly out-of-band OBUs=] in a sample if they are already available through external means (out-of-band). To guarantee the [[AV2#ordering_of_obus_temporal_unit|ordering of OBUs in a temporal unit]] in [[!AV2]], they are always skipped when reconstructing a sample.
+    NOTE: As described in [[#sample-obus]], decoders may skip such [=Possibly out-of-band OBUs=] in a sample if they are already available through external means (out-of-band). To guarantee the [[AV2#ordering_of_obus_temporal_unit|ordering of OBUs in a temporal unit]], they are always skipped when reconstructing a sample.
 
 4. Write the remaining [=OBUs=] carried in the <l spec=ISOBMFF>[=sample=]</l>, in the same order as present in the <l spec=ISOBMFF>[=sample=]</l>, each preceded by its <code>leb128()</code> length prefix as present in the <l spec=ISOBMFF>[=sample=]</l>.
-5. Optionally insert [=Content Interpretation OBUs=] reflecting information signalled at the container level as described in <a class="table-ref" href="#table-redundant-information">Table</a>, each preceded by its <code>leb128()</code> length prefix, at positions in the resulting byte sequence respecting the [[AV2#ordering_of_obus_temporal_unit|ordering of OBUs in a temporal unit]] in [[!AV2]].
+5. Optionally insert [=Content Interpretation OBUs=] reflecting information signalled at the container level as described in <a class="table-ref" href="#table-redundant-information">Table</a>, each preceded by its <code>leb128()</code> length prefix, at positions in the resulting byte sequence respecting the [[AV2#ordering_of_obus_temporal_unit|ordering of OBUs in a temporal unit]].
 
-A byte sequence containing a conformant [=AV2 bitstream=] using the Length delimited bitstream format specified in [[AV2#annex_b|Annex B]] of [[!AV2]] MAY be reconstructed, from all [=AV2 samples=] associated with a single [=AV2SampleEntry=], by applying the steps described in [[#av2-reconstruction]] for each [=AV2 sample=].
+A byte sequence containing a conformant [=AV2 bitstream=] using the Length delimited bitstream format specified in [[AV2#annex_b|Annex B of AV2]] MAY be reconstructed, from all [=AV2 samples=] associated with a single [=AV2SampleEntry=], by applying the steps described in [[#av2-reconstruction]] for each [=AV2 sample=].
 
 <p class="issue">Editor's note: Is there a specific AV2 sample order to mention here?</p>
 
