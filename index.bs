@@ -28,6 +28,7 @@ url: https://www.iso.org/standard/95141.html#; spec: ISOBMFF; type: property;
     text: colour_type
     text: colr
     text: ctts
+    text: depth
     text: desc
     text: iso3
     text: iso6
@@ -236,8 +237,9 @@ A file conformant to this version of this specification offers the following non
 - single playable base content (single-layer)
 - storage and identification of one or three color channels (channel ordering and types)
 - storage and identification of [=AV2 alpha video tracks=]
+- storage and identification of an [=AV2 alpha layer=] associated with these one to three color channels
 
-    NOTE: More single-track features (such as [=AV2 alpha layers=]) are expected to be signaled at the container level using codec-agnostic boxes in a later version of this specification, once multilayer capabilities such as the LayerPropertyAssociationBox as proposed in the draft of ISOBMFF 14496-12 10th edition are available. In the meantime, some multilayer features (such as [=AV2 alpha layers=]) are limited in this version of this document to make sure they consistently work in later versions.
+    NOTE: More single-track features (such as several texture and alpha pairs, for example for several views) are expected to be signaled at the container level using codec-agnostic boxes in a later version of this specification, once multilayer capabilities such as the LayerPropertyAssociationBox as proposed in the draft of ISOBMFF 14496-12 10th edition are available.
 
 - buffer extents signaling (frame dimensions, bit depth)
 - metadata carriage (ICC, Exif, XMP, ITU-T T.35)
@@ -390,7 +392,9 @@ A [=Sequence Header OBU=] with <code>seq_profile_idc</code> set to 3 (<code>Main
 
 ### Other Boxes In AV2 Sample Entry
 
-<p><assert>Unless explicitly stated otherwise in the definition of a box, the direct child boxes of an [=AV2SampleEntry=] describe the first [=embedded layer=] of the first [=extended layer=] in the associated [=AV2 bitstream=] (smallest present [=obu_mlayer_id=] among smallest present [=obu_xlayer_id=]).</assert></p>
+<p>The <dfn>first AV2 layer</dfn> of an [=AV2 bitstream=] is the first [=embedded layer=] of the first [=extended layer=] (lowest present [=obu_mlayer_id=] among lowest present [=obu_xlayer_id=]).</p>
+
+<p><assert>Unless explicitly stated otherwise in the definition of a box, the direct child boxes of an [=AV2SampleEntry=] describe the [=first AV2 layer=] in the associated [=AV2 bitstream=].</assert></p>
 
 NOTE: The <code>LayerPropertyContainerBox</code> as defined in the draft of ISOBMFF 14496-12 10th Edition allows for associating other [=extended layers=] or other [=embedded layers=] with direct or indirect sample entry child boxes.
 
@@ -407,7 +411,7 @@ NOTE: The <code>LayerPropertyContainerBox</code> as defined in the draft of ISOB
 #### Pixel Information Box
 
 - <assert>Each 'pixi' box in an [=AV2SampleEntry=] SHALL have the least significant bit of its 'px_flags' enabled.</assert>
-- <assert>There SHALL be exactly one direct child 'pixi' box in an [=OutOfBandAV2SampleEntry=].</assert> <assert>There SHOULD be a direct child 'pixi' box in an [=InBandAV2SampleEntry=] if the first [=embedded layer=] of the first [=extended layer=] is present in the associated [=AV2 bitstream=] for the whole video sequence.</assert>
+- <assert>There SHALL be exactly one direct child 'pixi' box in an [=OutOfBandAV2SampleEntry=].</assert> <assert>There SHOULD be a direct child 'pixi' box in an [=InBandAV2SampleEntry=] if the [=first AV2 layer=] is present in the associated [=AV2 bitstream=] for the whole video sequence.</assert>
 
     NOTE: Otherwise, the direct child 'pixi' box must be omitted, because the [=layer=] described by the direct child boxes of an [=AV2SampleEntry=] is required to be present for the whole video sequence.
 
@@ -424,7 +428,7 @@ NOTE: The <code>LayerPropertyContainerBox</code> as defined in the draft of ISOB
 
     <p class="issue">Editor's note: 'pixi' semantics follow the FDIS of [[!ISOBMFF]] 9th edition (Tables 8 and 9) and need re-checking against the published text. Open issues: the <code>component_format</code> value for unsigned integer (ISO/IEC 23001-17); <code>channel_idc</code> for channels with no defined meaning (segmentation, gain map).</p>
 
-NOTE: An [=AV2SampleEntry=] may contain additional direct child boxes permitted by [[!ISOBMFF]] for a [=VisualSampleEntry=], such as 'colr' with a 'colour_type' value other than 'nclx', 'pasp', 'clli', 'mdcv', or 'btrt'. They may be located before and/or after the [=AV2CodecConfigurationBox=].
+NOTE: An [=AV2SampleEntry=] may contain additional direct child boxes permitted by [[!ISOBMFF]] for a [=VisualSampleEntry=], such as 'colr' with a 'colour_type' value other than 'nclx', 'alpx', 'depx', 'pasp', 'clli', 'mdcv', or 'btrt'. They may be located before and/or after the [=AV2CodecConfigurationBox=].
 
 ## AV2 Sample Format ## {#sample-format}
 
@@ -596,54 +600,30 @@ NOTE: Even without reconstruction, two different implementations could lead to s
 
 <p><assert>Any codec-specific feature (such as multi-layer tracks) that is not signalled at the container level using codec-agnostic boxes MAY be ignored by decoders conformant with this document.</assert></p>
 
-NOTE: Future versions of this document plan on adding codec-agnostic signalling, for example for multi-layer tracks using the <code>LayerPropertyAssociationBox</code> as defined in the draft of ISOBMFF 14496-12 10th Edition. The following subsections make sure that none of the content that must be taken into account, such as alpha and the K from CMYK, can be silently ignored even in the future.
-
-<p>The clauses in this section apply to [=layers=] whose presence and association span the whole video sequence, making container-level signalling possible.</p>
-
-NOTE: In the case of an [=OutOfBandAV2SampleEntry=], there cannot be any layer change in the middle of a sequence, so the next clauses fully apply to [=OutOfBandAV2SampleEntries=].
-
-NOTE: In the case of an [=InBandAV2SampleEntry=], layer layout (such as alpha presence or association) may change in the middle of a sequence, and this change may not have been expected at the time when container signalling was written or sent. Encoders cannot rely on decoders outputting alpha values unless signalled in a codec-agnostic manner.
-
-### Alpha
-
-<p><assert>A decoder implementation SHALL output alpha values stored as an [=AV2 alpha video track=] or as an [=AV2 alpha layer=] signalled in a codec-agnostic way, if the linked or associated colour values are output by the decoder implementation.</assert></p>
-
-NOTE: Alpha values used for blending during composition described by an [=Atlas Segment Info OBU=] must not be output alongside the composited output, which is opaque as defined by [[!AV2]].
-
-<p><assert>Colour values SHALL NOT be linked or associated with alpha values more than once in a codec-agnostic way in a file conformant with this document.</assert></p>
-
-<p><assert>If there is no linked [=AV2 alpha video track=] and no associated [=AV2 alpha layer=], colour values SHALL be output as opaque by decoder implementations conformant with this document.</assert></p>
-
-#### Alpha Video Tracks
+### Alpha Video Tracks
 
 <p>An [=alpha video track=] is an <dfn>AV2 alpha video track</dfn> if it contains an [=AV2SampleEntry=]. <assert>That [=AV2SampleEntry=] SHALL have a direct child 'pixi' box identifying a single channel as alpha (<code>channel_idc</code> 5).</assert></p>
 
 NOTE: An [=alpha video track=] uses the 'auxv' handler type and is linked to a colour video track using a reference of type 'cdsc'.
 
-<p class="issue">Editor's note: We study if <a href="https://aomediacodec.github.io/av1-avif/v1.2.0.html#av1-alpha-image-sequence">AV1-AVIF Alpha Image Sequences</a> should be used instead of ISOBMFF [=alpha video tracks=].</p>
-
-#### AV2 Alpha Layers
+### AV2 Alpha Layers
 
 An [[!AV2]] [=embedded layer=] is an <dfn>AV2 alpha layer</dfn> if:
 - There is a [=Layer Configuration Record OBU=] identifying that [=embedded layer=] with <code>lcr_auxiliary_type</code> set to <code>ALPHA_AUX</code>; and
-- There is a [=Layer Configuration Record OBU=] identifying another [=embedded layer=] in the same [=AV2SampleEntry=] with <code>lcr_layer_type</code> set to <code>TEXTURE_LAYER</code>; and
+- There is a [=Layer Configuration Record OBU=] identifying the [=first AV2 layer=] in the same [=AV2SampleEntry=] with <code>lcr_layer_type</code> set to <code>TEXTURE_LAYER</code>; and
 - <code>lcr_view_type</code>, <code>lcr_view_id</code>, and <code>lcr_layer_atlas_segment_id</code> are set or inferred to the same values for these two [=embedded layers=]; and
-- The <code>TEXTURE_LAYER</code> [=embedded layer=] is identified as a colour layer by a direct child 'pixi' box in the associated [=AV2SampleEntry=] (<code>channel_idc</code> values such as 2, 3, 4, and 7); and
-- There is no [=Atlas Segment Info OBU=] using that <code>ALPHA_AUX</code> [=embedded layer=] to composit the <code>TEXTURE_LAYER</code> [=embedded layer=] onto an opaque canvas.
+- The [=first AV2 layer=] is identified as a colour layer by a direct child 'pixi' box in the associated [=AV2SampleEntry=] (<code>channel_idc</code> values such as 2, 3, 4, and 7); and
+- There is no [=Atlas Segment Info OBU=] using that <code>ALPHA_AUX</code> [=embedded layer=] to composit that <code>TEXTURE_LAYER</code> [=embedded layer=] onto an opaque canvas.
 
-    NOTE: The previous bullet excludes alpha values used for atlas composition from [=AV2 alpha layers=] which contain alpha values intended to be output along colour values by decoder implementations, even after atlas composition. If the same alpha values are supposed to be used for both atlas composition and for alpha channel output, two layers must be used, possibly with interprediction to save bytes.
+    NOTE: The previous bullet excludes "in-place" alpha values used for atlas composition from [=AV2 alpha layers=] which contain "application" alpha values intended to be output along colour values by decoder implementations, even after atlas composition. If the same alpha values are supposed to be used for both atlas composition and for alpha channel output, two layers must be used, possibly with interprediction to save bytes.
 
-<p><assert>In the case of an [=OutOfBandAV2SampleEntry=], an [=AV2 alpha layer=] present for the whole video sequence SHALL be associated with a 'pixi' box in the associated [=AV2SampleEntry=] identifying a single channel as alpha, and SHALL be associated with the <code>TEXTURE_LAYER</code> [=embedded layer=] using container-level, codec-agnostic signalling.</assert></p>
+<p><dfn><code>is_opaque</code></dfn> is the 4th least significant bit of [=AV2SampleEntry=]'s 'depth' field (inherited from [=VisualSampleEntry=]).</p>
 
-NOTE: Since there is no multi-layer 'pixi' and no alpha [=layer=] association mechanisms specified in this version of this document based on [[!ISOBMFF]] 9th Edition, encoder implementations conformant to this version of this document cannot output files with any [=AV2 alpha layer=] in an [=OutOfBandAV2SampleEntry=] respecting the previous requirement. The previous requirement is aimed at encoder implementations conformant to a future version of this document based on [[!ISOBMFF]] 10th Edition introducing multi-layer description mechanisms.
+<p><assert>If 'is_opaque' is set to 0 in an [=AV2SampleEntry=], decoders conformant with this document SHALL output alpha values stored as an [=AV2 alpha layer=] when present.</assert> <assert>If 'is_opaque' is set to 1 in an [=AV2SampleEntry=], decoders conformant with this document SHALL NOT output any alpha values.</assert></p>
 
-<p>To preserve backward compatibility in the future, <assert>in the case of an [=OutOfBandAV2SampleEntry=], decoder implementations conformant to this version of this document SHALL detect and output [=AV2 alpha layers=] solely by looking into the [=OBUs=] in the [=OutOfBandAV2CodecConfigurationBox=].</assert></p>
+<p><assert>If 'is_opaque' is set to 0 in an [=OutOfBandAV2SampleEntry=] that has a direct child 'pixi' box identifying the [=first AV2 layer=] as colour (<code>channel_idc</code> values such as 2, 3, 4, and 7), there SHALL be an [=AV2 alpha layer=] with an output frame in each [=AV2 sample=] in which the [=first AV2 layer=] has an output frame.</assert></p>
 
-<p><assert>In the case of an [=InBandAV2SampleEntry=], there SHOULD NOT be any [=AV2 alpha layer=]</assert>, because as specified in [[#multitrack-and-multilayer]], <assert>any [=AV2 alpha layer=] that is not signalled through a 'pixi' box MAY be ignored by decoders conformant with this document</assert>, even though <assert>any [=AV2 alpha layer=] that is not signalled through a 'pixi' box SHOULD be output by decoders conformant with this document</assert>.</p>
-
-NOTE: A future version of this document based on [[!ISOBMFF]] 10th Edition will permit future decoders to only look at container-level, codec-agnostic boxes to retrieve alpha presence information, because codec-level alpha presence requires container-level signalling in conformant files. Decoders conformant to this version of this document will render these out-of-band files the same way as future decoders, but will have to retrieve the information from the OBUs instead.
-
-NOTE: Encoder implementations conformant to this version of this document can still output files with an [=AV2 alpha layer=] that will work with decoder implementations conformant to this version of this document, but these files may render as opaque.
+<p><assert>If 'is_opaque' is set to 1 in an [=AV2SampleEntry=], there SHALL NOT be any [=AV2 alpha layer=] for the whole video sequence.</assert></p>
 
 ### Colour Spaces With More Than Three Channels
 
