@@ -107,6 +107,7 @@ urlPrefix: https://av2.aomedia.org/v1.0.0/index.html; spec: AV2; type: dfn;
     url: #temporal-units
         text: Temporal Unit
     url: #sef
+        text: SEF
         text: show_existing_frame
     url: #obu_header_syntax
         text: obu_type
@@ -720,7 +721,7 @@ equal to <code>OBU_LEADING_TILE_GROUP</code>, <code>OBU_REGULAR_TILE_GROUP</code
 <code>OBU_OPEN_LOOP_KEY</code>, <code>OBU_SWITCH</code> or <code>OBU_RAS_FRAME</code>, i.e. those for which the
 <code>is_tile_group()</code> helper function of [[!AV2]] returns 1. <assert>[=Tile Group OBUs=] of a layer not selected for protection and all other OBU types SHALL be unprotected</assert>.
 
-    NOTE: SEF, TIP, and bridge frame OBUs carry no tile data and are therefore unprotected.
+    NOTE: [=SEF=], [=TIP=], and [=bridge frame OBUs=] carry no tile data and are therefore unprotected.
 
 - <assert>For each tile, [=BytesOfProtectedData=] SHALL start on the first byte and end on the last byte of the <code>decode_tile</code> structure (including any trailing bits)</assert>.
 
