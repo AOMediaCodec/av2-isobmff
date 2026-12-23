@@ -128,7 +128,9 @@ url: https://www.iso.org/standard/84637.html#; spec: CENC; type: dfn;
     text: BytesOfProtectedData
     text: BytesOfClearData
     text: cbcs
-    text: cenc
+
+url: https://www.iso.org/standard/84637.html#; spec: CENC; type: property;
+    text: senc
 </pre>
 
 <pre class='biblio'>
