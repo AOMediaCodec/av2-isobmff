@@ -236,8 +236,9 @@ A file conformant to this version of this specification offers the following non
 - single playable base content (single-layer)
 - storage and identification of one or three color channels (channel ordering and types)
 - storage and identification of [=AV2 alpha video tracks=]
+- storage and identification of an [=AV2 alpha layer=] associated with these one to three color channels
 
-    NOTE: More single-track features (such as [=AV2 alpha layers=]) are expected to be signaled at the container level using codec-agnostic boxes in a later version of this specification, once multilayer capabilities such as the LayerPropertyAssociationBox as proposed in the draft of ISOBMFF 14496-12 10th edition are available. In the meantime, some multilayer features (such as [=AV2 alpha layers=]) are limited in this version of this document to make sure they consistently work in later versions.
+    NOTE: More single-track features (such as several texture and alpha pairs, for example for several views) are expected to be signaled at the container level using codec-agnostic boxes in a later version of this specification, once multilayer capabilities such as the LayerPropertyAssociationBox as proposed in the draft of ISOBMFF 14496-12 10th edition are available.
 
 - buffer extents signaling (frame dimensions, bit depth)
 - metadata carriage (ICC, Exif, XMP, ITU-T T.35)
@@ -424,7 +425,7 @@ NOTE: The <code>LayerPropertyContainerBox</code> as defined in the draft of ISOB
 
     <p class="issue">Editor's note: 'pixi' semantics follow the FDIS of [[!ISOBMFF]] 9th edition (Tables 8 and 9) and need re-checking against the published text. Open issues: the <code>component_format</code> value for unsigned integer (ISO/IEC 23001-17); <code>channel_idc</code> for channels with no defined meaning (segmentation, gain map).</p>
 
-NOTE: An [=AV2SampleEntry=] may contain additional direct child boxes permitted by [[!ISOBMFF]] for a [=VisualSampleEntry=], such as 'colr' with a 'colour_type' value other than 'nclx', 'pasp', 'clli', 'mdcv', or 'btrt'. They may be located before and/or after the [=AV2CodecConfigurationBox=].
+NOTE: An [=AV2SampleEntry=] may contain additional direct child boxes permitted by [[!ISOBMFF]] for a [=VisualSampleEntry=], such as 'colr' with a 'colour_type' value other than 'nclx', 'alpx', 'depx', 'pasp', 'clli', 'mdcv', or 'btrt'. They may be located before and/or after the [=AV2CodecConfigurationBox=].
 
 ## AV2 Sample Format ## {#sample-format}
 
@@ -633,17 +634,20 @@ An [[!AV2]] [=embedded layer=] is an <dfn>AV2 alpha layer</dfn> if:
 
     NOTE: The previous bullet excludes alpha values used for atlas composition from [=AV2 alpha layers=] which contain alpha values intended to be output along colour values by decoder implementations, even after atlas composition. If the same alpha values are supposed to be used for both atlas composition and for alpha channel output, two layers must be used, possibly with interprediction to save bytes.
 
-<p><assert>In the case of an [=OutOfBandAV2SampleEntry=], an [=AV2 alpha layer=] present for the whole video sequence SHALL be associated with a 'pixi' box in the associated [=AV2SampleEntry=] identifying a single channel as alpha, and SHALL be associated with the <code>TEXTURE_LAYER</code> [=embedded layer=] using container-level, codec-agnostic signalling.</assert></p>
+<p><assert>In the case of an [=OutOfBandAV2SampleEntry=], an [=AV2 alpha layer=] present for the whole video sequence SHALL have an output frame in each [=AV2 sample=] in which the <code>TEXTURE_LAYER</code> [=embedded layer=] it is paired with has an output frame.</assert></p>
 
-NOTE: Since there is no multi-layer 'pixi' and no alpha [=layer=] association mechanisms specified in this version of this document based on [[!ISOBMFF]] 9th Edition, encoder implementations conformant to this version of this document cannot output files with any [=AV2 alpha layer=] in an [=OutOfBandAV2SampleEntry=] respecting the previous requirement. The previous requirement is aimed at encoder implementations conformant to a future version of this document based on [[!ISOBMFF]] 10th Edition introducing multi-layer description mechanisms.
+<p>In the following, the <dfn>default texture layer</dfn> is the [=layer=] described by the direct child boxes of an [=AV2SampleEntry=] (see [[#other-boxes-in-av2-sample-entry]]) when that [=layer=] is a <code>TEXTURE_LAYER</code> [=embedded layer=]. An [=AV2 alpha layer=] is <em>paired</em> with it as defined above.</p>
+
+- <assert>If an [=AV2SampleEntry=] has a direct child 'alpx' box, the [=default texture layer=] SHALL exist and an [=AV2 alpha layer=] paired with it SHALL be present for the whole video sequence.</assert> That 'alpx' box describes that [=AV2 alpha layer=].
+- <assert>In the case of an [=OutOfBandAV2SampleEntry=], if an [=AV2 alpha layer=] paired with the [=default texture layer=] is present, the [=AV2SampleEntry=] SHALL have a direct child 'alpx' box.</assert>
+
+NOTE: This does not apply to an [=AV2 alpha video track=], whose direct child boxes describe an alpha layer and not a <code>TEXTURE_LAYER</code> [=embedded layer=]. An [=AV2 alpha layer=] that is not paired with the [=default texture layer=] (for example because it belongs to another view, or because the first layer is not a texture layer) is not signalled by an 'alpx' box in this version of this document. Signalling such alpha layers is left to a later version.
 
 <p>To preserve backward compatibility in the future, <assert>in the case of an [=OutOfBandAV2SampleEntry=], decoder implementations conformant to this version of this document SHALL detect and output [=AV2 alpha layers=] solely by looking into the [=OBUs=] in the [=OutOfBandAV2CodecConfigurationBox=].</assert></p>
 
-<p><assert>In the case of an [=InBandAV2SampleEntry=], there SHOULD NOT be any [=AV2 alpha layer=]</assert>, because as specified in [[#multitrack-and-multilayer]], <assert>any [=AV2 alpha layer=] that is not signalled through a 'pixi' box MAY be ignored by decoders conformant with this document</assert>, even though <assert>any [=AV2 alpha layer=] that is not signalled through a 'pixi' box SHOULD be output by decoders conformant with this document</assert>.</p>
+<p><assert>In the case of an [=InBandAV2SampleEntry=], an [=AV2 alpha layer=] paired with the [=default texture layer=] and present for the whole video sequence SHOULD be signalled by a direct child 'alpx' box.</assert> As specified in [[#multitrack-and-multilayer]], <assert>any [=AV2 alpha layer=] that is not signalled by a direct child 'alpx' box MAY be ignored by decoders conformant with this document</assert>, even though <assert>it SHOULD be output by decoders conformant with this document</assert>.</p>
 
-NOTE: A future version of this document based on [[!ISOBMFF]] 10th Edition will permit future decoders to only look at container-level, codec-agnostic boxes to retrieve alpha presence information, because codec-level alpha presence requires container-level signalling in conformant files. Decoders conformant to this version of this document will render these out-of-band files the same way as future decoders, but will have to retrieve the information from the OBUs instead.
-
-NOTE: Encoder implementations conformant to this version of this document can still output files with an [=AV2 alpha layer=] that will work with decoder implementations conformant to this version of this document, but these files may render as opaque.
+NOTE: Encoder implementations conformant to this version of this document can still output an [=AV2 alpha layer=] with an [=InBandAV2SampleEntry=] without a direct child 'alpx' box. Such files will work with decoder implementations conformant to this version of this document, but the [=AV2 alpha layer=] may be ignored.
 
 ### Colour Spaces With More Than Three Channels
 
